@@ -1,8 +1,8 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using System.Data.Common;
-using System.Windows;
 
 namespace Eurodan.WPF.ViewModels
 {
@@ -12,6 +12,7 @@ namespace Eurodan.WPF.ViewModels
         private Project? _selectedProject;
         private Client? _selectedClient;
         private string _statusMessage = string.Empty;
+        private readonly IConfirmationService _confirmationService;
 
         public RelayCommand LoadProjectDetailsCommand { get; }
         public RelayCommand ArchiveProjectCommand { get; }
@@ -74,9 +75,12 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        public ProjectDetailsViewModel(ProjectService projectService)
+        public ProjectDetailsViewModel(
+            ProjectService projectService,
+            IConfirmationService confirmationService)
         {
             _projectService = projectService;
+            _confirmationService = confirmationService;
 
             LoadProjectDetailsCommand = new RelayCommand(LoadProjectDetails);
             ArchiveProjectCommand = new RelayCommand(ArchiveProject);
@@ -134,16 +138,11 @@ namespace Eurodan.WPF.ViewModels
             int projectId = SelectedProject.ProjectId;
             string projectName = SelectedProject.ProjectName;
 
-            // TODO: Refactor this to use a dialog service instead of MessageBox.Show, for better testability and separation of concerns.
-            MessageBoxResult answer = MessageBox.Show(
-                $"Archive project {projectName}?",
-                "Archive project",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning,
-                MessageBoxResult.No
-            );
+            bool confirmed = _confirmationService.Confirm(
+                $"Are you sure you want to archive project: {projectName}?",
+                "Archive project");
 
-            if (answer != MessageBoxResult.Yes)
+            if (!confirmed)
             {
                 StatusMessage = "Archiving cancelled.";
                 return;

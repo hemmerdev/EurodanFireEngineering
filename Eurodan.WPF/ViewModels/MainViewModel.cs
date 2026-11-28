@@ -1,5 +1,6 @@
 ﻿using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using Eurodan.WPF.ViewModels.enums;
 using System.ComponentModel;
 
@@ -58,11 +59,12 @@ namespace Eurodan.WPF.ViewModels
             ClientService clientService,
             BuildingService buildingService,
             TechnicalIssueService technicalIssueService,
-            ProjectService projectService)
+            ProjectService projectService,
+            IConfirmationService confirmationService)
         {
             ProjectOverview = new ProjectOverviewViewModel(projectService);
             ProjectManagement = new ProjectViewModel(projectService);
-            ProjectDetails = new ProjectDetailsViewModel(projectService);
+            ProjectDetails = new ProjectDetailsViewModel(projectService, confirmationService);
             BuildingManagement = new BuildingViewModel(buildingService);
             ClientManagement = new ClientViewModel(clientService);
             TechnicalIssueManagement = new TechnicalIssueViewModel(technicalIssueService);
