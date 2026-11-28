@@ -140,11 +140,11 @@ namespace Eurodan.WPF.ViewModels
 
             bool confirmed = _confirmationService.Confirm(
                 $"Are you sure you want to archive project: {projectName}?",
-                "Archive project");
+                "Archive Project");
 
             if (!confirmed)
             {
-                StatusMessage = "Archiving cancelled.";
+                StatusMessage = "Project archiving cancelled.";
                 return;
             }
 

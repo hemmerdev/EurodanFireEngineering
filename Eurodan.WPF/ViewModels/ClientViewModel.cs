@@ -1,6 +1,7 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using System.Collections.ObjectModel;
 using System.Data.Common;
 
@@ -9,6 +10,7 @@ namespace Eurodan.WPF.ViewModels
     public class ClientViewModel : ViewModelBase
     {
         private readonly ClientService _clientService;
+        private readonly IConfirmationService _confirmationService;
 
         public ObservableCollection<Client> Clients { get; } = new();
 
@@ -115,9 +117,13 @@ namespace Eurodan.WPF.ViewModels
         public RelayCommand DeleteClientCommand { get; }
         public RelayCommand ClearClientFormCommand { get; }
 
-        public ClientViewModel(ClientService clientService)
+        public ClientViewModel(
+            ClientService clientService,
+            IConfirmationService confirmationService)
         {
             _clientService = clientService;
+            _confirmationService = confirmationService;
+
             RegisterClientCommand = new RelayCommand(
                 RegisterClient,
                 _ => !IsEditMode);
@@ -247,6 +253,14 @@ namespace Eurodan.WPF.ViewModels
 
             int clientId = SelectedClient.ClientId;
             string companyName = SelectedClient.CompanyName;
+
+            if (!_confirmationService.Confirm(
+                $"Are you sure you want to delete client: {companyName}?",
+                "Delete Client"))
+            {
+                StatusMessage = "Client deletion cancelled.";
+                return;
+            }
 
             try
             {

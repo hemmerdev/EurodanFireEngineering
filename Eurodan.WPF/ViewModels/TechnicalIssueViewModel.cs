@@ -1,6 +1,7 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using System.Collections.ObjectModel;
 using System.Data.Common;
 
@@ -9,6 +10,7 @@ namespace Eurodan.WPF.ViewModels
     public class TechnicalIssueViewModel : ViewModelBase
     {
         private readonly TechnicalIssueService _technicalIssueService;
+        private readonly IConfirmationService _confirmationService;
         public ObservableCollection<TechnicalIssue> TechnicalIssues { get; } = new();
         private TechnicalIssue? _selectedIssue;
         public TechnicalIssue? SelectedIssue
@@ -83,9 +85,13 @@ namespace Eurodan.WPF.ViewModels
         public RelayCommand DeleteIssueCommand { get; }
         public RelayCommand ClearIssueFormCommand { get; }
 
-        public TechnicalIssueViewModel(TechnicalIssueService technicalIssueService)
+        public TechnicalIssueViewModel(
+            TechnicalIssueService technicalIssueService,
+            IConfirmationService confirmationService)
         {
             _technicalIssueService = technicalIssueService;
+            _confirmationService = confirmationService;
+
             AddIssueCommand = new RelayCommand(
                 AddIssue,
                 _ => !IsEditMode);
@@ -215,6 +221,14 @@ namespace Eurodan.WPF.ViewModels
 
             int technicalIssueId = SelectedIssue.TechnicalIssueId;
             string name = SelectedIssue.Name;
+
+            if (!_confirmationService.Confirm(
+                $"Are you sure you want to delete technical issue: {name}?",
+                "Delete Technical Issue"))
+            {
+                StatusMessage = "Technical issue deletion cancelled.";
+                return;
+            }
 
             try
             {

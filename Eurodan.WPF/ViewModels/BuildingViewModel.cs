@@ -1,6 +1,7 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using System.Collections.ObjectModel;
 using System.Data.Common;
 
@@ -9,6 +10,7 @@ namespace Eurodan.WPF.ViewModels
     public class BuildingViewModel : ViewModelBase
     {
         private readonly BuildingService _buildingService;
+        private readonly IConfirmationService _confirmationService;
 
         public ObservableCollection<Building> Buildings { get; } = new();
 
@@ -84,9 +86,13 @@ namespace Eurodan.WPF.ViewModels
         public RelayCommand DeleteBuildingCommand { get; }
         public RelayCommand ClearBuildingFormCommand { get; }
 
-        public BuildingViewModel(BuildingService buildingService)
+        public BuildingViewModel(
+            BuildingService buildingService,
+            IConfirmationService confirmationService)
         {
             _buildingService = buildingService;
+            _confirmationService = confirmationService;
+
             RegisterBuildingCommand = new RelayCommand(
                 RegisterBuilding,
                 _ => !IsEditMode);
@@ -210,6 +216,14 @@ namespace Eurodan.WPF.ViewModels
 
             int buildingId = SelectedBuilding.BuildingId;
             string name = SelectedBuilding.Name;
+
+            if (!_confirmationService.Confirm(
+                $"Are you sure you want to delete building: {name}?",
+                "Delete Building"))
+            {
+                StatusMessage = "Building deletion cancelled.";
+                return;
+            }
 
             try
             {

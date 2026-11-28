@@ -65,9 +65,9 @@ namespace Eurodan.WPF.ViewModels
             ProjectOverview = new ProjectOverviewViewModel(projectService);
             ProjectManagement = new ProjectViewModel(projectService);
             ProjectDetails = new ProjectDetailsViewModel(projectService, confirmationService);
-            BuildingManagement = new BuildingViewModel(buildingService);
-            ClientManagement = new ClientViewModel(clientService);
-            TechnicalIssueManagement = new TechnicalIssueViewModel(technicalIssueService);
+            BuildingManagement = new BuildingViewModel(buildingService, confirmationService);
+            ClientManagement = new ClientViewModel(clientService, confirmationService);
+            TechnicalIssueManagement = new TechnicalIssueViewModel(technicalIssueService, confirmationService);
 
             ShowProjectOverviewCommand =
                 new RelayCommand(_ =>
