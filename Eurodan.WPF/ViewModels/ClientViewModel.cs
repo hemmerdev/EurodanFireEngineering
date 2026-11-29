@@ -1,14 +1,16 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using System.Collections.ObjectModel;
-using System.Windows.Input;
+using System.Data.Common;
 
 namespace Eurodan.WPF.ViewModels
 {
     public class ClientViewModel : ViewModelBase
     {
         private readonly ClientService _clientService;
+        private readonly IConfirmationService _confirmationService;
 
         public ObservableCollection<Client> Clients { get; } = new();
 
@@ -23,9 +25,11 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _selectedClient = value;
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsEditMode));
 
                     DeleteClientCommand.RaiseCanExecuteChanged();
                     UpdateClientCommand.RaiseCanExecuteChanged();
+                    RegisterClientCommand.RaiseCanExecuteChanged();
 
                     CompanyName = value?.CompanyName ?? string.Empty;
                     ContactName = value?.ContactName;
@@ -106,20 +110,31 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        public ICommand RegisterClientCommand { get; }
+        public bool IsEditMode => SelectedClient != null;  // Editing when a client is selected, otherwise registering a new client.
+
+        public RelayCommand RegisterClientCommand { get; }
         public RelayCommand UpdateClientCommand { get; }
         public RelayCommand DeleteClientCommand { get; }
+        public RelayCommand ClearClientFormCommand { get; }
 
-        public ClientViewModel(ClientService clientService)
+        public ClientViewModel(
+            ClientService clientService,
+            IConfirmationService confirmationService)
         {
             _clientService = clientService;
-            RegisterClientCommand = new RelayCommand(RegisterClient);
+            _confirmationService = confirmationService;
+
+            RegisterClientCommand = new RelayCommand(
+                RegisterClient,
+                _ => !IsEditMode);
             UpdateClientCommand = new RelayCommand(
                 UpdateClient,
                 _ => SelectedClient != null);
             DeleteClientCommand = new RelayCommand(
                 DeleteClient,
                 _ => SelectedClient != null);
+            ClearClientFormCommand = new RelayCommand(
+                _ => ClearClientForm()); // Lambda expression to call ClearClientForm without parameters
             LoadClients();
         }
 
@@ -152,9 +167,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not save the client because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not save the client.";
+                StatusMessage = "An unexpected error occurred while saving the client.";
                 return;
             }
 
@@ -200,9 +220,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not update the client because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not update the client.";
+                StatusMessage = "An unexpected error occurred while updating the client.";
                 return;
             }
 
@@ -217,7 +242,7 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = "The client was updated, but the list could not be refreshed.";
             }
         }
-        
+
         private void DeleteClient(object? parameter)
         {
             if (SelectedClient == null)
@@ -228,6 +253,14 @@ namespace Eurodan.WPF.ViewModels
 
             int clientId = SelectedClient.ClientId;
             string companyName = SelectedClient.CompanyName;
+
+            if (!_confirmationService.Confirm(
+                $"Are you sure you want to delete client: {companyName}?",
+                "Delete Client"))
+            {
+                StatusMessage = "Client deletion cancelled.";
+                return;
+            }
 
             try
             {
@@ -249,9 +282,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not delete the client because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not delete the client.";
+                StatusMessage = "An unexpected error occurred while deleting the client.";
                 return;
             }
 
@@ -281,6 +319,33 @@ namespace Eurodan.WPF.ViewModels
             foreach (var client in newClients)
             {
                 Clients.Add(client);
+            }
+        }
+
+        private void ClearClientForm()
+        {
+            SelectedClient = null;
+            CompanyName = "";
+            ContactName = "";
+            Email = "";
+            Phone = "";
+            StatusMessage = "";
+        }
+
+        public void Refresh()
+        {
+            ClearClientForm();
+            try
+            {
+                LoadClients();
+            }
+            catch (DbException)
+            {
+                StatusMessage = "Could not refresh the client list due to a database error. Please try again.";
+            }
+            catch (Exception)
+            {
+                StatusMessage = "An unexpected error occurred while refreshing the client list.";
             }
         }
     }

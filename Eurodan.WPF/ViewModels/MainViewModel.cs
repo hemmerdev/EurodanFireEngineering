@@ -1,5 +1,6 @@
 ﻿using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using Eurodan.WPF.ViewModels.enums;
 using System.ComponentModel;
 
@@ -58,29 +59,27 @@ namespace Eurodan.WPF.ViewModels
             ClientService clientService,
             BuildingService buildingService,
             TechnicalIssueService technicalIssueService,
-            ProjectService projectService)
+            ProjectService projectService,
+            IConfirmationService confirmationService)
         {
             ProjectOverview = new ProjectOverviewViewModel(projectService);
             ProjectManagement = new ProjectViewModel(projectService);
-            ProjectDetails = new ProjectDetailsViewModel(projectService);
-            BuildingManagement = new BuildingViewModel(buildingService);
-            ClientManagement = new ClientViewModel(clientService);
-            TechnicalIssueManagement = new TechnicalIssueViewModel(technicalIssueService);
+            ProjectDetails = new ProjectDetailsViewModel(projectService, confirmationService);
+            BuildingManagement = new BuildingViewModel(buildingService, confirmationService);
+            ClientManagement = new ClientViewModel(clientService, confirmationService);
+            TechnicalIssueManagement = new TechnicalIssueViewModel(technicalIssueService, confirmationService);
 
             ShowProjectOverviewCommand =
                 new RelayCommand(_ =>
                 {
-                    ProjectOverview.LoadProjectsCommand.Execute(null); // Load projects before navigating to ProjectOverview
-                    // TODO: Refresh logic goes here once implemented and if needed
+                    ProjectOverview.Refresh();
                     CurrentViewModel = ProjectOverview;
                 });
 
             ShowProjectCommand =
                 new RelayCommand(_ =>
                 {
-                    ProjectManagement.LoadProjectLookups(); // Load lookups before navigating to ProjectManagement
-
-                    // TODO: Refresh logic goes here once implemented and if needed
+                    ProjectManagement.Refresh();
                     CurrentViewModel = ProjectManagement;
                 });
 
@@ -111,20 +110,20 @@ namespace Eurodan.WPF.ViewModels
             ShowBuildingCommand =
                 new RelayCommand(_ =>
                 {
-                    // TODO: Refresh logic goes here once implemented and if needed
+                    BuildingManagement.Refresh();
                     CurrentViewModel = BuildingManagement;
                 });
 
             ShowClientCommand = new RelayCommand(_ =>
             {
-                // TODO: Refresh logic goes here once implemented and if needed
+                ClientManagement.Refresh();
                 CurrentViewModel = ClientManagement;
             });
 
             ShowTechnicalIssueCommand =
                 new RelayCommand(_ =>
                 {
-                    // TODO: Refresh logic goes here once implemented and if needed
+                    TechnicalIssueManagement.Refresh();
                     CurrentViewModel = TechnicalIssueManagement;
                 });
 

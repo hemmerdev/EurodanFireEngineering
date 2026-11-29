@@ -1,14 +1,16 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using System.Collections.ObjectModel;
-using System.Windows.Input;
+using System.Data.Common;
 
 namespace Eurodan.WPF.ViewModels
 {
     public class BuildingViewModel : ViewModelBase
     {
         private readonly BuildingService _buildingService;
+        private readonly IConfirmationService _confirmationService;
 
         public ObservableCollection<Building> Buildings { get; } = new();
 
@@ -23,9 +25,11 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _selectedBuilding = value;
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsEditMode));
 
                     DeleteBuildingCommand.RaiseCanExecuteChanged();
                     UpdateBuildingCommand.RaiseCanExecuteChanged();
+                    RegisterBuildingCommand.RaiseCanExecuteChanged();
 
                     Name = value?.Name ?? string.Empty;
                     Address = value?.Address ?? string.Empty;
@@ -75,20 +79,31 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        public ICommand RegisterBuildingCommand { get; }
+        public bool IsEditMode => SelectedBuilding != null;
+
+        public RelayCommand RegisterBuildingCommand { get; }
         public RelayCommand UpdateBuildingCommand { get; }
         public RelayCommand DeleteBuildingCommand { get; }
+        public RelayCommand ClearBuildingFormCommand { get; }
 
-        public BuildingViewModel(BuildingService buildingService)
+        public BuildingViewModel(
+            BuildingService buildingService,
+            IConfirmationService confirmationService)
         {
             _buildingService = buildingService;
-            RegisterBuildingCommand = new RelayCommand(RegisterBuilding);
+            _confirmationService = confirmationService;
+
+            RegisterBuildingCommand = new RelayCommand(
+                RegisterBuilding,
+                _ => !IsEditMode);
             UpdateBuildingCommand = new RelayCommand(
                 UpdateBuilding,
                 _ => SelectedBuilding != null);
             DeleteBuildingCommand = new RelayCommand(
                 DeleteBuilding,
                 _ => SelectedBuilding != null);
+            ClearBuildingFormCommand = new RelayCommand(
+                _ => ClearBuildingForm()); // Lambda expression to call ClearBuildingForm without parameters
             LoadBuildings();
         }
 
@@ -117,9 +132,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not save the building because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not save the building.";
+                StatusMessage = "An unexpected error occurred while saving the building.";
                 return;
             }
 
@@ -163,9 +183,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not update the building because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not update the building.";
+                StatusMessage = "An unexpected error occurred while updating the building.";
                 return;
             }
 
@@ -188,9 +213,17 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = "Please select a building to delete.";
                 return;
             }
-            
+
             int buildingId = SelectedBuilding.BuildingId;
             string name = SelectedBuilding.Name;
+
+            if (!_confirmationService.Confirm(
+                $"Are you sure you want to delete building: {name}?",
+                "Delete Building"))
+            {
+                StatusMessage = "Building deletion cancelled.";
+                return;
+            }
 
             try
             {
@@ -212,9 +245,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not delete the building because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not delete the building.";
+                StatusMessage = "An unexpected error occurred while deleting the building.";
                 return;
             }
 
@@ -242,6 +280,31 @@ namespace Eurodan.WPF.ViewModels
             foreach (var building in newBuildings)
             {
                 Buildings.Add(building);
+            }
+        }
+
+        private void ClearBuildingForm()
+        {
+            SelectedBuilding = null;
+            Name = "";
+            Address = "";
+            StatusMessage = "";
+        }
+
+        public void Refresh()
+        {
+            ClearBuildingForm();
+            try
+            {
+                LoadBuildings();
+            }
+            catch (DbException)
+            {
+                StatusMessage = "Could not refresh the building list because of a database error. Please try again.";
+            }
+            catch (Exception)
+            {
+                StatusMessage = "An unexpected error occurred while refreshing the building list.";
             }
         }
     }

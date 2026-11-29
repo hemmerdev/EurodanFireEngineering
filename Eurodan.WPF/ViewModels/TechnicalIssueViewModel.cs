@@ -1,21 +1,18 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
+using Eurodan.WPF.Services;
 using System.Collections.ObjectModel;
-using System.Windows.Input;
+using System.Data.Common;
 
 namespace Eurodan.WPF.ViewModels
 {
     public class TechnicalIssueViewModel : ViewModelBase
     {
         private readonly TechnicalIssueService _technicalIssueService;
-
+        private readonly IConfirmationService _confirmationService;
         public ObservableCollection<TechnicalIssue> TechnicalIssues { get; } = new();
-
         private TechnicalIssue? _selectedIssue;
-
-
-
         public TechnicalIssue? SelectedIssue
         {
 
@@ -26,9 +23,11 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _selectedIssue = value;
                     OnPropertyChanged();
-                    
+                    OnPropertyChanged(nameof(IsEditMode));
+
                     DeleteIssueCommand.RaiseCanExecuteChanged();
                     UpdateIssueCommand.RaiseCanExecuteChanged();
+                    AddIssueCommand.RaiseCanExecuteChanged();
 
                     Name = value?.Name ?? string.Empty;
                     Description = value?.Description;
@@ -79,21 +78,31 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        public ICommand AddIssueCommand { get; }
+        public bool IsEditMode => SelectedIssue != null;
+
+        public RelayCommand AddIssueCommand { get; }
         public RelayCommand UpdateIssueCommand { get; }
         public RelayCommand DeleteIssueCommand { get; }
+        public RelayCommand ClearIssueFormCommand { get; }
 
-
-        public TechnicalIssueViewModel(TechnicalIssueService technicalIssueService)
+        public TechnicalIssueViewModel(
+            TechnicalIssueService technicalIssueService,
+            IConfirmationService confirmationService)
         {
             _technicalIssueService = technicalIssueService;
-            AddIssueCommand = new RelayCommand(AddIssue);
+            _confirmationService = confirmationService;
+
+            AddIssueCommand = new RelayCommand(
+                AddIssue,
+                _ => !IsEditMode);
             UpdateIssueCommand = new RelayCommand(
                 UpdateIssue,
                 _ => SelectedIssue != null);
             DeleteIssueCommand = new RelayCommand(
                 DeleteIssue,
                 _ => SelectedIssue != null);
+            ClearIssueFormCommand = new RelayCommand(
+                _ => ClearIssueForm());
 
             LoadIssues();
         }
@@ -122,9 +131,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not save the technical issue because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not save the technical issue.";
+                StatusMessage = "An unexpected error occurred while saving the technical issue.";
                 return;
             }
 
@@ -170,9 +184,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not update the technical issue because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not update the technical issue.";
+                StatusMessage = "An unexpected error occurred while updating the technical issue.";
                 return;
             }
 
@@ -203,6 +222,14 @@ namespace Eurodan.WPF.ViewModels
             int technicalIssueId = SelectedIssue.TechnicalIssueId;
             string name = SelectedIssue.Name;
 
+            if (!_confirmationService.Confirm(
+                $"Are you sure you want to delete technical issue: {name}?",
+                "Delete Technical Issue"))
+            {
+                StatusMessage = "Technical issue deletion cancelled.";
+                return;
+            }
+
             try
             {
                 bool deleted = _technicalIssueService.DeleteTechnicalIssue(technicalIssueId);
@@ -223,9 +250,14 @@ namespace Eurodan.WPF.ViewModels
                 StatusMessage = ex.Message;
                 return;
             }
+            catch (DbException)
+            {
+                StatusMessage = "Could not delete the technical issue because of a database error. Please try again.";
+                return;
+            }
             catch (Exception)
             {
-                StatusMessage = "Could not delete the technical issue.";
+                StatusMessage = "An unexpected error occurred while deleting the technical issue.";
                 return;
             }
 
@@ -253,6 +285,34 @@ namespace Eurodan.WPF.ViewModels
             foreach (var issue in newIssues)
             {
                 TechnicalIssues.Add(issue);
+            }
+        }
+
+        private void ClearIssueForm()
+        {
+            SelectedIssue = null;
+            Name = "";
+            Description = "";
+            StatusMessage = "";
+        }
+
+        public void Refresh()
+        {
+            ClearIssueForm();
+
+            try
+            {
+                LoadIssues();
+            }
+            catch (DbException)
+            {
+                StatusMessage = "Could not load the technical issues because of a database error. Please try again.";
+                return;
+            }
+            catch (Exception)
+            {
+                StatusMessage = "An unexpected error occurred while loading the technical issues.";
+                return;
             }
         }
     }

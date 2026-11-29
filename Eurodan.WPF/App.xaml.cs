@@ -1,6 +1,7 @@
 ﻿using Eurodan.Core.Services;
 using Eurodan.Data;
 using Eurodan.Data.Repositories;
+using Eurodan.WPF.Services;
 using Eurodan.WPF.ViewModels;
 using Microsoft.Extensions.Configuration;
 using System.Data.Common;
@@ -70,8 +71,17 @@ namespace Eurodan.WPF
                     buildingClassRepository,
                     technicalIssueRepository);
 
+                // Initialize the confirmation service
+                IConfirmationService confirmationService =
+                    new MessageBoxConfirmationService();
+
                 // Initialize the MainViewModel and MainWindow
-                MainViewModel mainViewModel = new(clientService, buildingService, technicalIssueService, projectService);
+                MainViewModel mainViewModel = new(
+                    clientService,
+                    buildingService,
+                    technicalIssueService,
+                    projectService,
+                    confirmationService);
                 MainWindow mainWindow = new(mainViewModel);
                 mainWindow.Show();
             }
