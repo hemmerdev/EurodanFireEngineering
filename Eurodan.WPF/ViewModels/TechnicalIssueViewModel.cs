@@ -25,12 +25,12 @@ namespace Eurodan.WPF.ViewModels
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(IsEditMode));
 
+                    Name = value?.Name ?? string.Empty;
+                    Description = value?.Description;
+
                     DeleteIssueCommand.RaiseCanExecuteChanged();
                     UpdateIssueCommand.RaiseCanExecuteChanged();
                     AddIssueCommand.RaiseCanExecuteChanged();
-
-                    Name = value?.Name ?? string.Empty;
-                    Description = value?.Description;
                 }
             }
         }
@@ -45,9 +45,10 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _name = value;
                     OnPropertyChanged();
+                    AddIssueCommand.RaiseCanExecuteChanged();
+                    UpdateIssueCommand.RaiseCanExecuteChanged();
                 }
             }
-
         }
 
         private string? _description;
@@ -60,6 +61,7 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _description = value;
                     OnPropertyChanged();
+                    UpdateIssueCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -94,17 +96,29 @@ namespace Eurodan.WPF.ViewModels
 
             AddIssueCommand = new RelayCommand(
                 AddIssue,
-                _ => !IsEditMode);
+                _ => !IsEditMode && !string.IsNullOrWhiteSpace(Name));
             UpdateIssueCommand = new RelayCommand(
                 UpdateIssue,
-                _ => SelectedIssue != null);
+                CanUpdateIssue);
             DeleteIssueCommand = new RelayCommand(
                 DeleteIssue,
-                _ => SelectedIssue != null);
+                _ => IsEditMode);
             ClearIssueFormCommand = new RelayCommand(
                 _ => ClearIssueForm());
 
             LoadIssues();
+        }
+
+        private bool CanUpdateIssue(object? parameter)
+        {
+            if (SelectedIssue is null || string.IsNullOrWhiteSpace(Name))
+            {
+                return false;
+            }
+
+            return SelectedIssue.Name.Trim() != Name.Trim() ||
+                   (SelectedIssue.Description ?? string.Empty).Trim() !=
+                   (Description ?? string.Empty).Trim();
         }
 
         private void AddIssue(object? parameter)
