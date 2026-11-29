@@ -27,12 +27,12 @@ namespace Eurodan.WPF.ViewModels
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(IsEditMode));
 
+                    Name = value?.Name ?? string.Empty;
+                    Address = value?.Address ?? string.Empty;
+
                     DeleteBuildingCommand.RaiseCanExecuteChanged();
                     UpdateBuildingCommand.RaiseCanExecuteChanged();
                     RegisterBuildingCommand.RaiseCanExecuteChanged();
-
-                    Name = value?.Name ?? string.Empty;
-                    Address = value?.Address ?? string.Empty;
                 }
             }
         }
@@ -47,6 +47,8 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _name = value;
                     OnPropertyChanged();
+                    RegisterBuildingCommand.RaiseCanExecuteChanged();
+                    UpdateBuildingCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -61,6 +63,8 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _address = value;
                     OnPropertyChanged();
+                    RegisterBuildingCommand.RaiseCanExecuteChanged();
+                    UpdateBuildingCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -95,16 +99,31 @@ namespace Eurodan.WPF.ViewModels
 
             RegisterBuildingCommand = new RelayCommand(
                 RegisterBuilding,
-                _ => !IsEditMode);
+                _ => !IsEditMode &&
+                     !string.IsNullOrWhiteSpace(Name) &&
+                     !string.IsNullOrWhiteSpace(Address));
             UpdateBuildingCommand = new RelayCommand(
                 UpdateBuilding,
-                _ => SelectedBuilding != null);
+                CanUpdateBuilding);
             DeleteBuildingCommand = new RelayCommand(
                 DeleteBuilding,
-                _ => SelectedBuilding != null);
+                _ => IsEditMode);
             ClearBuildingFormCommand = new RelayCommand(
                 _ => ClearBuildingForm()); // Lambda expression to call ClearBuildingForm without parameters
             LoadBuildings();
+        }
+
+        private bool CanUpdateBuilding(object? parameter)
+        {
+            if (SelectedBuilding is null ||
+                string.IsNullOrWhiteSpace(Name) ||
+                string.IsNullOrWhiteSpace(Address))
+            {
+                return false; // Disable updateif no building is selected or if name or address is empty
+            }
+
+            return SelectedBuilding.Name.Trim() != Name.Trim() ||
+                   SelectedBuilding.Address.Trim() != Address.Trim();
         }
 
         private void RegisterBuilding(object? parameter)

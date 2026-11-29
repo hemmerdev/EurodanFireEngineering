@@ -27,14 +27,14 @@ namespace Eurodan.WPF.ViewModels
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(IsEditMode));
 
-                    DeleteClientCommand.RaiseCanExecuteChanged();
-                    UpdateClientCommand.RaiseCanExecuteChanged();
-                    RegisterClientCommand.RaiseCanExecuteChanged();
-
                     CompanyName = value?.CompanyName ?? string.Empty;
                     ContactName = value?.ContactName;
                     Email = value?.Email;
                     Phone = value?.Phone;
+
+                    DeleteClientCommand.RaiseCanExecuteChanged();
+                    RegisterClientCommand.RaiseCanExecuteChanged();
+                    UpdateClientCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -49,6 +49,8 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _companyName = value;
                     OnPropertyChanged();
+                    RegisterClientCommand.RaiseCanExecuteChanged();
+                    UpdateClientCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -63,6 +65,7 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _contactName = value;
                     OnPropertyChanged();
+                    UpdateClientCommand.RaiseCanExecuteChanged();
                 }
 
             }
@@ -78,6 +81,7 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _email = value;
                     OnPropertyChanged();
+                    UpdateClientCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -92,6 +96,7 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _phone = value;
                     OnPropertyChanged();
+                    UpdateClientCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -126,16 +131,33 @@ namespace Eurodan.WPF.ViewModels
 
             RegisterClientCommand = new RelayCommand(
                 RegisterClient,
-                _ => !IsEditMode);
+                _ => !IsEditMode && !string.IsNullOrWhiteSpace(CompanyName));
             UpdateClientCommand = new RelayCommand(
                 UpdateClient,
-                _ => SelectedClient != null);
+                CanUpdateClient);
             DeleteClientCommand = new RelayCommand(
                 DeleteClient,
-                _ => SelectedClient != null);
+                _ => IsEditMode);
             ClearClientFormCommand = new RelayCommand(
                 _ => ClearClientForm()); // Lambda expression to call ClearClientForm without parameters
             LoadClients();
+        }
+
+        private bool CanUpdateClient(object? parameter)
+        {
+            if (SelectedClient is null ||
+                string.IsNullOrWhiteSpace(CompanyName))
+            {
+                return false; // Cannot update if no client is selected or if the company name is empty.
+            }
+
+            return SelectedClient.CompanyName.Trim() != CompanyName.Trim() ||  // Trim() so spaces do not count as a change
+                   (SelectedClient.ContactName ?? string.Empty).Trim() !=   // null coalescing operator to handle null values, since null != empty string
+                   (ContactName ?? string.Empty).Trim() ||
+                   (SelectedClient.Email ?? string.Empty).Trim() !=
+                   (Email ?? string.Empty).Trim() ||
+                   (SelectedClient.Phone ?? string.Empty).Trim() !=
+                   (Phone ?? string.Empty).Trim();
         }
 
         private void RegisterClient(object? parameter)
