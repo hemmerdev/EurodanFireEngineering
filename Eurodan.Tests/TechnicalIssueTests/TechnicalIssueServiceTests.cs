@@ -60,7 +60,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when TechnicalIssue is still assigned to project.
         [TestMethod]
-        public void DeleteTechnicalIssue_Still_Assigned()
+        public void DeleteTechnicalIssue_AssignedToActiveProject_ThrowsInvalidOperationException()
         {
             var technicalIssueRepository = new FakeTechnicalIssueRepository();
             var projectRepository = new FakeProjectRepository();
@@ -90,7 +90,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when TechnicalIssue is still assigned to an archived project.
         [TestMethod]
-        public void DeleteTechnicalIssue_Still_Assigned_Archived()
+        public void DeleteTechnicalIssue_AssignedToArchivedProject_ThrowsInvalidOperationException()
         {
             var technicalIssueRepository = new FakeTechnicalIssueRepository();
             var projectRepository = new FakeProjectRepository();
@@ -120,7 +120,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed with an ID that does not exist.
         [TestMethod]
-        public void DeleteTechnicalIssue_Unknown_Id()
+        public void DeleteTechnicalIssue_UnknownId_ReturnsFalse()
         {
             var technicalIssueRepository = new FakeTechnicalIssueRepository();
             var projectRepository = new FakeProjectRepository();
@@ -143,7 +143,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when TechnicalIssue is not assigned to a project. 
         [TestMethod]
-        public void DeleteTechnicalIssue_Not_Assigned()
+        public void DeleteTechnicalIssue_NotAssignedToActiveProject_ReturnsTrue()
         {
             var technicalIssueRepository = new FakeTechnicalIssueRepository();
             var projectRepository = new FakeProjectRepository();
@@ -173,7 +173,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when TechnicalIssue is not assigned to an archived project.
         [TestMethod]
-        public void DeleteTechnicalIssue_Not_Assigned_Archived()
+        public void DeleteTechnicalIssue_NotAssignedToArchivedProject_ReturnsTrue()
         {
             var technicalIssueRepository = new FakeTechnicalIssueRepository();
             var projectRepository = new FakeProjectRepository();
