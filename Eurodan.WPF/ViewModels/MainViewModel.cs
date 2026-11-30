@@ -1,7 +1,7 @@
 ﻿using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
 using Eurodan.WPF.Services;
-using Eurodan.WPF.ViewModels.enums;
+using Eurodan.WPF.ViewModels.Enums;
 using System.ComponentModel;
 
 namespace Eurodan.WPF.ViewModels

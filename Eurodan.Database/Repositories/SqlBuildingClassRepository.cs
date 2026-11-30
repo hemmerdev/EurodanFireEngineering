@@ -40,7 +40,7 @@ namespace Eurodan.Data.Repositories
             using (SqlConnection connection = new(_connectionString))
             {
                 using SqlCommand cmd = new(query, connection);
-                cmd.Parameters.AddWithValue("@BuildingClassId", id);
+                cmd.Parameters.Add("@BuildingClassId", SqlDbType.Int).Value = id;
                 connection.Open();
 
                 using SqlDataReader reader = cmd.ExecuteReader();

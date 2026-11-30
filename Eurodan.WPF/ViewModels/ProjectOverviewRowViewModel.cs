@@ -1,5 +1,5 @@
 ﻿using Eurodan.Core.Models;
-using Eurodan.WPF.ViewModels.enums;
+using Eurodan.WPF.ViewModels.Enums;
 
 // Represents a single row in the Project Overview view
 namespace Eurodan.WPF.ViewModels

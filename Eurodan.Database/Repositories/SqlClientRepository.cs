@@ -83,7 +83,7 @@ namespace Eurodan.Data.Repositories
             using (SqlConnection connection = new(_connectionString))
             {
                 using SqlCommand cmd = new(query, connection);
-                cmd.Parameters.AddWithValue("@ClientId", id);
+                cmd.Parameters.Add("@ClientId", SqlDbType.Int).Value = id;
                 connection.Open();
 
                 using SqlDataReader reader = cmd.ExecuteReader();
