@@ -114,7 +114,7 @@
                             </Style>
                         </WrapPanel.Style>
 
-                        <Button Content="Update issue"
+                        <Button Content="Update technical issue"
                                 Command="{Binding UpdateTechnicalIssueCommand}"
                                 Style="{StaticResource PrimaryButtonStyle}"
                                 Margin="10,0,8,0"/>

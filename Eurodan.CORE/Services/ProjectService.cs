@@ -208,7 +208,9 @@ namespace Eurodan.Core.Services
         {
             ValidateProject(project);
 
-            Project? existingProject = _projectRepository.GetById(project.ProjectId) ?? throw new ArgumentException("The project to update could not be found.");
+            Project? existingProject =
+                _projectRepository.GetById(project.ProjectId) ??
+                    throw new ArgumentException("The project to update could not be found.");
 
             // Check the stored project, not the one from the form: the form builds a new project, so its IsArchived is always false
             if (existingProject.IsArchived)

@@ -9,7 +9,7 @@ namespace Eurodan.Tests
     public class TechnicalIssueServiceTests
     {
         [TestMethod]
-        public void CreateTechnicalIssue_DuplicateName_ThrowsArgumentException()
+        public void RegisterTechnicalIssue_DuplicateName_ThrowsArgumentException()
         {
             // Arrange
             var technicalIssueRepository = new FakeTechnicalIssueRepository();
