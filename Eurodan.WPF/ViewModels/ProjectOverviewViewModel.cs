@@ -360,9 +360,8 @@ namespace Eurodan.WPF.ViewModels
                 OnPropertyChanged(nameof(FilteredBuildingClassOptions));
 
                 _allProjectRows = rows; // Store the complete list of rows for future filtering
-                ApplyFilters();
 
-                return true;
+                return ApplyFilters(); // Return the result of ApplyFilters to indicate success or failure
             }
             catch (DbException)
             {
@@ -371,7 +370,7 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        private void ApplyFilters()
+        private bool ApplyFilters()
         {
             string projectSearchText = ProjectSearchText?.Trim() ?? string.Empty;
             string clientSearchText = ClientSearchText?.Trim() ?? string.Empty;
@@ -401,7 +400,7 @@ namespace Eurodan.WPF.ViewModels
                 paymentDueDateFrom > paymentDueDateTo)
             {
                 StatusMessage = "The 'From' date must be on or before the 'To' date. Results have not been updated.";
-                return;
+                return false;
             }
 
             Projects.Clear();
@@ -518,6 +517,8 @@ namespace Eurodan.WPF.ViewModels
             {
                 StatusMessage = $"{Projects.Count} project(s) displayed.";
             }
+
+            return true;
         }
 
         public void Refresh()
