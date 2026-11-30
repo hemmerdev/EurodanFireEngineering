@@ -112,57 +112,15 @@ namespace Eurodan.Data.Repositories
 
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-
                     while (reader.Read())
                     {
                         projects.Add(MapProject(reader));
                     }
                 }
 
-                // Fetch associated buildings for each project
-                string buildingQuery = @"SELECT * FROM dbo.vwProjectBuildings pb
-                                         WHERE pb.ProjectId = @ProjectId";
-
                 foreach (var project in projects)
                 {
-                    using SqlCommand buildingCmd = new(buildingQuery, connection);
-                    buildingCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = project.ProjectId;
-                    using SqlDataReader buildingReader = buildingCmd.ExecuteReader();
-
-                    while (buildingReader.Read())
-                    {
-                        project.Buildings.Add(MapBuilding(buildingReader));
-                    }
-                }
-
-                // Fetch associated building classes for each project
-                string buildingClassQuery = @"SELECT * FROM dbo.vwProjectBuildingClasses pbc
-                                              WHERE pbc.ProjectId = @ProjectId";
-
-                foreach (var project in projects)
-                {
-                    using SqlCommand buildingClassCmd = new(buildingClassQuery, connection);
-                    buildingClassCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = project.ProjectId;
-                    using SqlDataReader buildingClassReader = buildingClassCmd.ExecuteReader();
-                    while (buildingClassReader.Read())
-                    {
-                        project.BuildingClasses.Add(MapBuildingClass(buildingClassReader));
-                    }
-                }
-
-                // Fetch associated technical issues for each project
-                string technicalIssueQuery = @"SELECT * FROM dbo.vwProjectTechnicalIssues pti
-                                             WHERE pti.ProjectId = @ProjectId";
-
-                foreach (var project in projects)
-                {
-                    using SqlCommand technicalIssueCmd = new(technicalIssueQuery, connection);
-                    technicalIssueCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = project.ProjectId;
-                    using SqlDataReader technicalIssueReader = technicalIssueCmd.ExecuteReader();
-                    while (technicalIssueReader.Read())
-                    {
-                        project.TechnicalIssues.Add(MapTechnicalIssue(technicalIssueReader));
-                    }
+                    LoadProjectAssociations(project, connection);
                 }
             }
 
@@ -195,48 +153,7 @@ namespace Eurodan.Data.Repositories
                     return null;
                 }
 
-                // Fetch associated buildings for the project
-                string buildingQuery = @"SELECT * FROM dbo.vwProjectBuildings pb
-                                         WHERE pb.ProjectId = @ProjectId";
-
-                using SqlCommand buildingCmd = new(buildingQuery, connection);
-                buildingCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = id;
-
-                using (SqlDataReader buildingReader = buildingCmd.ExecuteReader())
-                {
-                    while (buildingReader.Read())
-                    {
-                        project.Buildings.Add(MapBuilding(buildingReader));
-                    }
-                }
-
-                // Fetch associated building classes for the project
-                string buildingClassQuery = @"SELECT * FROM dbo.vwProjectBuildingClasses pbc
-                                              WHERE pbc.ProjectId = @ProjectId";
-
-                using SqlCommand buildingClassCmd = new(buildingClassQuery, connection);
-                buildingClassCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = id;
-
-                using (SqlDataReader buildingClassReader = buildingClassCmd.ExecuteReader())
-                {
-                    while (buildingClassReader.Read())
-                    {
-                        project.BuildingClasses.Add(MapBuildingClass(buildingClassReader));
-                    }
-                }
-
-                // Fetch associated technical issues for the project
-                string technicalIssueQuery = @"SELECT * FROM dbo.vwProjectTechnicalIssues pti
-                                               WHERE pti.ProjectId = @ProjectId";
-
-                using SqlCommand technicalIssueCmd = new(technicalIssueQuery, connection);
-                technicalIssueCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = id;
-
-                using SqlDataReader technicalIssueReader = technicalIssueCmd.ExecuteReader();
-                while (technicalIssueReader.Read())
-                {
-                    project.TechnicalIssues.Add(MapTechnicalIssue(technicalIssueReader));
-                }
+                LoadProjectAssociations(project, connection);
             }
 
             return project;
@@ -395,7 +312,7 @@ namespace Eurodan.Data.Repositories
             };
         }
 
-        // Helper method to insert associated buildings, building classes, and technical issues for a project
+        // Helper methods to insert or load associated buildings, building classes, and technical issues for a project
         private static void InsertProjectAssociations(
             Project project,
             int projectId,
@@ -434,6 +351,52 @@ namespace Eurodan.Data.Repositories
                 technicalIssuesCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = projectId;
                 technicalIssuesCmd.Parameters.Add("@TechnicalIssueId", SqlDbType.Int).Value = technicalIssue.TechnicalIssueId;
                 technicalIssuesCmd.ExecuteNonQuery();
+            }
+        }
+
+        private static void LoadProjectAssociations(Project project, SqlConnection connection)
+        {
+            // Fetch associated buildings for the project
+            string buildingQuery = @"SELECT * FROM dbo.vwProjectBuildings pb
+                                         WHERE pb.ProjectId = @ProjectId";
+
+            using SqlCommand buildingCmd = new(buildingQuery, connection);
+            buildingCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = project.ProjectId;
+
+            using (SqlDataReader buildingReader = buildingCmd.ExecuteReader())
+            {
+                while (buildingReader.Read())
+                {
+                    project.Buildings.Add(MapBuilding(buildingReader));
+                }
+            }
+
+            // Fetch associated building classes for the project
+            string buildingClassQuery = @"SELECT * FROM dbo.vwProjectBuildingClasses pbc
+                                              WHERE pbc.ProjectId = @ProjectId";
+
+            using SqlCommand buildingClassCmd = new(buildingClassQuery, connection);
+            buildingClassCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = project.ProjectId;
+
+            using (SqlDataReader buildingClassReader = buildingClassCmd.ExecuteReader())
+            {
+                while (buildingClassReader.Read())
+                {
+                    project.BuildingClasses.Add(MapBuildingClass(buildingClassReader));
+                }
+            }
+
+            // Fetch associated technical issues for the project
+            string technicalIssueQuery = @"SELECT * FROM dbo.vwProjectTechnicalIssues pti
+                                               WHERE pti.ProjectId = @ProjectId";
+
+            using SqlCommand technicalIssueCmd = new(technicalIssueQuery, connection);
+            technicalIssueCmd.Parameters.Add("@ProjectId", SqlDbType.Int).Value = project.ProjectId;
+
+            using SqlDataReader technicalIssueReader = technicalIssueCmd.ExecuteReader();
+            while (technicalIssueReader.Read())
+            {
+                project.TechnicalIssues.Add(MapTechnicalIssue(technicalIssueReader));
             }
         }
     }
