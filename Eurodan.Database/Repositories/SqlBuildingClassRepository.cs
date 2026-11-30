@@ -1,6 +1,7 @@
 ﻿using Eurodan.Core.Interfaces;
 using Eurodan.Core.Models;
 using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace Eurodan.Data.Repositories
 {

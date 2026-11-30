@@ -47,8 +47,6 @@ namespace Eurodan.WPF.ViewModels
         // Navigation commands 
         public RelayCommand ShowProjectOverviewCommand { get; }
         public RelayCommand ShowProjectCommand { get; }
-        // Shows the selected project's details in the bottom panel of Project Overview.
-        public RelayCommand ShowProjectDetailsCommand { get; }
         public RelayCommand CloseProjectDetailsCommand { get; }
         public RelayCommand OpenProjectFormForEditingCommand { get; }
         public RelayCommand ShowBuildingCommand { get; }
@@ -81,13 +79,6 @@ namespace Eurodan.WPF.ViewModels
                 {
                     ProjectManagement.Refresh();
                     CurrentViewModel = ProjectManagement;
-                });
-
-            ShowProjectDetailsCommand =
-                new RelayCommand(parameter =>
-                {
-                    ProjectDetails.LoadProjectDetailsCommand.Execute(parameter);
-                    CurrentViewModel = ProjectOverview;
                 });
 
             CloseProjectDetailsCommand =
@@ -160,8 +151,8 @@ namespace Eurodan.WPF.ViewModels
 
                 if (selectedRow != null)
                 {
-                    ShowProjectDetailsCommand.Execute(
-                        selectedRow.Project.ProjectId);
+                    ProjectDetails.LoadProjectDetails(selectedRow.Project.ProjectId);
+                    CurrentViewModel = ProjectOverview;
                 }
             }
         }

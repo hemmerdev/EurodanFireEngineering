@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Eurodan.WPF.Views"
-             xmlns:enums="clr-namespace:Eurodan.WPF.ViewModels.enums"
+             xmlns:enums="clr-namespace:Eurodan.WPF.ViewModels.Enums"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800"
              Background="#202020" Foreground="#EEEEEE">

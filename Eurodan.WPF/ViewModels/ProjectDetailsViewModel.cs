@@ -14,7 +14,6 @@ namespace Eurodan.WPF.ViewModels
         private string _statusMessage = string.Empty;
         private readonly IConfirmationService _confirmationService;
 
-        public RelayCommand LoadProjectDetailsCommand { get; }
         public RelayCommand ArchiveProjectCommand { get; }
         public RelayCommand UnarchiveProjectCommand { get; }
 
@@ -82,7 +81,6 @@ namespace Eurodan.WPF.ViewModels
             _projectService = projectService;
             _confirmationService = confirmationService;
 
-            LoadProjectDetailsCommand = new RelayCommand(LoadProjectDetails);
             ArchiveProjectCommand = new RelayCommand(ArchiveProject);
             UnarchiveProjectCommand = new RelayCommand(UnarchiveProject);
         }
@@ -92,14 +90,14 @@ namespace Eurodan.WPF.ViewModels
             StatusMessage = message;
         }
 
-        private void LoadProjectDetails(object? parameter)
+        public void LoadProjectDetails(int projectId)
         {
             // Clear the previous details before loading the next selected project.
             SelectedProject = null;
             SelectedClient = null;
             StatusMessage = string.Empty;
 
-            if (parameter is not int projectId || projectId <= 0)
+            if (projectId <= 0)
             {
                 StatusMessage = "Select a project to view its details.";
                 return;
