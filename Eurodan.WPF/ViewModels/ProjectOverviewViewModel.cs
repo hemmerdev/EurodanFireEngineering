@@ -436,18 +436,9 @@ namespace Eurodan.WPF.ViewModels
                 bool matchesArchiveFilter = (ShowActiveProjects && !row.Project.IsArchived) ||
                                             (ShowArchivedProjects && row.Project.IsArchived);
 
-                // Check if the row matches the selected payment status filter
-                bool hasPaymentAmounts = row.Project.InvoicedAmount.HasValue &&
-                                         row.Project.OutstandingAmount.HasValue;
-
-                bool matchesPaymentStatusFilter = SelectedStatusFilter switch
-                {
-                    PaymentStatusFilter.All => true,                                            // All projects match the "All" filter
-                    PaymentStatusFilter.Paid => row.Project.IsPaid,                             // Only projects that are paid match the "Paid" filter
-                    PaymentStatusFilter.NotPaid => hasPaymentAmounts && !row.Project.IsPaid,    // Only projects that have invoiced and outstand amount and are not paid match the "NotPaid" filter
-                    PaymentStatusFilter.NotSpecified => !hasPaymentAmounts,                     // Only projects that do not have invoiced or outstanding amounts match the "NotSpecified" filter
-                    _ => false
-                };
+                // A row matches the payment status filter if either filter is set to "All", or if the row's payment status matches the selected filter.
+                bool matchesPaymentStatusFilter = SelectedStatusFilter == PaymentStatusFilter.All ||
+                                                  SelectedStatusFilter == row.PaymentStatus;
 
                 // Check if the row matches the payment due date range filter                
                 bool hasPaymentDueDateFilter =

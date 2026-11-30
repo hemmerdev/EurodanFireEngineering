@@ -450,8 +450,8 @@
 
                             <!-- Green pill when paid  -->
                             <DataTemplate.Triggers>
-                                <DataTrigger Binding="{Binding Project.IsPaid}"
-                                             Value="True">
+                                <DataTrigger Binding="{Binding PaymentStatus}"
+                                             Value="{x:Static enums:PaymentStatusFilter.Paid}">
                                     <Setter TargetName="PaymentStatusText"
                                             Property="Text"
                                             Value="Paid"/>
@@ -464,21 +464,8 @@
                                 </DataTrigger>
 
                                 <!-- Show "Not specified" pill when invoiced amount or outstanding amount is missing -->
-                                <DataTrigger Binding="{Binding Project.InvoicedAmount}"
-                                             Value="{x:Null}">
-                                    <Setter TargetName="PaymentStatusText"
-                                            Property="Text"
-                                            Value="Not specified"/>
-                                    <Setter TargetName="PaymentStatusPill"
-                                            Property="Background"
-                                            Value="#3A3A3A"/>
-                                    <Setter TargetName="PaymentStatusText"
-                                            Property="Foreground"
-                                            Value="#CCCCCC"/>
-                                </DataTrigger>
-
-                                <DataTrigger Binding="{Binding Project.OutstandingAmount}"
-                                             Value="{x:Null}">
+                                <DataTrigger Binding="{Binding PaymentStatus}"
+                                             Value="{x:Static enums:PaymentStatusFilter.NotSpecified}">
                                     <Setter TargetName="PaymentStatusText"
                                             Property="Text"
                                             Value="Not specified"/>
