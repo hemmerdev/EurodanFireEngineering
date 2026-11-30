@@ -3,16 +3,12 @@ using Eurodan.Core.Models;
 
 namespace Eurodan.Core.Services
 {
-    public class TechnicalIssueService
+    public class TechnicalIssueService(
+        IRepository<TechnicalIssue> technicalIssueRepository,
+        IReadOnlyRepository<Project> projectRepository)
     {
-        private readonly IRepository<TechnicalIssue> _technicalIssueRepository;
-        private readonly IReadOnlyRepository<Project> _projectRepository;
-
-        public TechnicalIssueService(IRepository<TechnicalIssue> technicalIssueRepository, IReadOnlyRepository<Project> projectRepository)
-        {
-            _technicalIssueRepository = technicalIssueRepository;
-            _projectRepository = projectRepository;
-        }
+        private readonly IRepository<TechnicalIssue> _technicalIssueRepository = technicalIssueRepository;
+        private readonly IReadOnlyRepository<Project> _projectRepository = projectRepository;
 
         public List<TechnicalIssue> GetAllTechnicalIssues()
         {
@@ -22,14 +18,7 @@ namespace Eurodan.Core.Services
         public int CreateTechnicalIssue(TechnicalIssue technicalIssue)
         {
             ValidateTechnicalIssue(technicalIssue);
-
-            if (_technicalIssueRepository.GetAll()
-                .Any(issue => string.Equals(
-                    issue.Name, technicalIssue.Name, StringComparison.OrdinalIgnoreCase)))
-            {
-                throw new ArgumentException(
-                    "A technical issue with the same name already exists. Enter a different name.");
-            }
+            EnsureTechnicalIssueNameIsUnique(technicalIssue.Name);
 
             _technicalIssueRepository.Add(technicalIssue);
             return technicalIssue.TechnicalIssueId;
@@ -38,15 +27,7 @@ namespace Eurodan.Core.Services
         public bool UpdateTechnicalIssue(TechnicalIssue technicalIssue)
         {
             ValidateTechnicalIssue(technicalIssue);
-
-            if (_technicalIssueRepository.GetAll()
-                .Any(issue => string.Equals(
-                    issue.Name, technicalIssue.Name, StringComparison.OrdinalIgnoreCase) &&
-                    issue.TechnicalIssueId != technicalIssue.TechnicalIssueId))
-            {
-                throw new ArgumentException(
-                    "A technical issue with the same name already exists. Enter a different name.");
-            }
+            EnsureTechnicalIssueNameIsUnique(technicalIssue.Name, technicalIssue.TechnicalIssueId);
 
             if (_technicalIssueRepository.GetById(
                 technicalIssue.TechnicalIssueId) == null)
@@ -77,7 +58,7 @@ namespace Eurodan.Core.Services
 
         }
 
-        private void ValidateTechnicalIssue(TechnicalIssue technicalIssue)
+        private static void ValidateTechnicalIssue(TechnicalIssue technicalIssue)
         {
             ArgumentNullException.ThrowIfNull(technicalIssue);
             if (string.IsNullOrWhiteSpace(technicalIssue.Name))
@@ -99,6 +80,18 @@ namespace Eurodan.Core.Services
                 {
                     throw new ArgumentException("Description cannot exceed 500 characters.");
                 }
+            }
+        }
+
+        private void EnsureTechnicalIssueNameIsUnique(string name, int? idToSkip = null)
+        {
+            // idToSkip is used to skip the current issue when checking for uniqueness during an update.
+            if (_technicalIssueRepository.GetAll()
+                .Any(issue => string.Equals(
+                    issue.Name, name, StringComparison.OrdinalIgnoreCase) &&
+                    issue.TechnicalIssueId != idToSkip))
+            {
+                throw new ArgumentException("A technical issue with the same name already exists. Enter a different name.");
             }
         }
     }

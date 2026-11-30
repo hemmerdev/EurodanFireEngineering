@@ -3,16 +3,12 @@ using Eurodan.Core.Models;
 
 namespace Eurodan.Core.Services
 {
-    public class BuildingService
+    public class BuildingService(
+        IRepository<Building> buildingRepository,
+        IReadOnlyRepository<Project> projectRepository)
     {
-        private readonly IRepository<Building> _buildingRepository;
-        private readonly IReadOnlyRepository<Project> _projectRepository;
-
-        public BuildingService(IRepository<Building> buildingRepository, IReadOnlyRepository<Project> projectRepository)
-        {
-            _buildingRepository = buildingRepository;
-            _projectRepository = projectRepository;
-        }
+        private readonly IRepository<Building> _buildingRepository = buildingRepository;
+        private readonly IReadOnlyRepository<Project> _projectRepository = projectRepository;
 
         public List<Building> GetAllBuildings()
         {
