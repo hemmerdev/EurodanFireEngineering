@@ -30,7 +30,7 @@ namespace Eurodan.Tests
 
             // Act and Assert
             Assert.ThrowsExactly<ArgumentException>(
-                () => service.CreateTechnicalIssue(newIssue));
+                () => service.RegisterTechnicalIssue(newIssue));
 
             Assert.IsFalse(technicalIssueRepository.AddCalled);
         }

@@ -12,25 +12,25 @@ namespace Eurodan.WPF.ViewModels
         private readonly TechnicalIssueService _technicalIssueService;
         private readonly IConfirmationService _confirmationService;
         public ObservableCollection<TechnicalIssue> TechnicalIssues { get; } = new();
-        private TechnicalIssue? _selectedIssue;
-        public TechnicalIssue? SelectedIssue
+        private TechnicalIssue? _selectedTechnicalIssue;
+        public TechnicalIssue? SelectedTechnicalIssue
         {
 
-            get => _selectedIssue;
+            get => _selectedTechnicalIssue;
             set
             {
-                if (_selectedIssue != value)
+                if (_selectedTechnicalIssue != value)
                 {
-                    _selectedIssue = value;
+                    _selectedTechnicalIssue = value;
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(IsEditMode));
 
                     Name = value?.Name ?? string.Empty;
                     Description = value?.Description;
 
-                    DeleteIssueCommand.RaiseCanExecuteChanged();
-                    UpdateIssueCommand.RaiseCanExecuteChanged();
-                    AddIssueCommand.RaiseCanExecuteChanged();
+                    RegisterTechnicalIssueCommand.RaiseCanExecuteChanged();
+                    UpdateTechnicalIssueCommand.RaiseCanExecuteChanged();
+                    DeleteTechnicalIssueCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -45,8 +45,8 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _name = value;
                     OnPropertyChanged();
-                    AddIssueCommand.RaiseCanExecuteChanged();
-                    UpdateIssueCommand.RaiseCanExecuteChanged();
+                    RegisterTechnicalIssueCommand.RaiseCanExecuteChanged();
+                    UpdateTechnicalIssueCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -61,7 +61,7 @@ namespace Eurodan.WPF.ViewModels
                 {
                     _description = value;
                     OnPropertyChanged();
-                    UpdateIssueCommand.RaiseCanExecuteChanged();
+                    UpdateTechnicalIssueCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -70,7 +70,7 @@ namespace Eurodan.WPF.ViewModels
         public string StatusMessage
         {
             get => _statusMessage;
-            set
+            private set
             {
                 if (_statusMessage != value)
                 {
@@ -80,12 +80,12 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        public bool IsEditMode => SelectedIssue != null;
+        public bool IsEditMode => SelectedTechnicalIssue != null;
 
-        public RelayCommand AddIssueCommand { get; }
-        public RelayCommand UpdateIssueCommand { get; }
-        public RelayCommand DeleteIssueCommand { get; }
-        public RelayCommand ClearIssueFormCommand { get; }
+        public RelayCommand RegisterTechnicalIssueCommand { get; }
+        public RelayCommand UpdateTechnicalIssueCommand { get; }
+        public RelayCommand DeleteTechnicalIssueCommand { get; }
+        public RelayCommand ClearTechnicalIssueFormCommand { get; }
 
         public TechnicalIssueViewModel(
             TechnicalIssueService technicalIssueService,
@@ -94,45 +94,46 @@ namespace Eurodan.WPF.ViewModels
             _technicalIssueService = technicalIssueService;
             _confirmationService = confirmationService;
 
-            AddIssueCommand = new RelayCommand(
-                AddIssue,
+            RegisterTechnicalIssueCommand = new RelayCommand(
+                RegisterTechnicalIssue,
                 _ => !IsEditMode && !string.IsNullOrWhiteSpace(Name));
-            UpdateIssueCommand = new RelayCommand(
-                UpdateIssue,
-                CanUpdateIssue);
-            DeleteIssueCommand = new RelayCommand(
-                DeleteIssue,
+            UpdateTechnicalIssueCommand = new RelayCommand(
+                UpdateTechnicalIssue,
+                CanUpdateTechnicalIssue);
+            DeleteTechnicalIssueCommand = new RelayCommand(
+                DeleteTechnicalIssue,
                 _ => IsEditMode);
-            ClearIssueFormCommand = new RelayCommand(
-                _ => ClearIssueForm());
+            ClearTechnicalIssueFormCommand = new RelayCommand(
+                _ => ClearTechnicalIssueForm());
 
-            LoadIssues();
+            LoadTechnicalIssues();
         }
 
-        private bool CanUpdateIssue(object? parameter)
+        private bool CanUpdateTechnicalIssue(object? parameter)
         {
-            if (SelectedIssue is null || string.IsNullOrWhiteSpace(Name))
+            if (SelectedTechnicalIssue is null ||
+                string.IsNullOrWhiteSpace(Name))
             {
                 return false;
             }
 
-            return SelectedIssue.Name.Trim() != Name.Trim() ||
-                   (SelectedIssue.Description ?? string.Empty).Trim() !=
+            return SelectedTechnicalIssue.Name.Trim() != Name.Trim() ||
+                   (SelectedTechnicalIssue.Description ?? string.Empty).Trim() !=
                    (Description ?? string.Empty).Trim();
         }
 
-        private void AddIssue(object? parameter)
+        private void RegisterTechnicalIssue(object? parameter)
         {
             TechnicalIssue technicalIssue = BuildTechnicalIssueFromForm(0); // 0 for new technical issue, as the ID will be generated by the database
 
             try
             {
-                _technicalIssueService.CreateTechnicalIssue(technicalIssue);
+                _technicalIssueService.RegisterTechnicalIssue(technicalIssue);
 
                 // Clearing the fields to avoid double-clicking for double registering
-                ClearIssueForm();
+                ClearTechnicalIssueForm();
 
-                StatusMessage = $"New technical issue {technicalIssue.Name} added.";
+                StatusMessage = $"New technical issue {technicalIssue.Name} registered successfully.";
             }
             catch (ArgumentException ex)
             {
@@ -152,7 +153,7 @@ namespace Eurodan.WPF.ViewModels
 
             try
             {
-                LoadIssues();
+                LoadTechnicalIssues();
             }
             catch (Exception)
             {
@@ -161,15 +162,16 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        private void UpdateIssue(object? parameter)
+        private void UpdateTechnicalIssue(object? parameter)
         {
-            if (SelectedIssue == null)
+            if (SelectedTechnicalIssue == null)
             {
                 StatusMessage = "Please select a technical issue to update.";
                 return;
             }
 
-            var updatedIssue = BuildTechnicalIssueFromForm(SelectedIssue.TechnicalIssueId);
+            var updatedIssue = BuildTechnicalIssueFromForm(
+                SelectedTechnicalIssue.TechnicalIssueId);
 
             try
             {
@@ -200,8 +202,8 @@ namespace Eurodan.WPF.ViewModels
             // Successfully updated, clear the fields and reload the issues
             try
             {
-                ClearIssueForm();
-                LoadIssues();
+                ClearTechnicalIssueForm();
+                LoadTechnicalIssues();
                 StatusMessage = $"Technical issue {updatedIssue.Name} updated successfully.";
             }
             catch (Exception)
@@ -211,16 +213,16 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        private void DeleteIssue(object? parameter)
+        private void DeleteTechnicalIssue(object? parameter)
         {
-            if (SelectedIssue == null)
+            if (SelectedTechnicalIssue == null)
             {
                 StatusMessage = "Please select a technical issue to delete.";
                 return;
             }
 
-            int technicalIssueId = SelectedIssue.TechnicalIssueId;
-            string name = SelectedIssue.Name;
+            int technicalIssueId = SelectedTechnicalIssue.TechnicalIssueId;
+            string name = SelectedTechnicalIssue.Name;
 
             if (!_confirmationService.Confirm(
                 $"Are you sure you want to delete technical issue: {name}?",
@@ -264,8 +266,8 @@ namespace Eurodan.WPF.ViewModels
             // Successfully deleted, clear the fields and reload the issues
             try
             {
-                ClearIssueForm();
-                LoadIssues();
+                ClearTechnicalIssueForm();
+                LoadTechnicalIssues();
                 StatusMessage = $"Technical issue: {name} deleted successfully.";
             }
             catch (Exception)
@@ -285,7 +287,7 @@ namespace Eurodan.WPF.ViewModels
                 Description = Description
             };
         }
-        private void LoadIssues()
+        private void LoadTechnicalIssues()
         {
             var newIssues = _technicalIssueService.GetAllTechnicalIssues();
 
@@ -296,9 +298,9 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        private void ClearIssueForm()
+        private void ClearTechnicalIssueForm()
         {
-            SelectedIssue = null;
+            SelectedTechnicalIssue = null;
             Name = "";
             Description = "";
             StatusMessage = "";
@@ -306,11 +308,11 @@ namespace Eurodan.WPF.ViewModels
 
         public void Refresh()
         {
-            ClearIssueForm();
+            ClearTechnicalIssueForm();
 
             try
             {
-                LoadIssues();
+                LoadTechnicalIssues();
             }
             catch (DbException)
             {

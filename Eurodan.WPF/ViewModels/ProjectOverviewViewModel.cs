@@ -220,17 +220,16 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-
         public RelayCommand ResetFiltersCommand { get; }
 
         public ProjectOverviewViewModel(ProjectService projectService)
         {
             _projectService = projectService;
 
-            ResetFiltersCommand = new RelayCommand(ResetFitlers);
+            ResetFiltersCommand = new RelayCommand(ResetFilters);
         }
 
-        private void ResetFitlers(object? parameter)
+        private void ResetFilters(object? parameter)
         {
             ProjectSearchText = "";
             ClientSearchText = "";
@@ -282,7 +281,7 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        public bool LoadProjects(object? parameter)
+        public bool LoadProjects()
         {
             try
             {
@@ -519,7 +518,7 @@ namespace Eurodan.WPF.ViewModels
 
             try
             {
-                LoadProjects(null); // Load projects already catches DbException and sets StatusMessage, so we don't need to handle it here.
+                LoadProjects(); // Load projects already catches DbException and sets StatusMessage, so we don't need to handle it here.
             }
             catch (Exception)
             {

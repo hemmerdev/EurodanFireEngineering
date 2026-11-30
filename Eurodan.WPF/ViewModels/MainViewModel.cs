@@ -174,7 +174,7 @@ namespace Eurodan.WPF.ViewModels
         {
             try
             {
-                bool loadedSuccessfully = ProjectOverview.LoadProjects(null); // Refresh the overview to reflect the updated project
+                bool loadedSuccessfully = ProjectOverview.LoadProjects(); // Refresh the overview to reflect the updated project
 
                 CurrentViewModel = ProjectOverview;
 

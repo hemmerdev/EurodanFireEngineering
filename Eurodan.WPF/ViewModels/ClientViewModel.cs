@@ -67,7 +67,6 @@ namespace Eurodan.WPF.ViewModels
                     OnPropertyChanged();
                     UpdateClientCommand.RaiseCanExecuteChanged();
                 }
-
             }
         }
 
@@ -105,7 +104,7 @@ namespace Eurodan.WPF.ViewModels
         public string StatusMessage
         {
             get => _statusMessage;
-            set
+            private set
             {
                 if (_statusMessage != value)
                 {

@@ -15,7 +15,7 @@ namespace Eurodan.Core.Services
             return _technicalIssueRepository.GetAll().ToList();
         }
 
-        public int CreateTechnicalIssue(TechnicalIssue technicalIssue)
+        public int RegisterTechnicalIssue(TechnicalIssue technicalIssue)
         {
             ValidateTechnicalIssue(technicalIssue);
             EnsureTechnicalIssueNameIsUnique(technicalIssue.Name);
