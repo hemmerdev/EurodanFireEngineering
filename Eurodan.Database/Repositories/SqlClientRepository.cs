@@ -15,16 +15,10 @@ namespace Eurodan.Data.Repositories
                              OUTPUT INSERTED.ClientId
                              VALUES (@ContactName, @CompanyName, @Phone, @Email)";
 
-            using SqlConnection connection = new SqlConnection(_connectionString);
-            using SqlCommand cmd = new SqlCommand(query, connection);
-            cmd.Parameters.Add("@ContactName", SqlDbType.NVarChar, 100)
-                .Value = (object?)client.ContactName ?? DBNull.Value;
-            cmd.Parameters.Add("@CompanyName", SqlDbType.NVarChar, 150)
-                .Value = client.CompanyName;
-            cmd.Parameters.Add("@Phone", SqlDbType.NVarChar, 30)
-                .Value = (object?)client.Phone ?? DBNull.Value;
-            cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 254)
-                .Value = (object?)client.Email ?? DBNull.Value;
+            using SqlConnection connection = new(_connectionString);
+            using SqlCommand cmd = new(query, connection);
+
+            AddClientParameters(cmd, client);
 
             connection.Open();
 
@@ -44,8 +38,8 @@ namespace Eurodan.Data.Repositories
             string query = @"DELETE FROM dbo.CLIENT
                             WHERE ClientId = @ClientId";
 
-            using SqlConnection connection = new SqlConnection(_connectionString);
-            using SqlCommand cmd = new SqlCommand(query, connection);
+            using SqlConnection connection = new(_connectionString);
+            using SqlCommand cmd = new(query, connection);
             cmd.Parameters.Add("@ClientId", SqlDbType.Int).Value = id;
             connection.Open();
 
@@ -62,24 +56,18 @@ namespace Eurodan.Data.Repositories
         {
             var clients = new List<Client>();
             string query = @"SELECT ClientId, ContactName, CompanyName, Phone, Email 
-                             FROM dbo.CLIENT";
+                             FROM dbo.CLIENT
+                             ORDER BY CompanyName, ClientId";
 
-            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlConnection connection = new(_connectionString))
             {
-                using SqlCommand cmd = new SqlCommand(query, connection);
+                using SqlCommand cmd = new(query, connection);
                 connection.Open();
 
                 using SqlDataReader reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                    clients.Add(new Client
-                    {
-                        ClientId = reader.GetInt32(0),
-                        ContactName = reader.IsDBNull(1) ? null : reader.GetString(1),
-                        CompanyName = reader.GetString(2),
-                        Phone = reader.IsDBNull(3) ? null : reader.GetString(3),
-                        Email = reader.IsDBNull(4) ? null : reader.GetString(4)
-                    });
+                    clients.Add(MapClient(reader));
                 }
             }
 
@@ -92,9 +80,9 @@ namespace Eurodan.Data.Repositories
             string query = @"SELECT ClientId, ContactName, CompanyName, Phone, Email 
                              FROM dbo.CLIENT
                              WHERE ClientId = @ClientId";
-            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlConnection connection = new(_connectionString))
             {
-                using SqlCommand cmd = new SqlCommand(query, connection);
+                using SqlCommand cmd = new(query, connection);
                 cmd.Parameters.AddWithValue("@ClientId", id);
                 connection.Open();
 
@@ -102,14 +90,7 @@ namespace Eurodan.Data.Repositories
 
                 if (reader.Read())
                 {
-                    client = new Client
-                    {
-                        ClientId = reader.GetInt32(0),
-                        ContactName = reader.IsDBNull(1) ? null : reader.GetString(1),
-                        CompanyName = reader.GetString(2),
-                        Phone = reader.IsDBNull(3) ? null : reader.GetString(3),
-                        Email = reader.IsDBNull(4) ? null : reader.GetString(4)
-                    };
+                    client = MapClient(reader);
                 }
             }
 
@@ -125,18 +106,11 @@ namespace Eurodan.Data.Repositories
                                 Email = @Email
                             WHERE ClientId = @ClientId";
 
-            using SqlConnection connection = new SqlConnection(_connectionString);
-            using SqlCommand cmd = new SqlCommand(query, connection);
+            using SqlConnection connection = new(_connectionString);
+            using SqlCommand cmd = new(query, connection);
 
             cmd.Parameters.Add("@ClientId", SqlDbType.Int).Value = client.ClientId;
-            cmd.Parameters.Add("@ContactName", SqlDbType.NVarChar, 100)
-                .Value = (object?)client.ContactName ?? DBNull.Value;
-            cmd.Parameters.Add("@CompanyName", SqlDbType.NVarChar, 150)
-                .Value = client.CompanyName;
-            cmd.Parameters.Add("@Phone", SqlDbType.NVarChar, 30)
-                .Value = (object?)client.Phone ?? DBNull.Value;
-            cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 254)
-                .Value = (object?)client.Email ?? DBNull.Value;
+            AddClientParameters(cmd, client);
 
             connection.Open();
 
@@ -147,6 +121,30 @@ namespace Eurodan.Data.Repositories
                 throw new InvalidOperationException(
                     "No client found with the specified ClientId. Failed to update client.");
             }
+        }
+
+        private static void AddClientParameters(SqlCommand cmd, Client client)
+        {
+            cmd.Parameters.Add("@ContactName", SqlDbType.NVarChar, 100)
+                .Value = (object?)client.ContactName ?? DBNull.Value;
+            cmd.Parameters.Add("@CompanyName", SqlDbType.NVarChar, 150)
+                .Value = client.CompanyName;
+            cmd.Parameters.Add("@Phone", SqlDbType.NVarChar, 30)
+                .Value = (object?)client.Phone ?? DBNull.Value;
+            cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 254)
+                .Value = (object?)client.Email ?? DBNull.Value;
+        }
+
+        private static Client MapClient(SqlDataReader reader)
+        {
+            return new Client
+            {
+                ClientId = reader.GetInt32(reader.GetOrdinal("ClientId")),
+                ContactName = reader.IsDBNull(reader.GetOrdinal("ContactName")) ? null : reader.GetString(reader.GetOrdinal("ContactName")),
+                CompanyName = reader.GetString(reader.GetOrdinal("CompanyName")),
+                Phone = reader.IsDBNull(reader.GetOrdinal("Phone")) ? null : reader.GetString(reader.GetOrdinal("Phone")),
+                Email = reader.IsDBNull(reader.GetOrdinal("Email")) ? null : reader.GetString(reader.GetOrdinal("Email"))
+            };
         }
     }
 }

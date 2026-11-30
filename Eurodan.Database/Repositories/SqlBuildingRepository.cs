@@ -17,10 +17,7 @@ namespace Eurodan.Data.Repositories
             using SqlConnection connection = new(_connectionString);
             using SqlCommand cmd = new(query, connection);
 
-            cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 150)
-                .Value = building.Name;
-            cmd.Parameters.Add("@Address", SqlDbType.NVarChar, 250)
-                .Value = building.Address;
+            AddBuildingParameters(cmd, building);
 
             connection.Open();
 
@@ -60,7 +57,8 @@ namespace Eurodan.Data.Repositories
         {
             var buildings = new List<Building>();
             string query = @"SELECT BuildingId, Name, Address
-                             FROM dbo.BUILDING";
+                             FROM dbo.BUILDING
+                             ORDER BY Name, Address, BuildingId";
 
             using (SqlConnection connection = new(_connectionString))
             {
@@ -71,12 +69,7 @@ namespace Eurodan.Data.Repositories
 
                 while (reader.Read())
                 {
-                    buildings.Add(new Building
-                    {
-                        BuildingId = reader.GetInt32(0),
-                        Name = reader.GetString(1),
-                        Address = reader.GetString(2)
-                    });
+                    buildings.Add(MapBuilding(reader));
                 }
             }
 
@@ -99,12 +92,7 @@ namespace Eurodan.Data.Repositories
 
                 if (reader.Read())
                 {
-                    building = new Building
-                    {
-                        BuildingId = reader.GetInt32(0),
-                        Name = reader.GetString(1),
-                        Address = reader.GetString(2)
-                    };
+                    building = MapBuilding(reader);
                 }
             }
 
@@ -122,10 +110,7 @@ namespace Eurodan.Data.Repositories
             using SqlCommand cmd = new(query, connection);
             cmd.Parameters.Add("@BuildingId", SqlDbType.Int)
                 .Value = building.BuildingId;
-            cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 150)
-                .Value = (object?)building.Name ?? DBNull.Value;
-            cmd.Parameters.Add("@Address", SqlDbType.NVarChar, 250)
-                .Value = (object?)building.Address ?? DBNull.Value;
+            AddBuildingParameters(cmd, building);
 
             connection.Open();
             int rowsAffected = cmd.ExecuteNonQuery();
@@ -135,6 +120,24 @@ namespace Eurodan.Data.Repositories
                 throw new InvalidOperationException(
                     "No building found with the specified BuildingId. Failed to update building");
             }
+        }
+
+        private static void AddBuildingParameters(SqlCommand cmd, Building building)
+        {
+            cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 150)
+                .Value = (object?)building.Name ?? DBNull.Value;
+            cmd.Parameters.Add("@Address", SqlDbType.NVarChar, 250)
+                .Value = (object?)building.Address ?? DBNull.Value;
+        }
+
+        private static Building MapBuilding(SqlDataReader reader)
+        {
+            return new Building
+            {
+                BuildingId = reader.GetInt32(reader.GetOrdinal("BuildingId")),
+                Name = reader.GetString(reader.GetOrdinal("Name")),
+                Address = reader.GetString(reader.GetOrdinal("Address"))
+            };
         }
     }
 }

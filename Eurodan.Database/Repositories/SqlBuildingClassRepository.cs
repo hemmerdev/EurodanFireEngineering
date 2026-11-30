@@ -12,7 +12,8 @@ namespace Eurodan.Data.Repositories
         {
             var buildingClasses = new List<BuildingClass>();
             string query = @"SELECT BuildingClassId, ClassCode, Description
-                             FROM dbo.BUILDINGCLASS";
+                             FROM dbo.BUILDINGCLASS
+                             ORDER BY BuildingClassId";
 
             using (SqlConnection connection = new(_connectionString))
             {
@@ -22,12 +23,7 @@ namespace Eurodan.Data.Repositories
                 using SqlDataReader reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                    buildingClasses.Add(new BuildingClass
-                    {
-                        BuildingClassId = reader.GetInt32(0),
-                        ClassCode = reader.GetString(1),
-                        Description = reader.IsDBNull(2) ? null : reader.GetString(2)
-                    });
+                    buildingClasses.Add(MapBuildingClass(reader));
                 }
             }
 
@@ -50,16 +46,21 @@ namespace Eurodan.Data.Repositories
                 using SqlDataReader reader = cmd.ExecuteReader();
                 if (reader.Read())
                 {
-                    buildingClass = new BuildingClass
-                    {
-                        BuildingClassId = reader.GetInt32(0),
-                        ClassCode = reader.GetString(1),
-                        Description = reader.IsDBNull(2) ? null : reader.GetString(2)
-                    };
+                    buildingClass = MapBuildingClass(reader);
                 }
             }
 
             return buildingClass;
+        }
+
+        private static BuildingClass MapBuildingClass(SqlDataReader reader)
+        {
+            return new BuildingClass
+            {
+                BuildingClassId = reader.GetInt32(reader.GetOrdinal("BuildingClassId")),
+                ClassCode = reader.GetString(reader.GetOrdinal("ClassCode")),
+                Description = reader.IsDBNull(reader.GetOrdinal("Description")) ? null : reader.GetString(reader.GetOrdinal("Description"))
+            };
         }
     }
 }
