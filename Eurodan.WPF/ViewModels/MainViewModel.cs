@@ -157,7 +157,6 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-
         // The edit, archive or unarchive has already succeeded when this runs.
         // If the overview refresh fails, report that separately from the successful change.
         private void RefreshOverviewAfterProjectChanged(

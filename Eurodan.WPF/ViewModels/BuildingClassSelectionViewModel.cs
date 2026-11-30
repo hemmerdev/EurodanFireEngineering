@@ -4,11 +4,12 @@
 
 namespace Eurodan.WPF.ViewModels
 {
-    public class BuildingClassSelectionViewModel : ViewModelBase
+    public class BuildingClassSelectionViewModel(BuildingClass buildingClass) : ViewModelBase
     {
         private bool _isSelected;
 
-        public BuildingClass BuildingClass { get; }
+        public BuildingClass BuildingClass { get; } = buildingClass ??
+                throw new ArgumentNullException(nameof(buildingClass));
 
         public bool IsSelected
         {
@@ -21,12 +22,6 @@ namespace Eurodan.WPF.ViewModels
                     OnPropertyChanged();
                 }
             }
-        }
-
-        public BuildingClassSelectionViewModel(BuildingClass buildingClass)
-        {
-            BuildingClass = buildingClass ??
-                throw new ArgumentNullException(nameof(buildingClass));
         }
     }
 }
