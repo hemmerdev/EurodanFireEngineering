@@ -31,6 +31,6 @@ SELECT ProjectId, ProjectNumber, ProjectName,
        FeeProposalStatus, ProjectManager, 
        FeeProposal, PbdbStatus, FserStatus,
        PaymentDueDate, OutstandingAmount, InvoicedAmount,
-       BuildingSurveyor, Comments, ClientId, IsArchived
+       BuildingSurveyor, Comments, ClientId, IsArchived, CreationDate
 FROM dbo.PROJECT;
 GO

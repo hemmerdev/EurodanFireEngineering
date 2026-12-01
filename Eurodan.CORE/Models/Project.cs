@@ -21,6 +21,7 @@ namespace Eurodan.Core.Models
             OutstandingAmount.HasValue && OutstandingAmount.Value == 0;
         public bool IsArchived { get; set; }
         public string? Comments { get; set; }
+        public DateOnly? CreationDate { get; set; }      // Nullable to allow for projects that were created before this field was added
         public int ClientId { get; set; }
         public List<Building> Buildings { get; set; } = new List<Building>();
         public List<BuildingClass> BuildingClasses { get; set; } = new List<BuildingClass>();

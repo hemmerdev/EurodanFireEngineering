@@ -239,6 +239,7 @@
                         <ColumnDefinition Width="2*"/>
                         <ColumnDefinition Width="2*"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
                     <!-- Date filters -->
@@ -348,6 +349,35 @@
                             </Border>
                         </Popup>
                     </Grid>
+
+                    <!-- Creation Year Filter -->
+                    <StackPanel Grid.Column="3"
+                                Width="140"
+                                VerticalAlignment="Bottom">
+                        <TextBlock Text="Creation year"
+                                   Margin="0,0,0,6"/>
+
+                        <ComboBox ItemsSource="{Binding CreationYearFilterOptions}"
+                                  SelectedItem="{Binding SelectedCreationYearFilter, Mode=TwoWay}"
+                                  Style="{StaticResource InputComboBoxStyle}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="{Binding}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding}" Value="0">
+                                                        <Setter Property="Text" Value="All years"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
                 </Grid>
             </Expander>
         </Grid>

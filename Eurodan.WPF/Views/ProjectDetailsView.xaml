@@ -173,6 +173,7 @@
                                        FontWeight="Bold"
                                        Margin="0,0,0,12"/>
 
+
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
@@ -185,7 +186,6 @@
                                     <ColumnDefinition Width="16"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-
                                 <StackPanel Grid.Row="0" Grid.Column="0">
                                     <TextBlock Text="Project manager"
                                                Style="{StaticResource DetailsLabelTextStyle}"/>
@@ -315,6 +315,16 @@
                                             </Style>
                                         </TextBlock.Style>
                                     </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="2">
+                                    <TextBlock Text="Creation date"
+                                               Style="{StaticResource DetailsLabelTextStyle}"/>
+
+                                    <TextBlock Text="{Binding SelectedProject.CreationDate,
+                                               TargetNullValue='Not recorded',
+                                               StringFormat={}{0:dd/MM/yyyy}}"
+                                               Style="{StaticResource DetailsValueTextStyle}"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="3" Grid.ColumnSpan="3">

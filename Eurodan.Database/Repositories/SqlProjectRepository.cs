@@ -278,7 +278,8 @@ namespace Eurodan.Data.Repositories
                 BuildingSurveyor = reader.IsDBNull(reader.GetOrdinal("BuildingSurveyor")) ? null : reader.GetString(reader.GetOrdinal("BuildingSurveyor")),
                 Comments = reader.IsDBNull(reader.GetOrdinal("Comments")) ? null : reader.GetString(reader.GetOrdinal("Comments")),
                 ClientId = reader.GetInt32(reader.GetOrdinal("ClientId")),
-                IsArchived = reader.GetBoolean(reader.GetOrdinal("IsArchived"))
+                IsArchived = reader.GetBoolean(reader.GetOrdinal("IsArchived")),
+                CreationDate = reader.IsDBNull(reader.GetOrdinal("CreationDate")) ? null : DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("CreationDate")))
             };
         }
 
