@@ -19,6 +19,10 @@
         <DockPanel Grid.Row="0"
                    LastChildFill="True"
                    Margin="0,0,0,12">
+
+            <Border Style="{StaticResource ManagementFormDividerStyle}"
+                    DockPanel.Dock="Top"/>
+
             <!-- The Close command belongs to MainViewModel on the containing window. -->
             <Button DockPanel.Dock="Right"
                     Content="X"
@@ -95,9 +99,13 @@
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding SelectedClient.CompanyName}" Value="{x:Null}">
                                                 <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding SelectedClient.CompanyName}" Value="">
                                                 <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -114,9 +122,13 @@
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding SelectedClient.ContactName}" Value="{x:Null}">
                                                 <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding SelectedClient.ContactName}" Value="">
                                                 <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -133,9 +145,13 @@
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding SelectedClient.Phone}" Value="{x:Null}">
                                                 <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding SelectedClient.Phone}" Value="">
                                                 <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -152,9 +168,13 @@
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding SelectedClient.Email}" Value="{x:Null}">
                                                 <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding SelectedClient.Email}" Value="">
                                                 <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -172,7 +192,6 @@
                                        FontSize="18"
                                        FontWeight="Bold"
                                        Margin="0,0,0,12"/>
-
 
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -197,9 +216,13 @@
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding SelectedProject.ProjectManager}" Value="{x:Null}">
                                                         <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding SelectedProject.ProjectManager}" Value="">
                                                         <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -218,9 +241,13 @@
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding SelectedProject.BuildingSurveyor}" Value="{x:Null}">
                                                         <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding SelectedProject.BuildingSurveyor}" Value="">
                                                         <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -239,6 +266,8 @@
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding SelectedProject.PbdbStatus}" Value="{x:Null}">
                                                         <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding SelectedProject.PbdbStatus}"
                                                                  Value="{x:Static enums:CompletionStatus.NotCompleted}">
@@ -265,6 +294,8 @@
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding SelectedProject.FserStatus}" Value="{x:Null}">
                                                         <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding SelectedProject.FserStatus}"
                                                                  Value="{x:Static enums:CompletionStatus.NotCompleted}">
@@ -302,7 +333,9 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
-                                    <TextBlock Text="Not specified">
+                                    <TextBlock Text="Not specified"
+                                               Foreground="{StaticResource MissingValueTextBrush}"
+                                               FontStyle="Italic">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock"
                                                    BasedOn="{StaticResource DetailsValueTextStyle}">
@@ -323,8 +356,21 @@
 
                                     <TextBlock Text="{Binding SelectedProject.CreationDate,
                                                TargetNullValue='Not recorded',
-                                               StringFormat={}{0:dd/MM/yyyy}}"
-                                               Style="{StaticResource DetailsValueTextStyle}"/>
+                                               StringFormat={}{0:dd/MM/yyyy}}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                   BasedOn="{StaticResource DetailsValueTextStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.CreationDate}"
+                                                                 Value="{x:Null}">
+                                                        <Setter Property="Foreground"
+                                                                Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="3" Grid.ColumnSpan="3">
@@ -338,9 +384,13 @@
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding SelectedProject.Comments}" Value="{x:Null}">
                                                         <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding SelectedProject.Comments}" Value="">
                                                         <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>

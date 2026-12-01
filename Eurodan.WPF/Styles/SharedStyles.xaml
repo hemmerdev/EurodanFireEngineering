@@ -104,6 +104,8 @@
         <Setter Property="Margin" Value="0,0,0,12" />
     </Style>
 
+    <SolidColorBrush x:Key="MissingValueTextBrush" Color="#909090"/>
+
     <!-- Checkbox style-->
     <Style x:Key="FilterCheckBoxStyle" TargetType="CheckBox">
         <Setter Property="Foreground" Value="#EEEEEE" />
