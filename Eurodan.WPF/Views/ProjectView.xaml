@@ -9,7 +9,7 @@
              Background="#202020"
              Foreground="#EEEEEE">
 
-    <Grid Margin="20">
+    <Grid Margin="20,12,20,12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -20,7 +20,7 @@
         <StackPanel Grid.Row="0">
             <TextBlock FontSize="24"
                        FontWeight="Bold"
-                       Margin="0,0,0,20">
+                       Margin="0,0,0,12">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Setter Property="Text" Value="Register New Project"/>

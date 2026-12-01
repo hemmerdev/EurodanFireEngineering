@@ -28,12 +28,12 @@
                     Content="X"
                     Command="{Binding DataContext.CloseProjectDetailsCommand,
                     RelativeSource={RelativeSource AncestorType=Window}}"
-                    Style="{StaticResource ActionButtonStyle}"
+                    Style="{StaticResource WarningButtonStyle}"
                     MinWidth="36"
                     ToolTip="Close project details"/>
 
             <Button DockPanel.Dock="Right"
-                    Content="Edit"
+                    Content="Edit project"
                     Command="{Binding DataContext.OpenProjectFormForEditingCommand,
                     RelativeSource={RelativeSource AncestorType=Window}}"
                     CommandParameter="{Binding SelectedProject.ProjectId}"
@@ -45,14 +45,14 @@
             on this panel's own ViewModel, so no RelativeSource is needed -->
 
             <Button DockPanel.Dock="Right"
-                    Content="Archive"
+                    Content="Archive project"
                     Command="{Binding ArchiveProjectCommand}"
                     Style="{StaticResource ActionButtonStyle}"
                     Margin="0,0,8,0"
                     Visibility="{Binding IsSelectedProjectActive, Converter={StaticResource BoolToVisibility}}"/>
 
             <Button DockPanel.Dock="Right"
-                    Content="Unarchive"
+                    Content="Unarchive project"
                     Command="{Binding UnarchiveProjectCommand}"
                     Style="{StaticResource ActionButtonStyle}"
                     Margin="0,0,8,0"

@@ -379,6 +379,7 @@
         <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource ManagementColumnHeaderStyle}" />
         <Setter Property="CellStyle" Value="{StaticResource ManagementCellStyle}" />
+        <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
     </Style>
 
     <Style x:Key="ManagementCellTextStyle" TargetType="TextBlock">
