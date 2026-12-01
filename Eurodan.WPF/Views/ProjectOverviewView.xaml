@@ -42,298 +42,314 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="300" />
-                <ColumnDefinition Width="260" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <!-- Project Search -->
-            <StackPanel Grid.Column="0" Margin="0,0,12,0">
-                <TextBlock Text="Search by project name or number"
-                           Margin="0,0,0,6" />
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
 
-                <TextBox Text="{Binding ProjectSearchText,
-                         Mode=TwoWay,
-                         UpdateSourceTrigger=PropertyChanged}"
-                         Style="{StaticResource InputTextBoxStyle}" />
-            </StackPanel>
-
-            <!-- Client Search -->
-            <StackPanel Grid.Column="1" Margin="0,0,12,0">
-                <TextBlock Text="Search by client name"
-                           Margin="0,0,0,6" />
-
-                <TextBox Text="{Binding ClientSearchText,
-                         Mode=TwoWay,
-                         UpdateSourceTrigger=PropertyChanged}"
-                         Style="{StaticResource InputTextBoxStyle}" />
-            </StackPanel>
-
-            <!-- Technical issues dropdown -->
-            <Grid Grid.Column="2"
-                  Width="140"
-                  HorizontalAlignment="Left"
-                  VerticalAlignment="Bottom"
-                  Margin="0,0,12,0">
-                <StackPanel Grid.Column="1" Margin="0,0,12,0">
-                    <TextBlock Text="Search by issue"
+                <!-- Project Search -->
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="Search by project name or number"
                                Margin="0,0,0,6" />
 
-                    <ToggleButton x:Name="TechnicalIssueFilterButton"
-                                  Style="{StaticResource FilterDropdownButtonStyle}">
-                        <DockPanel LastChildFill="True">
-
-                            <TextBlock DockPanel.Dock="Right"
-                                       Text="▾"
-                                       FontSize="10"
-                                       Margin="12,0,0,0"
-                                       VerticalAlignment="Center" />
-
-                            <TextBlock Text="Technical issues"
-                                       VerticalAlignment="Center" />
-                        </DockPanel>
-                    </ToggleButton>
+                    <TextBox Text="{Binding ProjectSearchText,
+                             Mode=TwoWay,
+                             UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource InputTextBoxStyle}" />
                 </StackPanel>
 
-                <Popup Placement="Bottom"
-                       PlacementTarget="{Binding ElementName=TechnicalIssueFilterButton}"
-                       IsOpen="{Binding IsChecked,
-                       ElementName=TechnicalIssueFilterButton,
-                       Mode=TwoWay}"
-                       DataContext="{Binding PlacementTarget.DataContext,
-                       RelativeSource={RelativeSource Self}}"
-                       StaysOpen="False"
-                       AllowsTransparency="True">
+                <!-- Client Search -->
+                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="Search by client name"
+                               Margin="0,0,0,6" />
 
-                    <Border Width="340"
-                            Background="#333333"
-                            BorderBrush="#595959"
-                            BorderThickness="1"
-                            CornerRadius="3"
-                            Padding="10">
+                    <TextBox Text="{Binding ClientSearchText,
+                             Mode=TwoWay,
+                             UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource InputTextBoxStyle}" />
+                </StackPanel>
 
-                        <StackPanel>
-                            <TextBlock Text="Projects must match all selected issues"
-                                       Foreground="#EEEEEE"
-                                       FontWeight="SemiBold"
-                                       TextWrapping="Wrap"
-                                       Margin="0,0,0,10" />
+                <!-- Technical issues dropdown -->
+                <Grid Grid.Column="2"
+                      Width="140"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Bottom"
+                      Margin="0,0,12,0">
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Text="Search by issue"
+                                   Margin="0,0,0,6" />
 
-                            <TextBlock Text="Search by issue name"
-                                       Margin="0,0,0,4"/>
+                        <ToggleButton x:Name="TechnicalIssueFilterButton"
+                                      Style="{StaticResource FilterDropdownButtonStyle}">
+                            <DockPanel LastChildFill="True">
 
-                            <TextBox Text="{Binding TechnicalIssueSearchText,
-                                     UpdateSourceTrigger=PropertyChanged}"
-                                     Style="{StaticResource InputTextBoxStyle}"
-                                     Margin="0,0,0,8"
-                                     MinHeight="25"
-                                     Padding="8,3"/>
+                                <TextBlock DockPanel.Dock="Right"
+                                           Text="▾"
+                                           FontSize="10"
+                                           Margin="12,0,0,0"
+                                           VerticalAlignment="Center" />
 
-                            <ScrollViewer MaxHeight="200"
-                                          VerticalScrollBarVisibility="Auto"
-                                          HorizontalScrollBarVisibility="Disabled">
+                                <TextBlock Text="Technical issues"
+                                           VerticalAlignment="Center" />
+                            </DockPanel>
+                        </ToggleButton>
+                    </StackPanel>
 
-                                <ItemsControl ItemsSource="{Binding FilteredTechnicalIssueOptions}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <CheckBox IsChecked="{Binding IsSelected,
-                                                      Mode=TwoWay}"
-                                                      ToolTip="{Binding TechnicalIssue.Description}"
-                                                      Style="{StaticResource FilterCheckBoxStyle}"
-                                                      Margin="0,0,0,8">
+                    <Popup Placement="Bottom"
+                           PlacementTarget="{Binding ElementName=TechnicalIssueFilterButton}"
+                           IsOpen="{Binding IsChecked,
+                           ElementName=TechnicalIssueFilterButton,
+                           Mode=TwoWay}"
+                           DataContext="{Binding PlacementTarget.DataContext,
+                           RelativeSource={RelativeSource Self}}"
+                           StaysOpen="False"
+                           AllowsTransparency="True">
 
-                                                <TextBlock Text="{Binding TechnicalIssue.Name}"
-                                                           TextWrapping="Wrap" />
-                                            </CheckBox>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
-                        </StackPanel>
-                    </Border>
-                </Popup>
-            </Grid>
+                        <Border Width="340"
+                                Background="#333333"
+                                BorderBrush="#595959"
+                                BorderThickness="1"
+                                CornerRadius="3"
+                                Padding="10">
 
-            <!-- UC05: Archived projects are hidden by default; ticking this adds them back.
-            TwoWay, so ticking it updates the ViewModel. -->
-            <StackPanel Grid.Column="3"
+                            <StackPanel>
+                                <TextBlock Text="Projects must match all selected issues"
+                                           Foreground="#EEEEEE"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,10" />
+
+                                <TextBlock Text="Search by issue name"
+                                           Margin="0,0,0,4"/>
+
+                                <TextBox Text="{Binding TechnicalIssueSearchText,
+                                         UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource InputTextBoxStyle}"
+                                         Margin="0,0,0,8"
+                                         MinHeight="25"
+                                         Padding="8,3"/>
+
+                                <ScrollViewer MaxHeight="200"
+                                              VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled">
+
+                                    <ItemsControl ItemsSource="{Binding FilteredTechnicalIssueOptions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsSelected,
+                                                          Mode=TwoWay}"
+                                                          ToolTip="{Binding TechnicalIssue.Description}"
+                                                          Style="{StaticResource FilterCheckBoxStyle}"
+                                                          Margin="0,0,0,8">
+
+                                                    <TextBlock Text="{Binding TechnicalIssue.Name}"
+                                                               TextWrapping="Wrap" />
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+
+                <!-- UC05: Archived projects are hidden by default; ticking this adds them back.
+                TwoWay, so ticking it updates the ViewModel. -->
+                <StackPanel Grid.Column="3"
+                            VerticalAlignment="Bottom"
+                            MinHeight="36"
+                            Margin="0,0,12,0">
+
+                    <CheckBox Content="Show active projects"
+                              IsChecked="{Binding ShowActiveProjects,
+                              Mode=TwoWay}"
+                              Style="{StaticResource FilterCheckBoxStyle}"
+                              VerticalAlignment="Center"
+                              Margin="0,0,0,4" />
+
+                    <CheckBox Content="Show archived projects"
+                              IsChecked="{Binding ShowArchivedProjects,
+                              Mode=TwoWay}"
+                              Style="{StaticResource FilterCheckBoxStyle}"
+                              VerticalAlignment="Center" />
+
+                </StackPanel>
+
+                <!-- Payment status filter-->
+                <StackPanel Grid.Column="4"
+                            Width="145"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,12,0">
+                    <TextBlock Text="Search by payment status"
+                               Margin="0,0,0,6"/>
+
+                    <ComboBox ItemsSource="{Binding PaymentStatusFilters}"
+                              SelectedItem="{Binding SelectedStatusFilter, Mode=TwoWay}"
+                              Style="{StaticResource InputComboBoxStyle}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{Binding}"/>
+
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding}"
+                                                             Value="{x:Static enums:PaymentStatusFilter.NotPaid}">
+                                                    <Setter Property="Text" Value="Not paid"/>
+                                                </DataTrigger>
+
+                                                <DataTrigger Binding="{Binding}"
+                                                             Value="{x:Static enums:PaymentStatusFilter.NotSpecified}">
+                                                    <Setter Property="Text" Value="Not specified"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <Button Grid.Column="5"
+                        Content="Reset filters"
+                        Command="{Binding ResetFiltersCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        HorizontalAlignment="Right"
                         VerticalAlignment="Bottom"
                         MinHeight="36"
-                        Margin="0,0,12,0">
-
-                <CheckBox Content="Show active projects"
-                          IsChecked="{Binding ShowActiveProjects,
-                          Mode=TwoWay}"
-                          Style="{StaticResource FilterCheckBoxStyle}"
-                          VerticalAlignment="Center"
-                          Margin="0,0,0,4" />
-
-                <CheckBox Content="Show archived projects"
-                          IsChecked="{Binding ShowArchivedProjects,
-                          Mode=TwoWay}"
-                          Style="{StaticResource FilterCheckBoxStyle}"
-                          VerticalAlignment="Center" />
-
-            </StackPanel>
-
-            <!-- Payment status filter-->
-            <StackPanel Grid.Column="4"
-                        Width="145"
-                        VerticalAlignment="Bottom"
-                        HorizontalAlignment="Left">
-                <TextBlock Text="Search by payment status"
-                           Margin="0,0,0,6"/>
-
-                <ComboBox ItemsSource="{Binding PaymentStatusFilters}"
-                          SelectedItem="{Binding SelectedStatusFilter, Mode=TwoWay}"
-                          Style="{StaticResource InputComboBoxStyle}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock>
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Text" Value="{Binding}"/>
-
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding}"
-                                                         Value="{x:Static enums:PaymentStatusFilter.NotPaid}">
-                                                <Setter Property="Text" Value="Not paid"/>
-                                            </DataTrigger>
-
-                                            <DataTrigger Binding="{Binding}"
-                                                         Value="{x:Static enums:PaymentStatusFilter.NotSpecified}">
-                                                <Setter Property="Text" Value="Not specified"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-            </StackPanel>
-
-            <!-- Date filter -->
-            <StackPanel Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="0,12,12,0">
-                <TextBlock Text="Payment due from"
-                           Margin="0,0,0,6"/>
-
-                <DatePicker SelectedDate="{Binding PaymentDueDateFrom, Mode=TwoWay}"
-                            Style="{StaticResource InputDatePickerStyle}"
-                            Language="en-AU"
-                            SelectedDateFormat="Short"/>
-            </StackPanel>
-
-            <StackPanel Grid.Row="1"
-                        Grid.Column="1"
-                        Margin="0,12,12,0">
-                <TextBlock Text="Payment due to"
-                           Margin="0,0,0,6"/>
-
-                <DatePicker SelectedDate="{Binding PaymentDueDateTo, Mode=TwoWay}"
-                            Style="{StaticResource InputDatePickerStyle}"
-                            Language="en-AU"
-                            SelectedDateFormat="Short"/>
-            </StackPanel>
-
-            <!-- Building class dropdown-->
-            <Grid Grid.Row="1" Grid.Column="2"
-                  Width="140"
-                  HorizontalAlignment="Left"
-                  VerticalAlignment="Bottom"
-                  Margin="0,0,12,0">
-                <StackPanel Grid.Column="1" Margin="0,0,12,0">
-                    <TextBlock Text="Search by building class"
-                               Margin="0,0,0,6" />
-
-                    <ToggleButton x:Name="BuildingClassFilterButton"
-                                  Style="{StaticResource FilterDropdownButtonStyle}">
-                        <DockPanel LastChildFill="True">
-
-                            <TextBlock DockPanel.Dock="Right"
-                                       Text="▾"
-                                       FontSize="10"
-                                       Margin="12,0,0,0"
-                                       VerticalAlignment="Center" />
-
-                            <TextBlock Text="Building classes"
-                                       VerticalAlignment="Center" />
-                        </DockPanel>
-                    </ToggleButton>
-                </StackPanel>
-
-                <Popup Placement="Bottom"
-                       PlacementTarget="{Binding ElementName=BuildingClassFilterButton}"
-                       IsOpen="{Binding IsChecked,
-                       ElementName=BuildingClassFilterButton,
-                       Mode=TwoWay}"
-                       DataContext="{Binding PlacementTarget.DataContext,
-                       RelativeSource={RelativeSource Self}}"
-                       StaysOpen="False"
-                       AllowsTransparency="True">
-
-                    <Border Width="340"
-                            Background="#333333"
-                            BorderBrush="#595959"
-                            BorderThickness="1"
-                            CornerRadius="3"
-                            Padding="10">
-
-                        <StackPanel>
-                            <TextBlock Text="Projects must match any selected class"
-                                       Foreground="#EEEEEE"
-                                       FontWeight="SemiBold"
-                                       TextWrapping="Wrap"
-                                       Margin="0,0,0,10" />
-
-                            <TextBlock Text="Search by class code"
-                                       Margin="0,0,0,4"/>
-
-                            <TextBox Text="{Binding BuildingClassSearchText,
-                                     UpdateSourceTrigger=PropertyChanged}"
-                                     Style="{StaticResource InputTextBoxStyle}"
-                                     Margin="0,0,0,8"
-                                     MinHeight="25"
-                                     Padding="8,3"/>
-
-                            <ScrollViewer MaxHeight="200"
-                                          VerticalScrollBarVisibility="Auto"
-                                          HorizontalScrollBarVisibility="Disabled">
-
-                                <ItemsControl ItemsSource="{Binding FilteredBuildingClassOptions}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <CheckBox IsChecked="{Binding IsSelected,
-                                                      Mode=TwoWay}"
-                                                      ToolTip="{Binding BuildingClass.Description}"
-                                                      Style="{StaticResource FilterCheckBoxStyle}"
-                                                      Margin="0,0,0,8">
-
-                                                <TextBlock Text="{Binding BuildingClass.ClassCode}"
-                                                           TextWrapping="Wrap" />
-                                            </CheckBox>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
-                        </StackPanel>
-                    </Border>
-                </Popup>
+                        Margin="0"/>
             </Grid>
 
-            <Button Grid.Row="1"
-                    Grid.Column="4"
-                    Content="Reset filters"
-                    Command="{Binding ResetFiltersCommand}"
-                    Style="{StaticResource PrimaryButtonStyle}"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Bottom"
-                    MinHeight="36"
-                    Margin="0,12,0,0"/>
+            <Expander Grid.Row="1"
+                      Header="More filters"
+                      Style="{StaticResource InputExpanderStyle}"
+                      IsExpanded="False"
+                      Margin="0,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Date filters -->
+                    <StackPanel Grid.Column="0"
+                                Margin="0,0,12,0">
+                        <TextBlock Text="Payment due from"
+                                   Margin="0,0,0,6"/>
+
+                        <DatePicker SelectedDate="{Binding PaymentDueDateFrom, Mode=TwoWay}"
+                                    Style="{StaticResource InputDatePickerStyle}"
+                                    Language="en-AU"
+                                    SelectedDateFormat="Short"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Margin="0,0,12,0">
+                        <TextBlock Text="Payment due to"
+                                   Margin="0,0,0,6"/>
+
+                        <DatePicker SelectedDate="{Binding PaymentDueDateTo, Mode=TwoWay}"
+                                    Style="{StaticResource InputDatePickerStyle}"
+                                    Language="en-AU"
+                                    SelectedDateFormat="Short"/>
+                    </StackPanel>
+
+                    <!-- Building class dropdown-->
+                    <Grid Grid.Column="2"
+                          Width="140"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Bottom"
+                          Margin="0,0,12,0">
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Text="Search by building class"
+                                       Margin="0,0,0,6" />
+
+                            <ToggleButton x:Name="BuildingClassFilterButton"
+                                          Style="{StaticResource FilterDropdownButtonStyle}">
+                                <DockPanel LastChildFill="True">
+
+                                    <TextBlock DockPanel.Dock="Right"
+                                               Text="▾"
+                                               FontSize="10"
+                                               Margin="12,0,0,0"
+                                               VerticalAlignment="Center" />
+
+                                    <TextBlock Text="Building classes"
+                                               VerticalAlignment="Center" />
+                                </DockPanel>
+                            </ToggleButton>
+                        </StackPanel>
+
+                        <Popup Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=BuildingClassFilterButton}"
+                               IsOpen="{Binding IsChecked,
+                               ElementName=BuildingClassFilterButton,
+                               Mode=TwoWay}"
+                               DataContext="{Binding PlacementTarget.DataContext,
+                               RelativeSource={RelativeSource Self}}"
+                               StaysOpen="False"
+                               AllowsTransparency="True">
+
+                            <Border Width="340"
+                                    Background="#333333"
+                                    BorderBrush="#595959"
+                                    BorderThickness="1"
+                                    CornerRadius="3"
+                                    Padding="10">
+
+                                <StackPanel>
+                                    <TextBlock Text="Projects must match any selected class"
+                                               Foreground="#EEEEEE"
+                                               FontWeight="SemiBold"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,10" />
+
+                                    <TextBlock Text="Search by class code"
+                                               Margin="0,0,0,4"/>
+
+                                    <TextBox Text="{Binding BuildingClassSearchText,
+                                             UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputTextBoxStyle}"
+                                             Margin="0,0,0,8"
+                                             MinHeight="25"
+                                             Padding="8,3"/>
+
+                                    <ScrollViewer MaxHeight="200"
+                                                  VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled">
+
+                                        <ItemsControl ItemsSource="{Binding FilteredBuildingClassOptions}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox IsChecked="{Binding IsSelected,
+                                                              Mode=TwoWay}"
+                                                              ToolTip="{Binding BuildingClass.Description}"
+                                                              Style="{StaticResource FilterCheckBoxStyle}"
+                                                              Margin="0,0,0,8">
+
+                                                        <TextBlock Text="{Binding BuildingClass.ClassCode}"
+                                                                   TextWrapping="Wrap" />
+                                                    </CheckBox>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </Grid>
+            </Expander>
         </Grid>
 
         <DataGrid Grid.Row="2"
@@ -344,7 +360,7 @@
                   IsReadOnly="True"
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
-                  CanUserSortColumns="False"
+                  CanUserSortColumns="True"
                   SelectionMode="Single"
                   SelectionUnit="FullRow"
                   FrozenColumnCount="1"
@@ -379,34 +395,9 @@
                                     Width="140"
                                     ElementStyle="{StaticResource OverviewCellTextStyle}" />
 
-                <DataGridTextColumn Header="Technical issues"
-                                    Binding="{Binding TechnicalIssueNames}"
-                                    Width="260"
-                                    ElementStyle="{StaticResource OverviewCellTextStyle}" />
-
-                <DataGridTextColumn Header="Project manager"
-                                    Binding="{Binding Project.ProjectManager}"
-                                    Width="180" MinWidth="160"
-                                    ElementStyle="{StaticResource OverviewCellTextStyle}" />
-
-                <DataGridTextColumn Header="Building surveyor"
-                                    Binding="{Binding Project.BuildingSurveyor}"
-                                    Width="180"
-                                    ElementStyle="{StaticResource OverviewCellTextStyle}" />
-
                 <DataGridTextColumn Header="Fee proposal status"
                                     Binding="{Binding Project.FeeProposalStatus}"
                                     Width="160"
-                                    ElementStyle="{StaticResource OverviewCellTextStyle}" />
-
-                <DataGridTextColumn Header="PBDB status"
-                                    Binding="{Binding Project.PbdbStatus}"
-                                    Width="140"
-                                    ElementStyle="{StaticResource OverviewCellTextStyle}" />
-
-                <DataGridTextColumn Header="FSER status"
-                                    Binding="{Binding Project.FserStatus}"
-                                    Width="140"
                                     ElementStyle="{StaticResource OverviewCellTextStyle}" />
 
                 <DataGridTextColumn Header="Fee proposal amount"
@@ -429,6 +420,7 @@
 
                 <!-- Payment status column -->
                 <DataGridTemplateColumn Header="Payment status"
+                                        SortMemberPath="PaymentStatus"
                                         HeaderStyle="{StaticResource CenteredColumnHeaderStyle}"
                                         Width="145">
                     <DataGridTemplateColumn.CellTemplate>
@@ -483,6 +475,7 @@
 
                 <!-- Shows which rows are archived when "Show archived projects" is ticked. -->
                 <DataGridTemplateColumn Header="Archive status"
+                                        SortMemberPath="Project.IsArchived"
                                         HeaderStyle="{StaticResource CenteredColumnHeaderStyle}"
                                         Width="125">
                     <DataGridTemplateColumn.CellTemplate>

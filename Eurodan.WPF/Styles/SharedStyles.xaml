@@ -93,6 +93,17 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Project details text -->
+    <Style x:Key="DetailsLabelTextStyle" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Margin" Value="0,0,0,3" />
+    </Style>
+
+    <Style x:Key="DetailsValueTextStyle" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+
     <!-- Checkbox style-->
     <Style x:Key="FilterCheckBoxStyle" TargetType="CheckBox">
         <Setter Property="Foreground" Value="#EEEEEE" />
