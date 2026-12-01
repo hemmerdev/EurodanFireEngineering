@@ -11,6 +11,7 @@ namespace Eurodan.WPF.ViewModels
     {
         private readonly BuildingService _buildingService;
         private readonly IConfirmationService _confirmationService;
+        private List<Building> _allBuildings = new();
 
         public ObservableCollection<Building> Buildings { get; } = new();
 
@@ -65,6 +66,21 @@ namespace Eurodan.WPF.ViewModels
                     OnPropertyChanged();
                     RegisterBuildingCommand.RaiseCanExecuteChanged();
                     UpdateBuildingCommand.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private string _searchText = string.Empty;
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (_searchText != value)
+                {
+                    _searchText = value;
+                    OnPropertyChanged();
+                    ApplyBuildingFilter();
                 }
             }
         }
@@ -289,12 +305,24 @@ namespace Eurodan.WPF.ViewModels
 
         private void LoadBuildings()
         {
-            var newBuildings = _buildingService.GetAllBuildings();
+            _allBuildings = _buildingService.GetAllBuildings();
+
+            ApplyBuildingFilter();
+        }
+
+        private void ApplyBuildingFilter()
+        {
+            var searchText = SearchText?.Trim() ?? string.Empty; // Ensure SearchText is not null and trimmed
 
             Buildings.Clear();
-            foreach (var building in newBuildings)
+            foreach (var building in _allBuildings)
             {
-                Buildings.Add(building);
+                if (searchText.Length == 0 ||
+                    building.Name.Contains(
+                        searchText, StringComparison.OrdinalIgnoreCase))
+                {
+                    Buildings.Add(building);
+                }
             }
         }
 

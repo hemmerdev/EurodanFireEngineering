@@ -27,7 +27,24 @@
                 <ColumnDefinition Width="3*"/>
             </Grid.ColumnDefinitions>
 
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Search -->
+            <StackPanel Grid.Row="0"
+                        Grid.Column="0"
+                        Margin="0,0,0,12">
+                <TextBlock Text="Search by building name"
+                           Margin="0,0,0,6"/>
+
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource InputTextBoxStyle}"/>
+            </StackPanel>
+
             <DataGrid Grid.Column="0"
+                      Grid.Row="1"
                       Style="{StaticResource ManagementDataGridStyle}"
                       ItemsSource="{Binding Buildings}"
                       SelectedItem="{Binding SelectedBuilding}"
@@ -47,6 +64,7 @@
             </DataGrid>
 
             <Border Grid.Column="2"
+                    Grid.Row="1"
                     Style="{StaticResource ManagementFormBorderStyle}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto"
                               HorizontalScrollBarVisibility="Disabled">

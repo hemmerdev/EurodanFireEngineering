@@ -11,6 +11,7 @@ namespace Eurodan.WPF.ViewModels
     {
         private readonly ClientService _clientService;
         private readonly IConfirmationService _confirmationService;
+        private List<Client> _allClients = new();  // Holds all clients for filtering
 
         public ObservableCollection<Client> Clients { get; } = new();
 
@@ -99,6 +100,22 @@ namespace Eurodan.WPF.ViewModels
                 }
             }
         }
+
+        private string _searchText = string.Empty;
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (_searchText != value)
+                {
+                    _searchText = value;
+                    OnPropertyChanged();
+                    ApplyClientFilter();
+                }
+            }
+        }
+
 
         private string _statusMessage = string.Empty;
         public string StatusMessage
@@ -324,12 +341,23 @@ namespace Eurodan.WPF.ViewModels
 
         private void LoadClients()
         {
-            var newClients = _clientService.GetAllClients();
+            _allClients = _clientService.GetAllClients();
+            ApplyClientFilter();
+        }
+
+        private void ApplyClientFilter()
+        {
+            var searchText = SearchText?.Trim() ?? string.Empty; // Ensure SearchText is not null and trimmed
 
             Clients.Clear();
-            foreach (var client in newClients)
+            foreach (var client in _allClients)
             {
-                Clients.Add(client);
+                if (searchText.Length == 0 ||
+                    client.CompanyName.Contains(
+                        searchText, StringComparison.OrdinalIgnoreCase))
+                {
+                    Clients.Add(client);
+                }
             }
         }
 
