@@ -27,7 +27,7 @@
                     <DataGrid Style="{StaticResource ManagementDataGridStyle}"
                               Margin="10,70,10,3"
                               ItemsSource="{Binding TechnicalIssues}"
-                              SelectedItem="{Binding SelectedIssue}"
+                              SelectedItem="{Binding SelectedTechnicalIssue}"
                               AutoGenerateColumns="False"
                               IsReadOnly="True"
                               SelectionMode="Single"
@@ -49,7 +49,7 @@
                                Margin="10,12,10,8">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
-                                <Setter Property="Text" Value="Register new Technical Issue"/>
+                                <Setter Property="Text" Value="Register New Technical Issue"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsEditMode}" Value="True">
                                         <Setter Property="Text" Value="Edit Technical Issue"/>
@@ -90,13 +90,13 @@
                             </Style>
                         </WrapPanel.Style>
 
-                        <Button Content="Add issue"
-                                Command="{Binding AddIssueCommand}"
+                        <Button Content="Register technical issue"
+                                Command="{Binding RegisterTechnicalIssueCommand}"
                                 Style="{StaticResource PrimaryButtonStyle}"
                                 Margin="10,0,8,0"/>
 
                         <Button Content="Clear form"
-                                Command="{Binding ClearIssueFormCommand}"
+                                Command="{Binding ClearTechnicalIssueFormCommand}"
                                 Style="{StaticResource ActionButtonStyle}"
                                 Margin="0,0,8,0"/>
                     </WrapPanel>
@@ -114,18 +114,18 @@
                             </Style>
                         </WrapPanel.Style>
 
-                        <Button Content="Update issue"
-                                Command="{Binding UpdateIssueCommand}"
+                        <Button Content="Update technical issue"
+                                Command="{Binding UpdateTechnicalIssueCommand}"
                                 Style="{StaticResource PrimaryButtonStyle}"
                                 Margin="10,0,8,0"/>
 
                         <Button Content="Cancel editing"
-                                Command="{Binding ClearIssueFormCommand}"
+                                Command="{Binding ClearTechnicalIssueFormCommand}"
                                 Style="{StaticResource ActionButtonStyle}"
                                 Margin="0,0,8,0"/>
 
                         <Button Content="Delete issue"
-                                Command="{Binding DeleteIssueCommand}"
+                                Command="{Binding DeleteTechnicalIssueCommand}"
                                 Style="{StaticResource WarningButtonStyle}"
                                 Margin="0,0,8,0"/>
                     </WrapPanel>

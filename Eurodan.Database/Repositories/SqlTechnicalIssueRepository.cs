@@ -17,10 +17,8 @@ namespace Eurodan.Data.Repositories
 
             using SqlConnection connection = new(_connectionString);
             using SqlCommand cmd = new(query, connection);
-            cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 150)
-                .Value = technicalIssue.Name;
-            cmd.Parameters.Add("@Description", SqlDbType.NVarChar, 500)
-                .Value = (object?)technicalIssue.Description ?? DBNull.Value;
+
+            AddTechnicalIssueParameters(cmd, technicalIssue);
 
             connection.Open();
 
@@ -60,7 +58,8 @@ namespace Eurodan.Data.Repositories
         {
             var technicalIssues = new List<TechnicalIssue>();
             string query = @"SELECT TechnicalIssueId, Name, Description
-                             FROM dbo.TECHNICALISSUE";
+                             FROM dbo.TECHNICALISSUE
+                             ORDER BY Name";
 
             using (SqlConnection connection = new(_connectionString))
             {
@@ -70,12 +69,7 @@ namespace Eurodan.Data.Repositories
                 using SqlDataReader reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                    technicalIssues.Add(new TechnicalIssue
-                    {
-                        TechnicalIssueId = reader.GetInt32(0),
-                        Name = reader.GetString(1),
-                        Description = reader.IsDBNull(2) ? null : reader.GetString(2)
-                    });
+                    technicalIssues.Add(MapTechnicalIssue(reader));
                 }
             }
 
@@ -100,12 +94,7 @@ namespace Eurodan.Data.Repositories
 
                 if (reader.Read())
                 {
-                    technicalIssue = new TechnicalIssue
-                    {
-                        TechnicalIssueId = reader.GetInt32(0),
-                        Name = reader.GetString(1),
-                        Description = reader.IsDBNull(2) ? null : reader.GetString(2)
-                    };
+                    technicalIssue = MapTechnicalIssue(reader);
                 }
             }
 
@@ -124,10 +113,7 @@ namespace Eurodan.Data.Repositories
 
             cmd.Parameters.Add("@TechnicalIssueId", SqlDbType.Int).
                 Value = technicalIssue.TechnicalIssueId;
-            cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 150)
-                .Value = technicalIssue.Name;
-            cmd.Parameters.Add("@Description", SqlDbType.NVarChar, 500)
-                .Value = (object?)technicalIssue.Description ?? DBNull.Value;
+            AddTechnicalIssueParameters(cmd, technicalIssue);
 
             connection.Open();
             int rowsAffected = cmd.ExecuteNonQuery();
@@ -137,6 +123,24 @@ namespace Eurodan.Data.Repositories
                 throw new InvalidOperationException(
                     "No technical issue found with the specified ID. Failed to update technical issue.");
             }
+        }
+
+        private static void AddTechnicalIssueParameters(SqlCommand cmd, TechnicalIssue technicalIssue)
+        {
+            cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 150)
+                .Value = technicalIssue.Name;
+            cmd.Parameters.Add("@Description", SqlDbType.NVarChar, 500)
+                .Value = (object?)technicalIssue.Description ?? DBNull.Value;
+        }
+
+        private static TechnicalIssue MapTechnicalIssue(SqlDataReader reader)
+        {
+            return new TechnicalIssue
+            {
+                TechnicalIssueId = reader.GetInt32(reader.GetOrdinal("TechnicalIssueId")),
+                Name = reader.GetString(reader.GetOrdinal("Name")),
+                Description = reader.IsDBNull(reader.GetOrdinal("Description")) ? null : reader.GetString(reader.GetOrdinal("Description"))
+            };
         }
     }
 }

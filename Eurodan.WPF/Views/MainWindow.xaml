@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Eurodan.WPF"
         xmlns:views="clr-namespace:Eurodan.WPF.Views"
         xmlns:viewModels="clr-namespace:Eurodan.WPF.ViewModels"
-        xmlns:enums="clr-namespace:Eurodan.WPF.ViewModels.enums"
+        xmlns:enums="clr-namespace:Eurodan.WPF.ViewModels.Enums"
         mc:Ignorable="d"
         Title="EURODAN Fire Engineering" Height="950" Width="1300"
         MinHeight="650" MinWidth="1200"

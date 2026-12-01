@@ -4,11 +4,12 @@
 
 namespace Eurodan.WPF.ViewModels
 {
-    public class TechnicalIssueSelectionViewModel : ViewModelBase
+    public class TechnicalIssueSelectionViewModel(TechnicalIssue technicalIssue) : ViewModelBase
     {
         private bool _isSelected;
 
-        public TechnicalIssue TechnicalIssue { get; }
+        public TechnicalIssue TechnicalIssue { get; } = technicalIssue ??
+                throw new ArgumentNullException(nameof(technicalIssue));
 
         public bool IsSelected
         {
@@ -21,12 +22,6 @@ namespace Eurodan.WPF.ViewModels
                     OnPropertyChanged();
                 }
             }
-        }
-
-        public TechnicalIssueSelectionViewModel(TechnicalIssue technicalIssue)
-        {
-            TechnicalIssue = technicalIssue ??
-                throw new ArgumentNullException(nameof(technicalIssue));
         }
     }
 }
