@@ -303,6 +303,23 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Management form panel -->
+    <Style x:Key="ManagementFormBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="#292929" />
+        <Setter Property="BorderBrush" Value="#595959" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <!-- Divider above the delete action in management forms -->
+    <Style x:Key="ManagementFormDividerStyle" TargetType="Border">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="#505050" />
+        <Setter Property="Margin" Value="0,8,0,12" />
+    </Style>
+
     <!-- DataGrid Styles -->
     <Style x:Key="ManagementCellStyle" TargetType="DataGridCell">
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -355,6 +372,8 @@
         <Setter Property="Margin" Value="8,0" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="ToolTip"
+                Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
     </Style>
 
     <!-- Date Picker Style -->
@@ -431,7 +450,7 @@
                                     Padding="0"
                                     BorderThickness="0"
                                     Focusable="False"
-                                    ToolTip="Åbn kalender" />
+                                    ToolTip="Open calendar" />
 
                             <Popup x:Name="PART_Popup"
                                    Placement="Bottom"
