@@ -8,7 +8,7 @@ namespace Eurodan.Tests.ServiceTests
     public class TechnicalIssueServiceTests
     {
         [TestMethod]
-        public void CreateTechnicalIssue_DuplicateName_ThrowsArgumentException()
+        public void RegisterTechnicalIssue_DuplicateName_ThrowsArgumentException()
         {
             // Arrange
             var technicalIssueRepository = new FakeTechnicalIssueRepository();
@@ -29,7 +29,7 @@ namespace Eurodan.Tests.ServiceTests
 
             // Act and Assert
             Assert.ThrowsExactly<ArgumentException>(
-                () => service.CreateTechnicalIssue(newIssue));
+                () => service.RegisterTechnicalIssue(newIssue));
 
             Assert.IsFalse(technicalIssueRepository.AddCalled);
         }

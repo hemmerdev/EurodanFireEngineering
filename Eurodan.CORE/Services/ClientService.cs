@@ -4,16 +4,12 @@ using System.Net.Mail;
 
 namespace Eurodan.Core.Services
 {
-    public class ClientService
+    public class ClientService(
+        IRepository<Client> clientRepository,
+        IReadOnlyRepository<Project> projectRepository)
     {
-        private readonly IRepository<Client> _clientRepository;
-        private readonly IReadOnlyRepository<Project> _projectRepository;
-
-        public ClientService(IRepository<Client> clientRepository, IReadOnlyRepository<Project> projectRepository)
-        {
-            _clientRepository = clientRepository;
-            _projectRepository = projectRepository;
-        }
+        private readonly IRepository<Client> _clientRepository = clientRepository;
+        private readonly IReadOnlyRepository<Project> _projectRepository = projectRepository;
 
         public List<Client> GetAllClients()
         {

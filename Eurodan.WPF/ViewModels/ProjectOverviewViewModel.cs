@@ -1,7 +1,7 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.WPF.Commands;
-using Eurodan.WPF.ViewModels.enums;
+using Eurodan.WPF.ViewModels.Enums;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Data.Common;
@@ -220,17 +220,16 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-
         public RelayCommand ResetFiltersCommand { get; }
 
         public ProjectOverviewViewModel(ProjectService projectService)
         {
             _projectService = projectService;
 
-            ResetFiltersCommand = new RelayCommand(ResetFitlers);
+            ResetFiltersCommand = new RelayCommand(ResetFilters);
         }
 
-        private void ResetFitlers(object? parameter)
+        private void ResetFilters(object? parameter)
         {
             ProjectSearchText = "";
             ClientSearchText = "";
@@ -282,7 +281,7 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        public bool LoadProjects(object? parameter)
+        public bool LoadProjects()
         {
             try
             {
@@ -360,9 +359,8 @@ namespace Eurodan.WPF.ViewModels
                 OnPropertyChanged(nameof(FilteredBuildingClassOptions));
 
                 _allProjectRows = rows; // Store the complete list of rows for future filtering
-                ApplyFilters();
 
-                return true;
+                return ApplyFilters(); // Return the result of ApplyFilters to indicate success or failure
             }
             catch (DbException)
             {
@@ -371,7 +369,7 @@ namespace Eurodan.WPF.ViewModels
             }
         }
 
-        private void ApplyFilters()
+        private bool ApplyFilters()
         {
             string projectSearchText = ProjectSearchText?.Trim() ?? string.Empty;
             string clientSearchText = ClientSearchText?.Trim() ?? string.Empty;
@@ -401,7 +399,7 @@ namespace Eurodan.WPF.ViewModels
                 paymentDueDateFrom > paymentDueDateTo)
             {
                 StatusMessage = "The 'From' date must be on or before the 'To' date. Results have not been updated.";
-                return;
+                return false;
             }
 
             Projects.Clear();
@@ -437,18 +435,9 @@ namespace Eurodan.WPF.ViewModels
                 bool matchesArchiveFilter = (ShowActiveProjects && !row.Project.IsArchived) ||
                                             (ShowArchivedProjects && row.Project.IsArchived);
 
-                // Check if the row matches the selected payment status filter
-                bool hasPaymentAmounts = row.Project.InvoicedAmount.HasValue &&
-                                         row.Project.OutstandingAmount.HasValue;
-
-                bool matchesPaymentStatusFilter = SelectedStatusFilter switch
-                {
-                    PaymentStatusFilter.All => true,                                            // All projects match the "All" filter
-                    PaymentStatusFilter.Paid => row.Project.IsPaid,                             // Only projects that are paid match the "Paid" filter
-                    PaymentStatusFilter.NotPaid => hasPaymentAmounts && !row.Project.IsPaid,    // Only projects that have invoiced and outstand amount and are not paid match the "NotPaid" filter
-                    PaymentStatusFilter.NotSpecified => !hasPaymentAmounts,                     // Only projects that do not have invoiced or outstanding amounts match the "NotSpecified" filter
-                    _ => false
-                };
+                // A row matches the payment status filter if either filter is set to "All", or if the row's payment status matches the selected filter.
+                bool matchesPaymentStatusFilter = SelectedStatusFilter == PaymentStatusFilter.All ||
+                                                  SelectedStatusFilter == row.PaymentStatus;
 
                 // Check if the row matches the payment due date range filter                
                 bool hasPaymentDueDateFilter =
@@ -518,6 +507,8 @@ namespace Eurodan.WPF.ViewModels
             {
                 StatusMessage = $"{Projects.Count} project(s) displayed.";
             }
+
+            return true;
         }
 
         public void Refresh()
@@ -527,7 +518,7 @@ namespace Eurodan.WPF.ViewModels
 
             try
             {
-                LoadProjects(null); // Load projects already catches DbException and sets StatusMessage, so we don't need to handle it here.
+                LoadProjects(); // Load projects already catches DbException and sets StatusMessage, so we don't need to handle it here.
             }
             catch (Exception)
             {

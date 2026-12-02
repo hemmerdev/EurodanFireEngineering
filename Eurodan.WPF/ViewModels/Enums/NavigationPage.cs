@@ -1,4 +1,4 @@
-﻿namespace Eurodan.WPF.ViewModels.enums
+﻿namespace Eurodan.WPF.ViewModels.Enums
 {
     public enum NavigationPage
     {
