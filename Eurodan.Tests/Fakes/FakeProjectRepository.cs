@@ -1,7 +1,7 @@
 ﻿using Eurodan.Core.Interfaces;
 using Eurodan.Core.Models;
 
-namespace Eurodan.Tests.ProjectTests
+namespace Eurodan.Tests.Fakes
 {
     public class FakeProjectRepository : IProjectRepository
     {

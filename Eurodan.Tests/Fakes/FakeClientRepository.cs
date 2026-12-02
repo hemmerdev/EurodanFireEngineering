@@ -20,6 +20,7 @@ namespace Eurodan.Tests.Fakes
         public void Delete(int id)
         {
             DeleteCalled = true;
+            Clients.RemoveAll(c => c.ClientId == id);
         }
 
         public IEnumerable<Client> GetAll()
@@ -42,6 +43,14 @@ namespace Eurodan.Tests.Fakes
         public void Update(Client entity)
         {
             UpdatedCalled = true;
+            
+            int index = Clients.FindIndex(
+                c => c.ClientId == entity.ClientId);
+
+            if (index != -1)
+            {
+                Clients[index] = entity;
+            }
         }
     }
 }

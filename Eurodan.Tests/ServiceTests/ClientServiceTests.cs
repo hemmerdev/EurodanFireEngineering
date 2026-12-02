@@ -1,9 +1,8 @@
 ﻿using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.Tests.Fakes;
-using Eurodan.Tests.ProjectTests;
 
-namespace Eurodan.Tests
+namespace Eurodan.Tests.ServiceTests
 {
     [TestClass]
     public class ClientServiceTests
@@ -70,7 +69,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when Client is still assigned to project.
         [TestMethod]
-        public void DeleteClient_Still_Assigned()
+        public void DeleteClient_AssignedToActiveProject_ThrowsInvalidOperationException()
         {
             var clientRepository = new FakeClientRepository();
             var projectRepository = new FakeProjectRepository();
@@ -100,7 +99,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when Client is still assigned to an archived project.
         [TestMethod]
-        public void DeleteClient_Still_Assigned_Archived()
+        public void DeleteClient_AssignedToArchivedProject_ThrowsInvalidOperationexception()
         {
             var clientRepository = new FakeClientRepository();
             var projectRepository = new FakeProjectRepository();
@@ -130,7 +129,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when ClientId does not exist.
         [TestMethod]
-        public void DeleteClient_Unknown_Id()
+        public void DeleteClient_UnknownId_ReturnsFalse()
         {
             var clientRepository = new FakeClientRepository();
             var projectRepository = new FakeProjectRepository();
@@ -153,7 +152,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when Client is not assigned to a project. 
         [TestMethod]
-        public void DeleteClient_Not_Assigned()
+        public void DeleteClient_NotAssignedToActiveProject_ReturnsTrue()
         {
             var clientRepository = new FakeClientRepository();
             var projectRepository = new FakeProjectRepository();
@@ -184,7 +183,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when Client is not assigned to an archived project. 
         [TestMethod]
-        public void DeleteClient_Not_Assigned_Archived()
+        public void DeleteClient_NotAssignedToArchivedProject_ReturnsTrue()
         {
             var clientRepository = new FakeClientRepository();
             var projectRepository = new FakeProjectRepository();

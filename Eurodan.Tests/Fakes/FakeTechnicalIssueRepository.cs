@@ -39,11 +39,20 @@ namespace Eurodan.Tests.Fakes
         public void Update(TechnicalIssue entity)
         {
             UpdateCalled = true;
+
+            int index = Issues.FindIndex(
+                i => i.TechnicalIssueId == entity.TechnicalIssueId);
+
+            if (index != -1)
+            {
+                Issues[index] = entity;
+            }
         }
 
         public void Delete(int id)
         {
             DeleteCalled = true;
+            Issues.RemoveAll(i => i.TechnicalIssueId == id);
         }
     }
 }

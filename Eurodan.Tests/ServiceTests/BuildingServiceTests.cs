@@ -3,9 +3,8 @@ using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.Tests.Fakes;
 using Microsoft.IdentityModel.Tokens;
-using Eurodan.Tests.ProjectTests;
 
-namespace Eurodan.Tests
+namespace Eurodan.Tests.ServiceTests
 {
     [TestClass]
     public class BuildingServiceTests
@@ -69,7 +68,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when Building is still assigned to a project.
         [TestMethod]
-        public void DeleteBuilding_Still_Assigned()
+        public void DeleteBuilding_AssignedToActiveProject_ThrowsInvalidOperationException()
         {
             var buildingRepository = new FakeBuildingRepository();
             var projectRepository = new FakeProjectRepository();
@@ -99,7 +98,7 @@ namespace Eurodan.Tests
 
         ////Tests whether deletion can be completed when Building is still assigned to an archived project.
         [TestMethod]
-        public void DeleteBuilding_Still_Assigned_Archived()
+        public void DeleteBuilding_AssignedToArchivedProject_ThrowsInvalidOperationException()
         {
             var buildingRepository = new FakeBuildingRepository();
             var projectRepository = new FakeProjectRepository();
@@ -129,7 +128,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed with an ID that doesn't exist.
         [TestMethod]
-        public void DeleteBuilding_Unknown_Id()
+        public void DeleteBuilding_UnknownId_ReturnsFalse()
         {
             var buildingRepository = new FakeBuildingRepository();
             var projectRepository = new FakeProjectRepository();
@@ -152,7 +151,7 @@ namespace Eurodan.Tests
 
         //Tests whether deletion can be completed when Building is not assigned to a project. 
         [TestMethod]
-        public void DeleteBuilding_Not_Assigned()
+        public void DeleteBuilding_NotAssignedToActiveProject_ReturnsTrue()
         {
             var buildingRepository = new FakeBuildingRepository();
             var projectRepository = new FakeProjectRepository();
@@ -182,7 +181,7 @@ namespace Eurodan.Tests
 
         ////Tests whether deletion can be completed when Building is not assigned to an archived project. 
         [TestMethod]
-        public void DeleteBuilding_Not_Assigned_Archived()
+        public void DeleteBuilding_NotAssignedToArchivedProject_ReturnsTrue()
         {
             var buildingRepository = new FakeBuildingRepository();
             var projectRepository = new FakeProjectRepository();

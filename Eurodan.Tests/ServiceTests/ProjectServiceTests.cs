@@ -1,9 +1,8 @@
 using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.Tests.Fakes;
-using Eurodan.Tests.ProjectTests;
 
-namespace Eurodan.Tests;
+namespace Eurodan.Tests.ServiceTests;
 
 [TestClass]
 public class ProjectServiceTests
