@@ -782,5 +782,181 @@ namespace Eurodan.Tests.ViewModelTests
 
             Assert.IsTrue(viewModel.SaveProjectCommand.CanExecute(null));
         }
+
+        //LOOKUPS & REFRESH
+        [TestMethod]
+        public void LoadProjectLookups_WhenDataExists_PopulatesCollections()
+        {
+            //Arrange
+            SeedLookups();
+
+            var viewModel = CreateViewModel();
+
+            //Act
+            bool result = viewModel.LoadProjectLookups();
+
+            //Assert - Result
+            Assert.IsTrue(result);
+
+            //Assert - Clients
+            var client = Assert.ContainsSingle(viewModel.Clients);
+
+            Assert.AreEqual(1, client.ClientId);
+            Assert.AreEqual("This Company", client.CompanyName);
+
+            //Assert - Buildings
+            var building = Assert.ContainsSingle(viewModel.BuildingOptions);
+
+            Assert.AreEqual(1, building.Building.BuildingId);
+            Assert.AreEqual("This Building", building.Building.Name);
+            Assert.IsFalse(building.IsSelected);
+
+            //Assert - Building classes
+            var buildingClass = Assert.ContainsSingle(viewModel.BuildingClassOptions);
+
+            Assert.AreEqual(1, buildingClass.BuildingClass.BuildingClassId);
+            Assert.AreEqual("1a", buildingClass.BuildingClass.ClassCode);
+            Assert.IsFalse(buildingClass.IsSelected);
+
+            //Assert - Technical issues
+            var issue = Assert.ContainsSingle(viewModel.TechnicalIssueOptions);
+
+            Assert.AreEqual(1, issue.TechnicalIssue.TechnicalIssueId);
+            Assert.AreEqual("This Issue", issue.TechnicalIssue.Name);
+            Assert.IsFalse(issue.IsSelected);
+
+            //Assert - Form state
+            Assert.IsNull(viewModel.SelectedClientId);
+            Assert.AreEqual(string.Empty, viewModel.StatusMessage);
+        }
+
+        [TestMethod]
+        public void Refresh_WhenSelectedOptionsStillExist_PreservesSelectionsWithoutDuplicates()
+        {
+            //Arrange
+            var viewModel = CreateValidProjectForm();
+
+            viewModel.BuildingClassOptions[0].IsSelected = true;
+            viewModel.TechnicalIssueOptions[0].IsSelected = true;
+
+            _buildingRepository.Buildings[0] = new Building
+            {
+                BuildingId = 1,
+                Name = "Renamed Building",
+                Address = "Updated Address"
+            };
+
+            //Act
+            viewModel.Refresh();
+
+            //Assert - Collections
+            Assert.HasCount(1, viewModel.Clients);
+            Assert.HasCount(1, viewModel.BuildingOptions);
+            Assert.HasCount(1, viewModel.BuildingClassOptions);
+            Assert.HasCount(1, viewModel.TechnicalIssueOptions);
+
+            //Assert - Preserved selections
+            Assert.AreEqual(1, viewModel.SelectedClientId);
+            Assert.IsTrue(viewModel.BuildingOptions[0].IsSelected);
+            Assert.IsTrue(viewModel.BuildingClassOptions[0].IsSelected);
+            Assert.IsTrue(viewModel.TechnicalIssueOptions[0].IsSelected);
+
+            //Assert - Updated building data
+            Assert.AreEqual(
+                "Renamed Building",
+                viewModel.BuildingOptions[0].Building.Name);
+
+            Assert.AreEqual(
+                "Selected: Renamed Building",
+                viewModel.SelectedBuildingsSummary);
+
+            //Assert - Preserved form state
+            Assert.AreEqual("P001", viewModel.ProjectNumber);
+            Assert.AreEqual("This Project", viewModel.ProjectName);
+            Assert.IsTrue(viewModel.SaveProjectCommand.CanExecute(null));
+            Assert.AreEqual(string.Empty, viewModel.StatusMessage);
+        }
+
+        [TestMethod]
+        public void Refresh_WhenSelectedOptionsNoLongerExist_RemovesOutdatedSelections()
+        {
+            //Arrange
+            var viewModel = CreateValidProjectForm();
+
+            viewModel.BuildingClassOptions[0].IsSelected = true;
+            viewModel.TechnicalIssueOptions[0].IsSelected = true;
+
+            //Simulate records being removed elsewhere
+            _clientRepository.Clients.Clear();
+            _buildingRepository.Buildings.Clear();
+            _buildingClassRepository.BuildingClasses.Clear();
+            _issueRepository.Issues.Clear();
+
+            //Add replacement records
+            _clientRepository.Clients.Add(new Client
+            {
+                ClientId = 2,
+                CompanyName = "Another Company"
+            });
+
+            _buildingRepository.Buildings.Add(new Building
+            {
+                BuildingId = 2,
+                Name = "Another Building",
+                Address = "Another Address"
+            });
+
+            _buildingClassRepository.BuildingClasses.Add(new BuildingClass
+            {
+                BuildingClassId = 2,
+                ClassCode = "2"
+            });
+
+            _issueRepository.Issues.Add(new TechnicalIssue
+            {
+                TechnicalIssueId = 2,
+                Name = "Another Issue"
+            });
+
+            //Act
+            viewModel.Refresh();
+
+            //Assert - Replacement records
+            var client = Assert.ContainsSingle(viewModel.Clients);
+            var building = Assert.ContainsSingle(viewModel.BuildingOptions);
+            var buildingClass = Assert.ContainsSingle(viewModel.BuildingClassOptions);
+            var issue = Assert.ContainsSingle(viewModel.TechnicalIssueOptions);
+
+            Assert.AreEqual(2, client.ClientId);
+            Assert.AreEqual(2, building.Building.BuildingId);
+            Assert.AreEqual(2, buildingClass.BuildingClass.BuildingClassId);
+            Assert.AreEqual(2, issue.TechnicalIssue.TechnicalIssueId);
+
+            //Assert - Outdated selections are removed
+            Assert.IsNull(viewModel.SelectedClientId);
+            Assert.IsFalse(building.IsSelected);
+            Assert.IsFalse(buildingClass.IsSelected);
+            Assert.IsFalse(issue.IsSelected);
+
+            //Assert - Selection summaries
+            Assert.AreEqual(
+                "No buildings selected",
+                viewModel.SelectedBuildingsSummary);
+
+            Assert.AreEqual(
+                "No building classes selected",
+                viewModel.SelectedBuildingClassesSummary);
+
+            Assert.AreEqual(
+                "No technical issues selected",
+                viewModel.SelectedTechnicalIssuesSummary);
+
+            //Assert - Preserved form state
+            Assert.AreEqual("P001", viewModel.ProjectNumber);
+            Assert.AreEqual("This Project", viewModel.ProjectName);
+
+            Assert.IsFalse(viewModel.SaveProjectCommand.CanExecute(null));
+            Assert.AreEqual(string.Empty, viewModel.StatusMessage);
+        }
     }
 }
