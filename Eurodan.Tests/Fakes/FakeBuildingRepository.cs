@@ -8,6 +8,7 @@ namespace Eurodan.Tests.Fakes
         public List<Building> Buildings { get; } = new();
         public bool AddCalled { get; private set; }
         public bool DeleteCalled { get; private set; }
+        public bool UpdateCalled { get; private set; }
 
         public void Add(Building entity)
         {
@@ -19,6 +20,7 @@ namespace Eurodan.Tests.Fakes
         public void Delete(int id)
         {
             DeleteCalled = true;
+            Buildings.RemoveAll(b => b.BuildingId == id);
         }
 
         public IEnumerable<Building> GetAll()
@@ -41,7 +43,15 @@ namespace Eurodan.Tests.Fakes
 
         public void Update(Building entity)
         {
-            throw new NotImplementedException();
+            UpdateCalled = true;
+
+            int index = Buildings.FindIndex(
+                b => b.BuildingId == entity.BuildingId);
+
+            if (index != -1)
+            {
+                Buildings[index] = entity;
+            }
         }
     }
 }
