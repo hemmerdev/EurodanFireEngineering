@@ -285,6 +285,7 @@
                                    Margin="0,0,0,6"/>
 
                         <DatePicker SelectedDate="{Binding PaymentDueDateFrom, Mode=TwoWay}"
+                                    DisplayDateEnd="{Binding PaymentDueDateTo}"
                                     Style="{StaticResource InputDatePickerStyle}"
                                     SelectedDateFormat="Short"/>
                     </StackPanel>
@@ -295,6 +296,7 @@
                                    Margin="0,0,0,6"/>
 
                         <DatePicker SelectedDate="{Binding PaymentDueDateTo, Mode=TwoWay}"
+                                    DisplayDateStart="{Binding PaymentDueDateFrom}"
                                     Style="{StaticResource InputDatePickerStyle}"
                                     SelectedDateFormat="Short"/>
                     </StackPanel>
