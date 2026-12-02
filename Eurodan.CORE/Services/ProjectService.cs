@@ -16,7 +16,7 @@ namespace Eurodan.Core.Services
         private readonly IReadOnlyRepository<BuildingClass> _buildingClassRepository = buildingClassRepository;
         private readonly IReadOnlyRepository<TechnicalIssue> _technicalIssueRepository = technicalIssueRepository;
 
-        // Checks database decimal(10,2) range, allowing for negative values if specified
+        // Checks database decimal(10,2) range and decimal precision
         private static void ValidateDecimalAmount(decimal? amount, string propertyName)
         {
             if (!amount.HasValue)
