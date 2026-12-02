@@ -348,6 +348,7 @@
 
                                     <DatePicker SelectedDate="{Binding SelectedPaymentDueDate, Mode=TwoWay}"
                                                 SelectedDateFormat="Short"
+                                                Language="en-AU"
                                                 Style="{StaticResource InputDatePickerStyle}"/>
 
                                     <Button Grid.Column="1"

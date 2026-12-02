@@ -454,6 +454,7 @@
 
                             <DatePickerTextBox x:Name="PART_TextBox"
                                                Grid.Column="0"
+                                               IsReadOnly="True"
                                                VerticalContentAlignment="Center"
                                                Focusable="{TemplateBinding Focusable}" />
 
