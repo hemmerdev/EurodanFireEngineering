@@ -2,9 +2,6 @@
 using Eurodan.Core.Services;
 using Eurodan.Tests.Fakes;
 using Eurodan.WPF.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Eurodan.Tests.ViewModelTests
 {
@@ -245,7 +242,7 @@ namespace Eurodan.Tests.ViewModelTests
             var viewModel = CreateViewModel();
 
             viewModel.SelectedClient = client;
-            
+
             _confirmationService.ConfirmResult = false;
             viewModel.DeleteClientCommand.Execute(null);
 
@@ -312,7 +309,7 @@ namespace Eurodan.Tests.ViewModelTests
         }
 
         [TestMethod]
-        public void RegisterClientCommand_WhenCompanyNameIsEmpty_DisplaysValidationError()
+        public void RegisterClientCommand_WhenCompanyNameIsEmpty_CannotExecute()
         {
             //Arrange
             var viewModel = CreateViewModel();
@@ -322,23 +319,11 @@ namespace Eurodan.Tests.ViewModelTests
             viewModel.Email = "contact@example.com";
             viewModel.Phone = "12345678";
 
-            var exception = Assert.ThrowsExactly<ArgumentException>(() =>
-                _clientService.RegisterClient(new Client
-                {
-                    CompanyName = viewModel.CompanyName,
-                    ContactName = viewModel.ContactName,
-                    Email = viewModel.Email,
-                    Phone = viewModel.Phone
-                }));
-
             //Act
-            viewModel.RegisterClientCommand.Execute(null);
+            bool canExecute = viewModel.RegisterClientCommand.CanExecute(null);
 
             //Assert
-            Assert.IsFalse(_clientRepository.AddCalled);
-            Assert.IsEmpty(_clientRepository.Clients);
-            Assert.IsEmpty(viewModel.Clients);
-            Assert.AreEqual(exception.Message, viewModel.StatusMessage);
+            Assert.IsFalse(canExecute);
         }
 
         //UPDATE_CLIENT_COMMAND
@@ -515,7 +500,7 @@ namespace Eurodan.Tests.ViewModelTests
             var viewModel = CreateViewModel();
 
             viewModel.SelectedClient = originalClient;
-            
+
             _confirmationService.ConfirmResult = false;
             viewModel.DeleteClientCommand.Execute(null);
 

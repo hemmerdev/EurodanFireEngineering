@@ -233,7 +233,7 @@ namespace Eurodan.Tests.ViewModelTests
             var viewModel = CreateViewModel();
 
             viewModel.SelectedBuilding = building;
-            
+
             _confirmationService.ConfirmResult = false;
             viewModel.DeleteBuildingCommand.Execute(null);
 
@@ -288,7 +288,7 @@ namespace Eurodan.Tests.ViewModelTests
         }
 
         [TestMethod]
-        public void RegisterBuildingCommand_WhenNameIsEmpty_DisplaysValidationError()
+        public void RegisterBuildingCommand_WhenNameIsEmpty_CannotExecute()
         {
             //Arrange
             var viewModel = CreateViewModel();
@@ -296,21 +296,11 @@ namespace Eurodan.Tests.ViewModelTests
             viewModel.Name = string.Empty;
             viewModel.Address = "This Place 1, 1234 Somewhere";
 
-            var exception = Assert.ThrowsExactly<ArgumentException>(() =>
-                _buildingService.RegisterBuilding(new Building
-                {
-                    Name = viewModel.Name,
-                    Address = viewModel.Address
-                }));
-
             //Act
-            viewModel.RegisterBuildingCommand.Execute(null);
+            bool canExecute = viewModel.RegisterBuildingCommand.CanExecute(null);
 
             //Assert
-            Assert.IsFalse(_buildingRepository.AddCalled);
-            Assert.IsEmpty(_buildingRepository.Buildings);
-            Assert.IsEmpty(viewModel.Buildings);
-            Assert.AreEqual(exception.Message, viewModel.StatusMessage);
+            Assert.IsFalse(canExecute);
         }
 
         //UPDATE_BUILDING_COMMAND
@@ -477,7 +467,7 @@ namespace Eurodan.Tests.ViewModelTests
             var viewModel = CreateViewModel();
 
             viewModel.SelectedBuilding = originalBuilding;
-            
+
             _confirmationService.ConfirmResult = false;
             viewModel.DeleteBuildingCommand.Execute(null);
 
