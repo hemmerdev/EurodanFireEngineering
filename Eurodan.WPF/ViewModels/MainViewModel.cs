@@ -77,6 +77,10 @@ namespace Eurodan.WPF.ViewModels
             ShowProjectCommand =
                 new RelayCommand(_ =>
                 {
+                    if (CurrentViewModel is ProjectViewModel)
+                    {
+                        return; // Already on ProjectManagement, return to skip an unnecessary lookup refresh
+                    }
                     ProjectManagement.Refresh();
                     CurrentViewModel = ProjectManagement;
                 });
@@ -101,19 +105,32 @@ namespace Eurodan.WPF.ViewModels
             ShowBuildingCommand =
                 new RelayCommand(_ =>
                 {
+                    if (CurrentViewModel is BuildingViewModel)
+                    {
+                        return; // Already on BuildingManagement, return to avoid clearing selection and draft
+                    }
                     BuildingManagement.Refresh();
                     CurrentViewModel = BuildingManagement;
                 });
 
-            ShowClientCommand = new RelayCommand(_ =>
-            {
-                ClientManagement.Refresh();
-                CurrentViewModel = ClientManagement;
-            });
+            ShowClientCommand =
+                new RelayCommand(_ =>
+                {
+                    if (CurrentViewModel is ClientViewModel)
+                    {
+                        return; // Already on ClientManagement, return to avoid clearing selection and draft
+                    }
+                    ClientManagement.Refresh();
+                    CurrentViewModel = ClientManagement;
+                });
 
             ShowTechnicalIssueCommand =
                 new RelayCommand(_ =>
                 {
+                    if (CurrentViewModel is TechnicalIssueViewModel)
+                    {
+                        return; // Already on TechnicalIssueManagement, return to avoid clearing selection and draft
+                    }
                     TechnicalIssueManagement.Refresh();
                     CurrentViewModel = TechnicalIssueManagement;
                 });

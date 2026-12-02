@@ -9,7 +9,8 @@
              Background="#202020"
              Foreground="#EEEEEE">
 
-    <Grid Margin="20,12,20,12">
+    <Grid Margin="20,12,20,12"
+          VerticalAlignment="Top">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -405,18 +406,39 @@
             </StackPanel>
         </ScrollViewer>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal">
-            <Button Content="Save project"
-                    Command="{Binding SaveProjectCommand}"
-                    Style="{StaticResource PrimaryButtonStyle}"
-                    HorizontalAlignment="Left"
-                    Margin="0,12,0,0" />
+        <StackPanel Grid.Row="2" Orientation="Horizontal"
+                    Margin="0,12,0,0">
+            <Button Command="{Binding SaveProjectCommand}"
+                    HorizontalAlignment="Left" >
+                <Button.Style>
+                    <Style TargetType="Button"
+                           BasedOn="{StaticResource PrimaryButtonStyle}">
+                        <Setter Property="Content" Value="Save project" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Content" Value="Update project" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
 
-            <Button Content="Clear form"
-                    Command="{Binding ClearProjectFormCommand}"
-                    Style="{StaticResource ActionButtonStyle}"
+            <Button Command="{Binding ClearProjectFormCommand}"
                     HorizontalAlignment="Left"
-                    Margin="12,12,0,0" />
+                    Margin="12,0,0,0">
+                <Button.Style>
+                    <Style TargetType="Button"
+                           BasedOn="{StaticResource ActionButtonStyle}">
+                        <Setter Property="Content" Value="Clear form" />
+
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Content" Value="Discard edit" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
         </StackPanel>
 
         <TextBlock Grid.Row="3"
