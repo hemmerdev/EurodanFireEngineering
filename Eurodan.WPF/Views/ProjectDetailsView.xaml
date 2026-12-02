@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Eurodan.WPF.Views"
+             xmlns:enums="clr-namespace:Eurodan.Core.Enums;assembly=Eurodan.Core"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
 
@@ -17,18 +18,22 @@
         <!-- Keep the heading and Close button visible while the details scroll. -->
         <DockPanel Grid.Row="0"
                    LastChildFill="True"
-                   Margin="0,0,0,20">
+                   Margin="0,0,0,12">
+
+            <Border Style="{StaticResource ManagementFormDividerStyle}"
+                    DockPanel.Dock="Top"/>
+
             <!-- The Close command belongs to MainViewModel on the containing window. -->
             <Button DockPanel.Dock="Right"
                     Content="X"
                     Command="{Binding DataContext.CloseProjectDetailsCommand,
                     RelativeSource={RelativeSource AncestorType=Window}}"
-                    Style="{StaticResource ActionButtonStyle}"
+                    Style="{StaticResource WarningButtonStyle}"
                     MinWidth="36"
                     ToolTip="Close project details"/>
 
             <Button DockPanel.Dock="Right"
-                    Content="Edit"
+                    Content="Edit project"
                     Command="{Binding DataContext.OpenProjectFormForEditingCommand,
                     RelativeSource={RelativeSource AncestorType=Window}}"
                     CommandParameter="{Binding SelectedProject.ProjectId}"
@@ -40,14 +45,14 @@
             on this panel's own ViewModel, so no RelativeSource is needed -->
 
             <Button DockPanel.Dock="Right"
-                    Content="Archive"
+                    Content="Archive project"
                     Command="{Binding ArchiveProjectCommand}"
                     Style="{StaticResource ActionButtonStyle}"
                     Margin="0,0,8,0"
                     Visibility="{Binding IsSelectedProjectActive, Converter={StaticResource BoolToVisibility}}"/>
 
             <Button DockPanel.Dock="Right"
-                    Content="Unarchive"
+                    Content="Unarchive project"
                     Command="{Binding UnarchiveProjectCommand}"
                     Style="{StaticResource ActionButtonStyle}"
                     Margin="0,0,8,0"
@@ -67,35 +72,335 @@
                            Margin="0,0,0,20"
                            Visibility="{Binding IsSelectedProjectArchived, Converter={StaticResource BoolToVisibility}}"/>
 
-                <TextBlock Text="Company name"
-                           Margin="0,0,0,3"/>
-                <TextBlock Text="{Binding SelectedClient.CompanyName}"
-                           TextWrapping="Wrap"
-                           Margin="0,0,0,12"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Contact name"
-                           Margin="0,0,0,3"/>
-                <TextBlock Text="{Binding SelectedClient.ContactName}"
-                           TextWrapping="Wrap"
-                           Margin="0,0,0,12"/>
+                    <!-- Client contact information -->
+                    <Border Grid.Column="0"
+                            Style="{StaticResource ManagementFormBorderStyle}"
+                            Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="Client information"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,12"/>
 
-                <TextBlock Text="Phone"
-                           Margin="0,0,0,3"/>
-                <TextBlock Text="{Binding SelectedClient.Phone}"
-                           TextWrapping="Wrap"
-                           Margin="0,0,0,12"/>
+                            <TextBlock Text="Company name"
+                                       Style="{StaticResource DetailsLabelTextStyle}"/>
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock"
+                                           BasedOn="{StaticResource DetailsValueTextStyle}">
+                                        <Setter Property="Text" Value="{Binding SelectedClient.CompanyName}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedClient.CompanyName}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding SelectedClient.CompanyName}" Value="">
+                                                <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
 
-                <TextBlock Text="Email"
-                           Margin="0,0,0,3"/>
-                <TextBlock Text="{Binding SelectedClient.Email}"
-                           TextWrapping="Wrap"
-                           Margin="0,0,0,12"/>
+                            <TextBlock Text="Contact name"
+                                       Style="{StaticResource DetailsLabelTextStyle}"/>
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock"
+                                           BasedOn="{StaticResource DetailsValueTextStyle}">
+                                        <Setter Property="Text" Value="{Binding SelectedClient.ContactName}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedClient.ContactName}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding SelectedClient.ContactName}" Value="">
+                                                <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
 
-                <TextBlock Text="Comments"
-                           Margin="0,0,0,3"/>
-                <TextBlock Text="{Binding SelectedProject.Comments}"
-                           TextWrapping="Wrap"
-                           Margin="0,0,0,12"/>
+                            <TextBlock Text="Phone"
+                                       Style="{StaticResource DetailsLabelTextStyle}"/>
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock"
+                                           BasedOn="{StaticResource DetailsValueTextStyle}">
+                                        <Setter Property="Text" Value="{Binding SelectedClient.Phone}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedClient.Phone}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding SelectedClient.Phone}" Value="">
+                                                <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <TextBlock Text="Email"
+                                       Style="{StaticResource DetailsLabelTextStyle}"/>
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock"
+                                           BasedOn="{StaticResource DetailsValueTextStyle}">
+                                        <Setter Property="Text" Value="{Binding SelectedClient.Email}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedClient.Email}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding SelectedClient.Email}" Value="">
+                                                <Setter Property="Text" Value="Not specified"/>
+                                                <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                <Setter Property="FontStyle" Value="Italic"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Project information uses the remaining width -->
+                    <Border Grid.Column="2"
+                            Style="{StaticResource ManagementFormBorderStyle}"
+                            Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="Project information"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,12"/>
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Project manager"
+                                               Style="{StaticResource DetailsLabelTextStyle}"/>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                   BasedOn="{StaticResource DetailsValueTextStyle}">
+                                                <Setter Property="Text" Value="{Binding SelectedProject.ProjectManager}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.ProjectManager}" Value="{x:Null}">
+                                                        <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding SelectedProject.ProjectManager}" Value="">
+                                                        <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="Building surveyor"
+                                               Style="{StaticResource DetailsLabelTextStyle}"/>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                   BasedOn="{StaticResource DetailsValueTextStyle}">
+                                                <Setter Property="Text" Value="{Binding SelectedProject.BuildingSurveyor}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.BuildingSurveyor}" Value="{x:Null}">
+                                                        <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding SelectedProject.BuildingSurveyor}" Value="">
+                                                        <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="0">
+                                    <TextBlock Text="PBDB status"
+                                               Style="{StaticResource DetailsLabelTextStyle}"/>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                   BasedOn="{StaticResource DetailsValueTextStyle}">
+                                                <Setter Property="Text" Value="{Binding SelectedProject.PbdbStatus}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.PbdbStatus}" Value="{x:Null}">
+                                                        <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding SelectedProject.PbdbStatus}"
+                                                                 Value="{x:Static enums:CompletionStatus.NotCompleted}">
+                                                        <Setter Property="Text" Value="Not completed"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding SelectedProject.PbdbStatus}"
+                                                                 Value="{x:Static enums:CompletionStatus.NotApplicable}">
+                                                        <Setter Property="Text" Value="Not applicable"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="2">
+                                    <TextBlock Text="FSER status"
+                                               Style="{StaticResource DetailsLabelTextStyle}"/>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                   BasedOn="{StaticResource DetailsValueTextStyle}">
+                                                <Setter Property="Text" Value="{Binding SelectedProject.FserStatus}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.FserStatus}" Value="{x:Null}">
+                                                        <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding SelectedProject.FserStatus}"
+                                                                 Value="{x:Static enums:CompletionStatus.NotCompleted}">
+                                                        <Setter Property="Text" Value="Not completed"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding SelectedProject.FserStatus}"
+                                                                 Value="{x:Static enums:CompletionStatus.NotApplicable}">
+                                                        <Setter Property="Text" Value="Not applicable"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.ColumnSpan="3">
+                                    <TextBlock Text="Technical issues"
+                                               Style="{StaticResource DetailsLabelTextStyle}"/>
+                                    <ItemsControl ItemsSource="{Binding SelectedProject.TechnicalIssues}"
+                                                  Margin="0,0,0,12">
+                                        <ItemsControl.Style>
+                                            <Style TargetType="ItemsControl">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.TechnicalIssues.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ItemsControl.Style>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name}"
+                                                           Style="{StaticResource DetailsValueTextStyle}"
+                                                           Margin="0,0,0,3"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="Not specified"
+                                               Foreground="{StaticResource MissingValueTextBrush}"
+                                               FontStyle="Italic">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                   BasedOn="{StaticResource DetailsValueTextStyle}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.TechnicalIssues.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="2">
+                                    <TextBlock Text="Creation date"
+                                               Style="{StaticResource DetailsLabelTextStyle}"/>
+
+                                    <TextBlock Text="{Binding SelectedProject.CreationDate,
+                                               TargetNullValue='Not recorded',
+                                               StringFormat={}{0:dd/MM/yyyy}}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                   BasedOn="{StaticResource DetailsValueTextStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.CreationDate}"
+                                                                 Value="{x:Null}">
+                                                        <Setter Property="Foreground"
+                                                                Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="3" Grid.ColumnSpan="3">
+                                    <TextBlock Text="Comments"
+                                               Style="{StaticResource DetailsLabelTextStyle}"/>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                   BasedOn="{StaticResource DetailsValueTextStyle}">
+                                                <Setter Property="Text" Value="{Binding SelectedProject.Comments}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedProject.Comments}" Value="{x:Null}">
+                                                        <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding SelectedProject.Comments}" Value="">
+                                                        <Setter Property="Text" Value="Not specified"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource MissingValueTextBrush}"/>
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </StackPanel>
         </ScrollViewer>
 

@@ -23,6 +23,8 @@ namespace Eurodan.WPF.ViewModels
         private PaymentStatusFilter _paymentStatusFilter = PaymentStatusFilter.All;
         private DateTime? _paymentDueDateFrom = null;
         private DateTime? _paymentDueDateTo = null;
+        private const int AllCreationYears = 0; // 0 means no filter applied
+        private int _selectedCreationYearFilter = AllCreationYears;
 
         public ObservableCollection<ProjectOverviewRowViewModel> Projects { get; } = new();
         public ObservableCollection<TechnicalIssueSelectionViewModel> TechnicalIssueOptions { get; } = new();
@@ -192,6 +194,30 @@ namespace Eurodan.WPF.ViewModels
             PaymentStatusFilter.NotSpecified
         };
 
+        public int SelectedCreationYearFilter
+        {
+            get => _selectedCreationYearFilter;
+            set
+            {
+                if (_selectedCreationYearFilter != value)
+                {
+                    _selectedCreationYearFilter = value;
+                    OnPropertyChanged();
+                    ApplyFilters();
+                }
+            }
+        }
+
+        public List<int> CreationYearFilterOptions => _allProjectRows
+                .Select(row => row.Project.CreationDate?.Year)  // Read each projects creation year
+                .Where(year => year.HasValue)                   // Skip projects with unkown dates
+                .Select(year => year.GetValueOrDefault())       // Get each know year as an int
+                .Distinct()                                     // Remove duplicates
+                .OrderByDescending(year => year)                // Sort the years in descending order
+                .Prepend(AllCreationYears)                      // Add "All years" option at the beginning
+                .ToList();
+
+
         public DateTime? PaymentDueDateFrom
         {
             get => _paymentDueDateFrom;
@@ -240,6 +266,7 @@ namespace Eurodan.WPF.ViewModels
             SelectedStatusFilter = PaymentStatusFilter.All;
             ShowActiveProjects = true;
             ShowArchivedProjects = false;
+            SelectedCreationYearFilter = AllCreationYears;
 
             foreach (var option in TechnicalIssueOptions)
             {
@@ -355,10 +382,12 @@ namespace Eurodan.WPF.ViewModels
                     rows.Add(row);
                 }
 
-                OnPropertyChanged(nameof(FilteredTechnicalIssueOptions));
-                OnPropertyChanged(nameof(FilteredBuildingClassOptions));
 
                 _allProjectRows = rows; // Store the complete list of rows for future filtering
+
+                OnPropertyChanged(nameof(FilteredTechnicalIssueOptions));
+                OnPropertyChanged(nameof(FilteredBuildingClassOptions));
+                OnPropertyChanged(nameof(CreationYearFilterOptions));
 
                 return ApplyFilters(); // Return the result of ApplyFilters to indicate success or failure
             }
@@ -439,10 +468,13 @@ namespace Eurodan.WPF.ViewModels
                 bool matchesPaymentStatusFilter = SelectedStatusFilter == PaymentStatusFilter.All ||
                                                   SelectedStatusFilter == row.PaymentStatus;
 
+                // A row matches the creation year filter if either filter is set to "All", or if the row's creation year matches the selected filter.
+                bool matchesCreationYearFilter = SelectedCreationYearFilter == AllCreationYears ||
+                                                 SelectedCreationYearFilter == row.Project.CreationDate?.Year;
+
                 // Check if the row matches the payment due date range filter                
                 bool hasPaymentDueDateFilter =
                     paymentDueDateFrom.HasValue || paymentDueDateTo.HasValue;
-
                 bool matchesPaymentDueDateFilter = true;
                 if (hasPaymentDueDateFilter &&
                     !row.Project.PaymentDueDate.HasValue)
@@ -488,6 +520,7 @@ namespace Eurodan.WPF.ViewModels
                     matchesTechnicalIssues &&
                     matchesArchiveFilter &&
                     matchesPaymentStatusFilter &&
+                    matchesCreationYearFilter &&
                     matchesPaymentDueDateFilter &&
                     matchesBuildingClasses)
                 {
