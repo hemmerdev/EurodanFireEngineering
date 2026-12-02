@@ -93,6 +93,19 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Project details text -->
+    <Style x:Key="DetailsLabelTextStyle" TargetType="TextBlock">
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Margin" Value="0,0,0,3" />
+    </Style>
+
+    <Style x:Key="DetailsValueTextStyle" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+
+    <SolidColorBrush x:Key="MissingValueTextBrush" Color="#909090"/>
+
     <!-- Checkbox style-->
     <Style x:Key="FilterCheckBoxStyle" TargetType="CheckBox">
         <Setter Property="Foreground" Value="#EEEEEE" />
@@ -303,6 +316,23 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Management form panel -->
+    <Style x:Key="ManagementFormBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="#292929" />
+        <Setter Property="BorderBrush" Value="#595959" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
+    <!-- Divider above the delete action in management forms -->
+    <Style x:Key="ManagementFormDividerStyle" TargetType="Border">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="#505050" />
+        <Setter Property="Margin" Value="0,8,0,12" />
+    </Style>
+
     <!-- DataGrid Styles -->
     <Style x:Key="ManagementCellStyle" TargetType="DataGridCell">
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -349,12 +379,15 @@
         <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource ManagementColumnHeaderStyle}" />
         <Setter Property="CellStyle" Value="{StaticResource ManagementCellStyle}" />
+        <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
     </Style>
 
     <Style x:Key="ManagementCellTextStyle" TargetType="TextBlock">
         <Setter Property="Margin" Value="8,0" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="ToolTip"
+                Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
     </Style>
 
     <!-- Date Picker Style -->
@@ -431,7 +464,7 @@
                                     Padding="0"
                                     BorderThickness="0"
                                     Focusable="False"
-                                    ToolTip="Åbn kalender" />
+                                    ToolTip="Open calendar" />
 
                             <Popup x:Name="PART_Popup"
                                    Placement="Bottom"
@@ -591,6 +624,7 @@
         <Setter Property="Background" Value="#333333" />
         <Setter Property="BorderBrush" Value="#595959" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
 
         <Setter Property="Template">
             <Setter.Value>
@@ -601,25 +635,26 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <ToggleButton x:Name="HeaderSite"
-                                      Grid.Row="0"
-                                      MinHeight="36"
-                                      Focusable="True"
-                                      ClickMode="Release"
-                                      Style="{StaticResource ComboBoxToggleButtonStyle}"
-                                      Background="{TemplateBinding Background}"
-                                      Foreground="{TemplateBinding Foreground}"
-                                      BorderBrush="{TemplateBinding BorderBrush}"
-                                      BorderThickness="{TemplateBinding BorderThickness}"
-                                      IsChecked="{Binding IsExpanded,
-                                      RelativeSource={RelativeSource TemplatedParent},
-                                      Mode=TwoWay}" />
+                        <Grid Grid.Row="0"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
+                            <ToggleButton x:Name="HeaderSite"
+                                          MinHeight="36"
+                                          Focusable="True"
+                                          ClickMode="Release"
+                                          Style="{StaticResource ComboBoxToggleButtonStyle}"
+                                          Background="{TemplateBinding Background}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          IsChecked="{Binding IsExpanded,
+                                          RelativeSource={RelativeSource TemplatedParent},
+                                          Mode=TwoWay}"/>
 
-                        <ContentPresenter Grid.Row="0"
-                                          ContentSource="Header"
-                                          VerticalAlignment="Center"
-                                          Margin="8,6,30,6"
-                                          IsHitTestVisible="False" />
+                            <ContentPresenter ContentSource="Header"
+                                              VerticalAlignment="Center"
+                                              Margin="8,6,30,6"
+                                              IsHitTestVisible="False"/>
+                        </Grid>
 
                         <Border x:Name="ExpandedContent"
                                 Grid.Row="1"

@@ -11,6 +11,8 @@ namespace Eurodan.WPF.ViewModels
     {
         private readonly TechnicalIssueService _technicalIssueService;
         private readonly IConfirmationService _confirmationService;
+        private List<TechnicalIssue> _allTechnicalIssues = new();
+
         public ObservableCollection<TechnicalIssue> TechnicalIssues { get; } = new();
         private TechnicalIssue? _selectedTechnicalIssue;
         public TechnicalIssue? SelectedTechnicalIssue
@@ -62,6 +64,21 @@ namespace Eurodan.WPF.ViewModels
                     _description = value;
                     OnPropertyChanged();
                     UpdateTechnicalIssueCommand.RaiseCanExecuteChanged();
+                }
+            }
+        }
+
+        private string _searchText = string.Empty;
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (_searchText != value)
+                {
+                    _searchText = value;
+                    OnPropertyChanged();
+                    ApplyTechnicalIssueFilter();
                 }
             }
         }
@@ -289,12 +306,25 @@ namespace Eurodan.WPF.ViewModels
         }
         private void LoadTechnicalIssues()
         {
-            var newIssues = _technicalIssueService.GetAllTechnicalIssues();
+            _allTechnicalIssues = _technicalIssueService.GetAllTechnicalIssues();
+
+            ApplyTechnicalIssueFilter();
+
+        }
+
+        private void ApplyTechnicalIssueFilter()
+        {
+            var searchText = SearchText?.Trim() ?? string.Empty; // Ensure SearchText is not null and trimmed
 
             TechnicalIssues.Clear();
-            foreach (var issue in newIssues)
+            foreach (var issue in _allTechnicalIssues)
             {
-                TechnicalIssues.Add(issue);
+                if (searchText.Length == 0 ||
+                    issue.Name.Contains(
+                        searchText, StringComparison.OrdinalIgnoreCase))
+                {
+                    TechnicalIssues.Add(issue);
+                }
             }
         }
 

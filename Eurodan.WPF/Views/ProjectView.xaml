@@ -9,370 +9,421 @@
              Background="#202020"
              Foreground="#EEEEEE">
 
-    <Grid>
+    <Grid Margin="20,12,20,12">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Project Creation form-->
-        <ScrollViewer Grid.Row="0"
+        <StackPanel Grid.Row="0">
+            <TextBlock FontSize="24"
+                       FontWeight="Bold"
+                       Margin="0,0,0,12">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Text" Value="Register New Project"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Text" Value="Edit Project"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!-- Required fields are marked with an asterisk -->
+            <TextBlock Text="Required fields are marked with an asterisk (*)"
+                       FontSize="12"
+                       Foreground="#AAAAAA"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled">
-            <Grid>
-                <StackPanel Margin="20">
+            <StackPanel>
+                <!-- Required project information -->
+                <Border Style="{StaticResource ManagementFormBorderStyle}"
+                        Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Required project information"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,12" />
 
-                    <TextBlock Text="Project Management"
-                               FontSize="24"
-                               FontWeight="Bold"
-                               Margin="0,0,0,20" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*"/>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
 
-                    <!-- Required fields are marked with an asterisk -->
-                    <TextBlock Text="Required fields are marked with an asterisk (*)"
-                               FontSize="12"
-                               Foreground="#AAAAAA"
-                               Margin="0,0,0,12" />
-
-                    <TextBlock Text="Project number *"
-                               Margin="0,0,0,4" />
-                    <TextBox Text="{Binding ProjectNumber, UpdateSourceTrigger=PropertyChanged}"
-                             MaxLength="30"
-                             Style="{StaticResource InputTextBoxStyle}"
-                             Margin="0,0,0,12" />
-
-                    <TextBlock Text="Project name *"
-                               Margin="0,0,0,4" />
-                    <TextBox Text="{Binding ProjectName, UpdateSourceTrigger=PropertyChanged}"
-                             MaxLength="200"
-                             Style="{StaticResource InputTextBoxStyle}"
-                             Margin="0,0,0,12" />
-
-                    <TextBlock Text="Project Manager"
-                               Margin="0,0,0,4" />
-                    <TextBox Text="{Binding ProjectManager, UpdateSourceTrigger=PropertyChanged}"
-                             MaxLength="100"
-                             Style="{StaticResource InputTextBoxStyle}"
-                             Margin="0,0,0,12" />
-
-                    <TextBlock Text="Building Surveyor"
-                               Margin="0,0,0,4" />
-                    <TextBox Text="{Binding BuildingSurveyor, UpdateSourceTrigger=PropertyChanged}"
-                             MaxLength="100"
-                             Style="{StaticResource InputTextBoxStyle}"
-                             Margin="0,0,0,12" />
-
-                    <TextBlock Text="Fee proposal amount"
-                               Margin="0,0,0,4" />
-                    <TextBox Text="{Binding FeeProposalText, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource InputTextBoxStyle}"
-                             Margin="0,0,0,12" />
-
-                    <TextBlock Text="Invoiced amount"
-                               Margin="0,0,0,4" />
-                    <TextBox  Text="{Binding InvoicedAmountText, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource InputTextBoxStyle}"
-                             Margin="0,0,0,12" />
-
-                    <TextBlock Text="Outstanding amount"
-                               Margin="0,0,0,4" />
-                    <TextBox  Text="{Binding OutstandingAmountText, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource InputTextBoxStyle}"
-                             Margin="0,0,0,12" />
-
-                    <TextBlock Text="Payment due date"
-                               Margin="0,0,0,4"/>
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <DatePicker SelectedDate="{Binding SelectedPaymentDueDate, Mode=TwoWay}"
-                                    SelectedDateFormat="Short"
-                                    Style="{StaticResource InputDatePickerStyle}"/>
-
-                        <Button Grid.Column="1"
-                                Content="Clear"
-                                Command="{Binding ClearPaymentDueDateCommand}"
-                                Style="{StaticResource ActionButtonStyle}"
-                                Margin="8,0,0,0"/>
-                    </Grid>
-
-                    <TextBlock Text="Fee Proposal Status *"
-                               Margin="0,0,0,4" />
-                    <ComboBox ItemsSource="{Binding FeeProposalStatuses}"
-                              SelectedItem="{Binding SelectedFeeProposalStatus, Mode=TwoWay}"
-                              Style="{StaticResource InputComboBoxStyle}"
-                              Margin="0,0,0,12" />
-
-                    <!-- PBDB status -->
-                    <TextBlock Text="PBDB status"
-                               Margin="0,0,0,4" />
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <ComboBox ItemsSource="{Binding CompletionStatuses}"
-                                  SelectedItem="{Binding SelectedPbdbStatus, Mode=TwoWay}"
-                                  Style="{StaticResource InputComboBoxStyle}"/>
-
-                        <Button Grid.Column="1"
-                                Content="Clear"
-                                Command="{Binding ClearPbdbStatusCommand}"
-                                Style="{StaticResource ActionButtonStyle}"
-                                Margin="8,0,0,0"/>
-                    </Grid>
-
-                    <!-- FSER Status-->
-                    <TextBlock Text="FSER status"
-                               Margin="0,0,0,4" />
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <ComboBox ItemsSource="{Binding CompletionStatuses}"
-                                  SelectedItem="{Binding SelectedFserStatus, Mode=TwoWay}"
-                                  Style="{StaticResource InputComboBoxStyle}"/>
-
-                        <Button Grid.Column="1"
-                                Content="Clear"
-                                Command="{Binding ClearFserStatusCommand}"
-                                Style="{StaticResource ActionButtonStyle}"
-                                Margin="8,0,0,0"/>
-                    </Grid>
-
-                    <!-- Client dropdown-->
-                    <TextBlock Text="Client *"
-                               Margin="0,0,0,4" />
-                    <ComboBox ItemsSource="{Binding Clients}"
-                              DisplayMemberPath="CompanyName"
-                              SelectedValuePath="ClientId"
-                              SelectedValue="{Binding SelectedClientId, Mode=TwoWay}"
-                              Style="{StaticResource InputComboBoxStyle}"
-                              Margin="0,0,0,12" />
-
-                    <!-- Building section -->
-                    <TextBlock Text="Building(s) *"
-                               Margin="0,0,0,4" />
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Expander Grid.Column="0"
-                                  Header="{Binding SelectedBuildingsSummary}"
-                                  Style="{StaticResource InputExpanderStyle}"
-                                  IsExpanded="False">
-
-                            <StackPanel>
-
-                                <TextBlock Text="Search by building name"
-                                           Margin="0,0,0,4"/>
-
-                                <TextBox Text="{Binding BuildingSearchText, UpdateSourceTrigger=PropertyChanged}"
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Project name *"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding ProjectName, UpdateSourceTrigger=PropertyChanged}"
+                                         MaxLength="200"
                                          Style="{StaticResource InputTextBoxStyle}"
-                                         Margin="0,0,0,8"/>
+                                         Margin="0,0,0,12" />
 
-                                <ScrollViewer MaxHeight="200"
-                                              VerticalScrollBarVisibility="Auto"
-                                              HorizontalScrollBarVisibility="Disabled">
+                                <!-- Client dropdown-->
+                                <TextBlock Text="Client *"
+                                           Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding Clients}"
+                                          DisplayMemberPath="CompanyName"
+                                          SelectedValuePath="ClientId"
+                                          SelectedValue="{Binding SelectedClientId, Mode=TwoWay}"
+                                          Style="{StaticResource InputComboBoxStyle}"
+                                          Margin="0,0,0,12" />
 
-                                    <ItemsControl ItemsSource="{Binding FilteredBuildingOptions}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                          Style="{StaticResource FilterCheckBoxStyle}"
-                                                          Margin="0,0,0,8">
-                                                    <StackPanel>
-                                                        <TextBlock Text="{Binding Building.Name}"
-                                                                   TextWrapping="Wrap" />
-                                                        <TextBlock Text="{Binding Building.Address}"
-                                                                   Foreground="#AAAAAA"
-                                                                   FontSize="12"
-                                                                   TextWrapping="Wrap"/>
-                                                    </StackPanel>
-                                                </CheckBox>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
+                                <!-- Building section -->
+                                <TextBlock Text="Building(s) *"
+                                           Margin="0,0,0,4" />
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Expander Grid.Column="0"
+                                              Header="{Binding SelectedBuildingsSummary}"
+                                              Style="{StaticResource InputExpanderStyle}"
+                                              IsExpanded="False">
+
+                                        <StackPanel>
+
+                                            <TextBlock Text="Search by building name"
+                                                       Margin="0,0,0,4"/>
+
+                                            <TextBox Text="{Binding BuildingSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                                     Style="{StaticResource InputTextBoxStyle}"
+                                                     Margin="0,0,0,8"/>
+
+                                            <ScrollViewer MaxHeight="200"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          HorizontalScrollBarVisibility="Disabled">
+
+                                                <ItemsControl ItemsSource="{Binding FilteredBuildingOptions}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                                      Style="{StaticResource FilterCheckBoxStyle}"
+                                                                      Margin="0,0,0,8">
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding Building.Name}"
+                                                                               TextWrapping="Wrap" />
+                                                                    <TextBlock Text="{Binding Building.Address}"
+                                                                               Foreground="#AAAAAA"
+                                                                               FontSize="12"
+                                                                               TextWrapping="Wrap"/>
+                                                                </StackPanel>
+                                                            </CheckBox>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Expander>
+
+                                    <Button Grid.Column="1"
+                                            Content="Clear"
+                                            Command="{Binding ClearBuildingsSelectionCommand}"
+                                            Style="{StaticResource ActionButtonStyle}"
+                                            VerticalAlignment="Top"
+                                            Height="36"
+                                            Margin="8,0,0,0"
+                                            ToolTip="Clear all building selections"/>
+                                </Grid>
                             </StackPanel>
-                        </Expander>
 
-                        <Button Grid.Column="1"
-                                Content="Clear"
-                                Command="{Binding ClearBuildingsSelectionCommand}"
-                                Style="{StaticResource ActionButtonStyle}"
-                                VerticalAlignment="Top"
-                                Height="36"
-                                Margin="8,0,0,0"
-                                ToolTip="Clear all building selections"/>
-                    </Grid>
-
-                    <!-- Building Classes -->
-
-                    <TextBlock Text="Building Class(es)"
-                               Margin="0,0,0,4" />
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Expander Grid.Column="0"
-                                  Header="{Binding SelectedBuildingClassesSummary}"
-                                  Style="{StaticResource InputExpanderStyle}"
-                                  IsExpanded="False">
-
-                            <StackPanel>
-
-                                <TextBlock Text="Search by class code"
-                                           Margin="0,0,0,4"/>
-
-                                <TextBox Text="{Binding BuildingClassSearchText, UpdateSourceTrigger=PropertyChanged}"
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Project number *"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding ProjectNumber, UpdateSourceTrigger=PropertyChanged}"
+                                         MaxLength="30"
                                          Style="{StaticResource InputTextBoxStyle}"
-                                         Margin="0,0,0,8"/>
+                                         Margin="0,0,0,12" />
 
-                                <ScrollViewer MaxHeight="200"
-                                              VerticalScrollBarVisibility="Auto"
-                                              HorizontalScrollBarVisibility="Disabled">
-
-                                    <ItemsControl ItemsSource="{Binding FilteredBuildingClassOptions}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                          ToolTip="{Binding BuildingClass.Description}"
-                                                          Style="{StaticResource FilterCheckBoxStyle}"
-                                                          Margin="0,0,0,8">
-
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <TextBlock Text="Class code - "
-                                                                   TextWrapping="Wrap" />
-                                                        <TextBlock Text="{Binding BuildingClass.ClassCode}"
-                                                                   TextWrapping="Wrap" />
-                                                    </StackPanel>
-                                                </CheckBox>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
+                                <TextBlock Text="Fee proposal status *"
+                                           Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding FeeProposalStatuses}"
+                                          SelectedItem="{Binding SelectedFeeProposalStatus, Mode=TwoWay}"
+                                          Style="{StaticResource InputComboBoxStyle}"
+                                          Margin="0,0,0,12" />
                             </StackPanel>
-                        </Expander>
-
-
-                        <Button Grid.Column="1"
-                                Content="Clear"
-                                Command="{Binding ClearBuildingClassesSelectionCommand}"
-                                Style="{StaticResource ActionButtonStyle}"
-                                VerticalAlignment="Top"
-                                Height="36"
-                                Margin="8,0,0,0"
-                                ToolTip="Clear all building class selections"/>
-                    </Grid>
-
-
-                    <!-- Technical Issues -->
-                    <TextBlock Text="Technical Issue(s)"
-                               Margin="0,0,0,4" />
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Expander Grid.Column="0"
-                                  Header="{Binding SelectedTechnicalIssuesSummary}"
-                                  Style="{StaticResource InputExpanderStyle}"
-                                  IsExpanded="False">
-
-                            <StackPanel>
-
-                                <TextBlock Text="Search by issue name"
-                                           Margin="0,0,0,4"/>
-
-                                <TextBox Text="{Binding TechnicalIssueSearchText, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource InputTextBoxStyle}"
-                                         Margin="0,0,0,8"/>
-
-                                <ScrollViewer MaxHeight="200"
-                                              VerticalScrollBarVisibility="Auto"
-                                              HorizontalScrollBarVisibility="Disabled">
-
-                                    <ItemsControl ItemsSource="{Binding FilteredTechnicalIssueOptions}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                          ToolTip="{Binding TechnicalIssue.Description}"
-                                                          Style="{StaticResource FilterCheckBoxStyle}"
-                                                          Margin="0,0,0,8">
-                                                    <TextBlock Text="{Binding TechnicalIssue.Name}"
-                                                               TextWrapping="Wrap" />
-                                                </CheckBox>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
-                            </StackPanel>
-                        </Expander>
-
-                        <Button Grid.Column="1"
-                                Content="Clear"
-                                Command="{Binding ClearTechnicalIssuesSelectionCommand}"
-                                Style="{StaticResource ActionButtonStyle}"
-                                VerticalAlignment="Top"
-                                Height="36"
-                                Margin="8,0,0,0"
-                                ToolTip="Clear all technical issue selections"/>
-                    </Grid>
-
-                    <TextBlock Text="Comments"
-                               Margin="0,0,0,4" />
-                    <TextBox Text="{Binding Comments, UpdateSourceTrigger=PropertyChanged}"
-                             AcceptsReturn="True"
-                             TextWrapping="Wrap"
-                             VerticalContentAlignment="Top"
-                             VerticalScrollBarVisibility="Auto"
-                             Height="100"
-                             Style="{StaticResource InputTextBoxStyle}"
-                             Margin="0,0,0,12" />
-
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="Save project"
-                                Command="{Binding SaveProjectCommand}"
-                                Style="{StaticResource PrimaryButtonStyle}"
-                                HorizontalAlignment="Left"
-                                Margin="0,12,0,0" />
-
-                        <Button Content="Clear form"
-                                Command="{Binding ClearProjectFormCommand}"
-                                Style="{StaticResource ActionButtonStyle}"
-                                HorizontalAlignment="Left"
-                                Margin="12,12,0,0" />
+                        </Grid>
                     </StackPanel>
+                </Border>
 
-                </StackPanel>
-                <!-- Empty column for spacing -->
-                <!-- TODO: Fix this temporary solution with better UI/UX design -->
+                <!-- Additional project information -->
+                <Border Style="{StaticResource ManagementFormBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Additional information"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,12" />
 
-            </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*"/>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Project manager"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding ProjectManager, UpdateSourceTrigger=PropertyChanged}"
+                                         MaxLength="100"
+                                         Style="{StaticResource InputTextBoxStyle}"
+                                         Margin="0,0,0,12" />
+
+                                <TextBlock Text="Building surveyor"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding BuildingSurveyor, UpdateSourceTrigger=PropertyChanged}"
+                                         MaxLength="100"
+                                         Style="{StaticResource InputTextBoxStyle}"
+                                         Margin="0,0,0,12" />
+
+                                <!-- Building Classes -->
+
+                                <TextBlock Text="Building class(es)"
+                                           Margin="0,0,0,4" />
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Expander Grid.Column="0"
+                                              Header="{Binding SelectedBuildingClassesSummary}"
+                                              Style="{StaticResource InputExpanderStyle}"
+                                              IsExpanded="False">
+
+                                        <StackPanel>
+
+                                            <TextBlock Text="Search by class code"
+                                                       Margin="0,0,0,4"/>
+
+                                            <TextBox Text="{Binding BuildingClassSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                                     Style="{StaticResource InputTextBoxStyle}"
+                                                     Margin="0,0,0,8"/>
+
+                                            <ScrollViewer MaxHeight="200"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          HorizontalScrollBarVisibility="Disabled">
+
+                                                <ItemsControl ItemsSource="{Binding FilteredBuildingClassOptions}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                                      ToolTip="{Binding BuildingClass.Description}"
+                                                                      Style="{StaticResource FilterCheckBoxStyle}"
+                                                                      Margin="0,0,0,8">
+
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBlock Text="Class code - "
+                                                                               TextWrapping="Wrap" />
+                                                                    <TextBlock Text="{Binding BuildingClass.ClassCode}"
+                                                                               TextWrapping="Wrap" />
+                                                                </StackPanel>
+                                                            </CheckBox>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Expander>
+
+
+                                    <Button Grid.Column="1"
+                                            Content="Clear"
+                                            Command="{Binding ClearBuildingClassesSelectionCommand}"
+                                            Style="{StaticResource ActionButtonStyle}"
+                                            VerticalAlignment="Top"
+                                            Height="36"
+                                            Margin="8,0,0,0"
+                                            ToolTip="Clear all building class selections"/>
+                                </Grid>
+
+                                <!-- Technical Issues -->
+                                <TextBlock Text="Technical issue(s)"
+                                           Margin="0,0,0,4" />
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Expander Grid.Column="0"
+                                              Header="{Binding SelectedTechnicalIssuesSummary}"
+                                              Style="{StaticResource InputExpanderStyle}"
+                                              IsExpanded="False">
+
+                                        <StackPanel>
+
+                                            <TextBlock Text="Search by issue name"
+                                                       Margin="0,0,0,4"/>
+
+                                            <TextBox Text="{Binding TechnicalIssueSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                                     Style="{StaticResource InputTextBoxStyle}"
+                                                     Margin="0,0,0,8"/>
+
+                                            <ScrollViewer MaxHeight="200"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          HorizontalScrollBarVisibility="Disabled">
+
+                                                <ItemsControl ItemsSource="{Binding FilteredTechnicalIssueOptions}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                                      ToolTip="{Binding TechnicalIssue.Description}"
+                                                                      Style="{StaticResource FilterCheckBoxStyle}"
+                                                                      Margin="0,0,0,8">
+                                                                <TextBlock Text="{Binding TechnicalIssue.Name}"
+                                                                           TextWrapping="Wrap" />
+                                                            </CheckBox>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Expander>
+
+                                    <Button Grid.Column="1"
+                                            Content="Clear"
+                                            Command="{Binding ClearTechnicalIssuesSelectionCommand}"
+                                            Style="{StaticResource ActionButtonStyle}"
+                                            VerticalAlignment="Top"
+                                            Height="36"
+                                            Margin="8,0,0,0"
+                                            ToolTip="Clear all technical issue selections"/>
+                                </Grid>
+
+                                <TextBlock Text="Comments"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding Comments, UpdateSourceTrigger=PropertyChanged}"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalContentAlignment="Top"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Height="100"
+                                         Style="{StaticResource InputTextBoxStyle}"
+                                         Margin="0,0,0,12" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Fee proposal amount"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding FeeProposalText, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource InputTextBoxStyle}"
+                                         Margin="0,0,0,12" />
+
+                                <TextBlock Text="Invoiced amount"
+                                           Margin="0,0,0,4" />
+                                <TextBox  Text="{Binding InvoicedAmountText, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource InputTextBoxStyle}"
+                                         Margin="0,0,0,12" />
+
+                                <TextBlock Text="Outstanding amount"
+                                           Margin="0,0,0,4" />
+                                <TextBox  Text="{Binding OutstandingAmountText, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource InputTextBoxStyle}"
+                                         Margin="0,0,0,12" />
+
+                                <TextBlock Text="Payment due date"
+                                           Margin="0,0,0,4"/>
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <DatePicker SelectedDate="{Binding SelectedPaymentDueDate, Mode=TwoWay}"
+                                                SelectedDateFormat="Short"
+                                                Style="{StaticResource InputDatePickerStyle}"/>
+
+                                    <Button Grid.Column="1"
+                                            Content="Clear"
+                                            Command="{Binding ClearPaymentDueDateCommand}"
+                                            Style="{StaticResource ActionButtonStyle}"
+                                            Margin="8,0,0,0"/>
+                                </Grid>
+
+                                <!-- PBDB status -->
+                                <TextBlock Text="PBDB status"
+                                           Margin="0,0,0,4" />
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <ComboBox ItemsSource="{Binding CompletionStatuses}"
+                                              SelectedItem="{Binding SelectedPbdbStatus, Mode=TwoWay}"
+                                              Style="{StaticResource InputComboBoxStyle}"/>
+
+                                    <Button Grid.Column="1"
+                                            Content="Clear"
+                                            Command="{Binding ClearPbdbStatusCommand}"
+                                            Style="{StaticResource ActionButtonStyle}"
+                                            Margin="8,0,0,0"/>
+                                </Grid>
+
+                                <!-- FSER Status-->
+                                <TextBlock Text="FSER status"
+                                           Margin="0,0,0,4" />
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <ComboBox ItemsSource="{Binding CompletionStatuses}"
+                                              SelectedItem="{Binding SelectedFserStatus, Mode=TwoWay}"
+                                              Style="{StaticResource InputComboBoxStyle}"/>
+
+                                    <Button Grid.Column="1"
+                                            Content="Clear"
+                                            Command="{Binding ClearFserStatusCommand}"
+                                            Style="{StaticResource ActionButtonStyle}"
+                                            Margin="8,0,0,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
         </ScrollViewer>
 
-        <TextBlock Grid.Row="1"
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button Content="Save project"
+                    Command="{Binding SaveProjectCommand}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    HorizontalAlignment="Left"
+                    Margin="0,12,0,0" />
+
+            <Button Content="Clear form"
+                    Command="{Binding ClearProjectFormCommand}"
+                    Style="{StaticResource ActionButtonStyle}"
+                    HorizontalAlignment="Left"
+                    Margin="12,12,0,0" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="3"
                    Text="{Binding StatusMessage}"
                    Style="{StaticResource MessageTextStyle}"
                    Foreground="#EEEEEE"
                    TextWrapping="Wrap"
-                   Margin="10,8,10,10"/>
+                   Margin="0,8,0,0"/>
     </Grid>
 </UserControl>
