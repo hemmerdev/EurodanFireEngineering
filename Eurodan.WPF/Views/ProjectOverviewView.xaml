@@ -286,7 +286,6 @@
 
                         <DatePicker SelectedDate="{Binding PaymentDueDateFrom, Mode=TwoWay}"
                                     Style="{StaticResource InputDatePickerStyle}"
-                                    Language="en-AU"
                                     SelectedDateFormat="Short"/>
                     </StackPanel>
 
@@ -297,7 +296,6 @@
 
                         <DatePicker SelectedDate="{Binding PaymentDueDateTo, Mode=TwoWay}"
                                     Style="{StaticResource InputDatePickerStyle}"
-                                    Language="en-AU"
                                     SelectedDateFormat="Short"/>
                     </StackPanel>
 

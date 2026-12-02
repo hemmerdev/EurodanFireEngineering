@@ -432,6 +432,7 @@
             </Style>
         </Style.Resources>
 
+        <Setter Property="Language" Value="en-AU" />
         <Setter Property="MinHeight" Value="36" />
         <Setter Property="Background" Value="#333333" />
         <Setter Property="Foreground" Value="#EEEEEE" />
