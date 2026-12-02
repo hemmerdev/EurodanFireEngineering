@@ -2,14 +2,9 @@
 
 namespace Eurodan.Data
 {
-    public class DatabaseConnectionTester
+    public class DatabaseConnectionTester(string connectionString)
     {
-        private readonly string _connectionString;
-
-        public DatabaseConnectionTester(string connectionString)
-        {
-            _connectionString = connectionString;
-        }
+        private readonly string _connectionString = connectionString;
 
         public void TestConnection()
         {
