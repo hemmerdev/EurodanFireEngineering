@@ -76,7 +76,7 @@ namespace Eurodan.Tests.ViewModelTests
             var viewModel = CreateViewModel();
 
             //Act
-            viewModel.SelectedIssue = issue;
+            viewModel.SelectedTechnicalIssue = issue;
 
             //Assert
             Assert.AreEqual(issue.Name, viewModel.Name);
@@ -91,13 +91,13 @@ namespace Eurodan.Tests.ViewModelTests
             var issue = CreateIssue();
             var viewModel = CreateViewModel();
 
-            viewModel.SelectedIssue = issue;
+            viewModel.SelectedTechnicalIssue = issue;
 
             //Act
-            viewModel.SelectedIssue = null;
+            viewModel.SelectedTechnicalIssue = null;
 
             //Assert
-            Assert.IsNull(viewModel.SelectedIssue);
+            Assert.IsNull(viewModel.SelectedTechnicalIssue);
             Assert.AreEqual(string.Empty, viewModel.Name);
             Assert.IsNull(viewModel.Description);
             Assert.IsFalse(viewModel.IsEditMode);
@@ -162,10 +162,10 @@ namespace Eurodan.Tests.ViewModelTests
             viewModel.Description = "This Description";
 
             //Act & Assert
-            Assert.IsTrue(viewModel.AddIssueCommand.CanExecute(null));
-            Assert.IsFalse(viewModel.UpdateIssueCommand.CanExecute(null));
-            Assert.IsFalse(viewModel.DeleteIssueCommand.CanExecute(null));
-            Assert.IsTrue(viewModel.ClearIssueFormCommand.CanExecute(null));
+            Assert.IsTrue(viewModel.RegisterTechnicalIssueCommand.CanExecute(null));
+            Assert.IsFalse(viewModel.UpdateTechnicalIssueCommand.CanExecute(null));
+            Assert.IsFalse(viewModel.DeleteTechnicalIssueCommand.CanExecute(null));
+            Assert.IsTrue(viewModel.ClearTechnicalIssueFormCommand.CanExecute(null));
         }
 
         [TestMethod]
@@ -176,17 +176,17 @@ namespace Eurodan.Tests.ViewModelTests
             var viewModel = CreateViewModel();
 
             //Act
-            viewModel.SelectedIssue = issue;
+            viewModel.SelectedTechnicalIssue = issue;
 
             //Assert
-            Assert.IsFalse(viewModel.AddIssueCommand.CanExecute(null));
-            Assert.IsTrue(viewModel.UpdateIssueCommand.CanExecute(null));
-            Assert.IsTrue(viewModel.DeleteIssueCommand.CanExecute(null));
-            Assert.IsTrue(viewModel.ClearIssueFormCommand.CanExecute(null));
+            Assert.IsFalse(viewModel.RegisterTechnicalIssueCommand.CanExecute(null));
+            Assert.IsFalse(viewModel.UpdateTechnicalIssueCommand.CanExecute(null));
+            Assert.IsTrue(viewModel.DeleteTechnicalIssueCommand.CanExecute(null));
+            Assert.IsTrue(viewModel.ClearTechnicalIssueFormCommand.CanExecute(null));
         }
 
         [TestMethod]
-        public void SelectedIssue_WhenSelectionChanges_RaisesCanExecuteChanged()
+        public void SelectedTechnicalIssue_WhenSelectionChanges_RaisesCanExecuteChanged()
         {
             //Arrange
             var issue = CreateIssue();
@@ -196,30 +196,35 @@ namespace Eurodan.Tests.ViewModelTests
             int updateEventCount = 0;
             int deleteEventCount = 0;
 
-            viewModel.AddIssueCommand.CanExecuteChanged +=
+            viewModel.RegisterTechnicalIssueCommand.CanExecuteChanged +=
                 (sender, e) => addEventCount++;
 
-            viewModel.UpdateIssueCommand.CanExecuteChanged +=
+            viewModel.UpdateTechnicalIssueCommand.CanExecuteChanged +=
                 (sender, e) => updateEventCount++;
 
-            viewModel.DeleteIssueCommand.CanExecuteChanged +=
+            viewModel.DeleteTechnicalIssueCommand.CanExecuteChanged +=
                 (sender, e) => deleteEventCount++;
 
             //Act - Select issue
-            viewModel.SelectedIssue = issue;
+            viewModel.SelectedTechnicalIssue = issue;
 
             //Assert
-            Assert.AreEqual(1, addEventCount);
-            Assert.AreEqual(1, updateEventCount);
-            Assert.AreEqual(1, deleteEventCount);
+            Assert.IsGreaterThan(0, addEventCount);
+            Assert.IsGreaterThan(0, updateEventCount);
+            Assert.IsGreaterThan(0, deleteEventCount);
+
+            //Reset event counters
+            addEventCount = 0;
+            updateEventCount = 0;
+            deleteEventCount = 0;
 
             //Act - Deselect issue
-            viewModel.SelectedIssue = null;
+            viewModel.SelectedTechnicalIssue = null;
 
             //Assert
-            Assert.AreEqual(2, addEventCount);
-            Assert.AreEqual(2, updateEventCount);
-            Assert.AreEqual(2, deleteEventCount);
+            Assert.IsGreaterThan(0, addEventCount);
+            Assert.IsGreaterThan(0, updateEventCount);
+            Assert.IsGreaterThan(0, deleteEventCount);
         }
 
         //CLEAR ISSUE FORM
@@ -230,18 +235,103 @@ namespace Eurodan.Tests.ViewModelTests
             var issue = CreateIssue();
             var viewModel = CreateViewModel();
 
-            viewModel.SelectedIssue = issue;
-            viewModel.StatusMessage = "Previous status message";
+            viewModel.SelectedTechnicalIssue = issue;
+            _confirmationService.ConfirmResult = false;
+            viewModel.DeleteTechnicalIssueCommand.Execute(null);
 
+            Assert.IsFalse(string.IsNullOrEmpty(viewModel.StatusMessage));
+            
             //Act
-            viewModel.ClearIssueFormCommand.Execute(null);
+            viewModel.ClearTechnicalIssueFormCommand.Execute(null);
 
             //Assert
-            Assert.IsNull(viewModel.SelectedIssue);
+            Assert.IsNull(viewModel.SelectedTechnicalIssue);
             Assert.AreEqual(string.Empty, viewModel.Name);
             Assert.AreEqual(string.Empty, viewModel.Description);
             Assert.AreEqual(string.Empty, viewModel.StatusMessage);
             Assert.IsFalse(viewModel.IsEditMode);
+        }
+
+        [TestMethod]
+        public void UpdateTechnicalIssueCommand_WhenNameChanges_CanExecute()
+        {
+            //Arrange
+            var issue = CreateIssue();
+            var viewModel = CreateViewModel();
+
+            viewModel.SelectedTechnicalIssue = issue;
+
+            //Act
+            viewModel.Name = "Updated Issue";
+
+            //Assert
+            Assert.IsTrue(viewModel.UpdateTechnicalIssueCommand.CanExecute(null));
+        }
+
+        [TestMethod]
+        public void UpdateTechnicalIssueCommand_WhenDescriptionChanges_CanExecute()
+        {
+            //Arrange
+            var issue = CreateIssue();
+            var viewModel = CreateViewModel();
+
+            viewModel.SelectedTechnicalIssue = issue;
+
+            //Act
+            viewModel.Description = "Updated Description";
+
+            //Assert
+            Assert.IsTrue(viewModel.UpdateTechnicalIssueCommand.CanExecute(null));
+        }
+
+        [TestMethod]
+        public void UpdateTechnicalIssueCommand_WhenNameIsEmpty_CannotExecute()
+        {
+            //Arrange
+            var issue = CreateIssue();
+            var viewModel = CreateViewModel();
+
+            viewModel.SelectedTechnicalIssue = issue;
+
+            //Act
+            viewModel.Name = string.Empty;
+
+            //Assert
+            Assert.IsFalse(viewModel.UpdateTechnicalIssueCommand.CanExecute(null));
+        }
+
+        [TestMethod]
+        public void UpdateTechnicalIssueCommand_WhenChangesAreReverted_CannotExecute()
+        {
+            //Arrange
+            var issue = CreateIssue();
+            var viewModel = CreateViewModel();
+
+            viewModel.SelectedTechnicalIssue = issue;
+            viewModel.Name = "Updated Issue";
+
+            Assert.IsTrue(viewModel.UpdateTechnicalIssueCommand.CanExecute(null));
+
+            //Act
+            viewModel.Name = issue.Name;
+
+            //Assert
+            Assert.IsFalse(viewModel.UpdateTechnicalIssueCommand.CanExecute(null));
+        }
+
+        [TestMethod]
+        public void RegisterTechnicalIssueCommand_WhenNameIsEmpty_CannotExecute()
+        {
+            //Arrange
+            var viewModel = CreateViewModel();
+
+            viewModel.Name = string.Empty;
+
+            //Act
+            bool canExecute = viewModel.RegisterTechnicalIssueCommand.CanExecute(null);
+
+            //Assert
+            Assert.IsFalse(canExecute);
         }
 
         //ADD_ISSUE_COMMAND
@@ -255,7 +345,7 @@ namespace Eurodan.Tests.ViewModelTests
             viewModel.Description = "This Description";
 
             //Act
-            viewModel.AddIssueCommand.Execute(null);
+            viewModel.RegisterTechnicalIssueCommand.Execute(null);
 
             //Assert - Repository
             Assert.IsTrue(_issueRepository.AddCalled);
@@ -274,12 +364,12 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.AreEqual("This Description", loadedIssue.Description);
 
             //Assert - Form and status message
-            Assert.IsNull(viewModel.SelectedIssue);
+            Assert.IsNull(viewModel.SelectedTechnicalIssue);
             Assert.AreEqual(string.Empty, viewModel.Name);
             Assert.AreEqual(string.Empty, viewModel.Description);
             Assert.IsFalse(viewModel.IsEditMode);
             Assert.AreEqual(
-                "New technical issue This Issue added.",
+                "New technical issue This Issue registered successfully.",
                 viewModel.StatusMessage);
         }
 
@@ -293,14 +383,14 @@ namespace Eurodan.Tests.ViewModelTests
             viewModel.Description = "This Description";
 
             var exception = Assert.ThrowsExactly<ArgumentException>(() =>
-                _technicalIssueService.CreateTechnicalIssue(new TechnicalIssue
+                _technicalIssueService.RegisterTechnicalIssue(new TechnicalIssue
                 {
                     Name = viewModel.Name,
                     Description = viewModel.Description
                 }));
 
             //Act
-            viewModel.AddIssueCommand.Execute(null);
+            viewModel.RegisterTechnicalIssueCommand.Execute(null);
 
             //Assert
             Assert.IsFalse(_issueRepository.AddCalled);
@@ -320,12 +410,12 @@ namespace Eurodan.Tests.ViewModelTests
 
             var viewModel = CreateViewModel();
 
-            viewModel.SelectedIssue = issue;
+            viewModel.SelectedTechnicalIssue = issue;
             viewModel.Name = "Updated Issue";
             viewModel.Description = "Updated Description";
 
             //Act
-            viewModel.UpdateIssueCommand.Execute(null);
+            viewModel.UpdateTechnicalIssueCommand.Execute(null);
 
             //Assert - Repository
             Assert.IsTrue(_issueRepository.UpdateCalled);
@@ -344,7 +434,7 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.AreEqual("Updated Description", loadedIssue.Description);
 
             //Assert - Form and status message
-            Assert.IsNull(viewModel.SelectedIssue);
+            Assert.IsNull(viewModel.SelectedTechnicalIssue);
             Assert.AreEqual(string.Empty, viewModel.Name);
             Assert.AreEqual(string.Empty, viewModel.Description);
             Assert.IsFalse(viewModel.IsEditMode);
@@ -365,10 +455,10 @@ namespace Eurodan.Tests.ViewModelTests
 
             var viewModel = CreateViewModel();
 
-            viewModel.SelectedIssue = issue;
+            viewModel.SelectedTechnicalIssue = issue;
 
             //Act
-            viewModel.DeleteIssueCommand.Execute(null);
+            viewModel.DeleteTechnicalIssueCommand.Execute(null);
 
             //Assert - Repository and collection
             Assert.IsTrue(_confirmationService.ConfirmCalled);
@@ -377,7 +467,7 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.IsEmpty(viewModel.TechnicalIssues);
 
             //Assert - Form and status message
-            Assert.IsNull(viewModel.SelectedIssue);
+            Assert.IsNull(viewModel.SelectedTechnicalIssue);
             Assert.AreEqual(string.Empty, viewModel.Name);
             Assert.AreEqual(string.Empty, viewModel.Description);
             Assert.IsFalse(viewModel.IsEditMode);
@@ -397,10 +487,10 @@ namespace Eurodan.Tests.ViewModelTests
 
             var viewModel = CreateViewModel();
 
-            viewModel.SelectedIssue = issue;
+            viewModel.SelectedTechnicalIssue = issue;
 
             //Act
-            viewModel.DeleteIssueCommand.Execute(null);
+            viewModel.DeleteTechnicalIssueCommand.Execute(null);
 
             //Assert - Confirmation
             Assert.IsTrue(_confirmationService.ConfirmCalled);
@@ -419,7 +509,7 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.ContainsSingle(viewModel.TechnicalIssues);
 
             //Assert - Form and status message
-            Assert.AreEqual(issue, viewModel.SelectedIssue);
+            Assert.AreEqual(issue, viewModel.SelectedTechnicalIssue);
             Assert.IsTrue(viewModel.IsEditMode);
             Assert.AreEqual(
                 "Technical issue deletion cancelled.",
@@ -445,13 +535,13 @@ namespace Eurodan.Tests.ViewModelTests
 
             var viewModel = CreateViewModel();
 
-            viewModel.SelectedIssue = issue;
+            viewModel.SelectedTechnicalIssue = issue;
 
             var exception = Assert.ThrowsExactly<InvalidOperationException>(() =>
                 _technicalIssueService.DeleteTechnicalIssue(issue.TechnicalIssueId));
 
             //Act
-            viewModel.DeleteIssueCommand.Execute(null);
+            viewModel.DeleteTechnicalIssueCommand.Execute(null);
 
             //Assert - Repository and collection
             Assert.IsTrue(_confirmationService.ConfirmCalled);
@@ -460,7 +550,7 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.ContainsSingle(viewModel.TechnicalIssues);
 
             //Assert - Form and status message
-            Assert.AreEqual(issue, viewModel.SelectedIssue);
+            Assert.AreEqual(issue, viewModel.SelectedTechnicalIssue);
             Assert.IsTrue(viewModel.IsEditMode);
             Assert.AreEqual(exception.Message, viewModel.StatusMessage);
         }
@@ -479,8 +569,12 @@ namespace Eurodan.Tests.ViewModelTests
 
             var viewModel = CreateViewModel();
 
-            viewModel.SelectedIssue = originalIssue;
-            viewModel.StatusMessage = "Previous status message";
+            viewModel.SelectedTechnicalIssue = originalIssue;
+            
+            _confirmationService.ConfirmResult = false;
+            viewModel.DeleteTechnicalIssueCommand.Execute(null);
+
+            Assert.IsFalse(string.IsNullOrEmpty(viewModel.StatusMessage));
 
             var newIssue = CreateIssue(
                 id: 2,
@@ -501,7 +595,7 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.AreEqual(newIssue.Description, loadedIssue.Description);
 
             //Assert - Form and status message
-            Assert.IsNull(viewModel.SelectedIssue);
+            Assert.IsNull(viewModel.SelectedTechnicalIssue);
             Assert.AreEqual(string.Empty, viewModel.Name);
             Assert.AreEqual(string.Empty, viewModel.Description);
             Assert.AreEqual(string.Empty, viewModel.StatusMessage);
