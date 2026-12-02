@@ -16,7 +16,8 @@ namespace Eurodan.Core.Services
         private readonly IReadOnlyRepository<BuildingClass> _buildingClassRepository = buildingClassRepository;
         private readonly IReadOnlyRepository<TechnicalIssue> _technicalIssueRepository = technicalIssueRepository;
 
-        private static void ValidateDecimalAmount(decimal? amount, string propertyName)
+        // Checks database decimal(10,2) range, allowing for negative values if specified
+        private static void ValidateDecimalAmount(decimal? amount, string propertyName, bool allowNegative = true)
         {
             if (!amount.HasValue)
             {
@@ -24,7 +25,7 @@ namespace Eurodan.Core.Services
             }
 
             decimal value = amount.Value;
-            if (value < -99_999_999.99m || value > 99_999_999.99m) // TODO: confirm whether negative amounts are allowed. If not, change the lower limit to 0.
+            if (value < -99_999_999.99m || value > 99_999_999.99m)
             {
                 throw new ArgumentException(
                     $"{propertyName} must be between -99,999,999.99 and 99,999,999.99.");
@@ -85,6 +86,11 @@ namespace Eurodan.Core.Services
                 {
                     throw new ArgumentException("Building surveyor name cannot exceed 100 characters.");
                 }
+            }
+
+            if (project.FeeProposal.HasValue && project.FeeProposal.Value < 0)
+            {
+                throw new ArgumentException("Fee proposal amount cannot be negative.");
             }
 
             ValidateDecimalAmount(project.FeeProposal, "Fee proposal amount");
