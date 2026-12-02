@@ -171,10 +171,12 @@ namespace Eurodan.WPF.ViewModels
                 if (!loadedSuccessfully) // If the refresh fails, clear the selection and show a message
                 {
                     ProjectOverview.SelectedProjectRow = null; // Clear selection to avoid showing the previous project details
-                    ProjectOverview.ShowMessage(
-                        $"{doneMessage}, but the overview could not be refreshed. " +
-                        $"{ProjectOverview.StatusMessage}"); // StatusMessage contains the reason for the refresh failure
 
+                    if (!string.IsNullOrWhiteSpace(ProjectOverview.LoadWarningMessage)) // Project change succeeded, but database refresh failed.
+                                                                                        // Confirm the change, and let LoadWarningMessage explain the refresh failure.
+                    {
+                        ProjectOverview.ShowMessage($"{doneMessage}.");
+                    }
                     return; // Prevent further processing since the refresh failed
                 }
 
