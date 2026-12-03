@@ -285,8 +285,8 @@
                                    Margin="0,0,0,6"/>
 
                         <DatePicker SelectedDate="{Binding PaymentDueDateFrom, Mode=TwoWay}"
+                                    DisplayDateEnd="{Binding PaymentDueDateTo, Mode=OneWay}"
                                     Style="{StaticResource InputDatePickerStyle}"
-                                    Language="en-AU"
                                     SelectedDateFormat="Short"/>
                     </StackPanel>
 
@@ -296,8 +296,8 @@
                                    Margin="0,0,0,6"/>
 
                         <DatePicker SelectedDate="{Binding PaymentDueDateTo, Mode=TwoWay}"
+                                    DisplayDateStart="{Binding PaymentDueDateFrom, Mode=OneWay}"
                                     Style="{StaticResource InputDatePickerStyle}"
-                                    Language="en-AU"
                                     SelectedDateFormat="Short"/>
                     </StackPanel>
 
@@ -552,12 +552,19 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <TextBlock Grid.Row="3"
-                   Text="{Binding StatusMessage}"
-                   Style="{StaticResource MessageTextStyle}"
-                   Foreground="#EEEEEE"
-                   TextWrapping="Wrap"
-                   Margin="0,8,0,0" />
+        <StackPanel Grid.Row="3">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Style="{StaticResource MessageTextStyle}"
+                       Foreground="#EEEEEE"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,0" />
+
+            <TextBlock Text="{Binding LoadWarningMessage}"
+                       Style="{StaticResource MessageTextStyle}"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,0" />
+        </StackPanel>
 
         <!-- Display the existing Details ViewModel below the project list. -->
         <ContentControl Grid.Row="4"

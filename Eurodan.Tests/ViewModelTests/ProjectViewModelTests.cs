@@ -3,9 +3,6 @@ using Eurodan.Core.Models;
 using Eurodan.Core.Services;
 using Eurodan.Tests.Fakes;
 using Eurodan.WPF.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Eurodan.Tests.ViewModelTests
 {
@@ -496,7 +493,7 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.IsEmpty(_projectRepository.Projects);
 
             Assert.AreEqual(
-                "Invalid Fee proposal amount. Enter a number such as 1234.56 or 1,234.56, using a dot for decimals.",
+                "Invalid Fee proposal amount. Enter a valid amount with up to two decimal places, such as 1234.56 or 1,234.56, using a dot for decimals.",
                 viewModel.StatusMessage);
 
             Assert.AreEqual("1234,56", viewModel.FeeProposalText);

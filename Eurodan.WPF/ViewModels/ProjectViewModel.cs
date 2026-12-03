@@ -467,6 +467,8 @@ namespace Eurodan.WPF.ViewModels
         private bool TryParseOptionalAmount(string? text, string propertyName, out decimal? amount)
         {
             amount = null;
+            string invalidAmountMessage =
+                $"Invalid {propertyName}. Enter a valid amount with up to two decimal places, such as 1234.56 or 1,234.56, using a dot for decimals.";
             if (string.IsNullOrWhiteSpace(text))
             {
                 return true; // Null or empty is valid for optional amounts
@@ -474,14 +476,17 @@ namespace Eurodan.WPF.ViewModels
 
             if (!HasValidAmountGrouping(text)) // Check for valid grouping of commas and decimal point
             {
-                StatusMessage =
-                    $"Invalid {propertyName}. Enter a number such as 1234.56 or 1,234.56, using a dot for decimals.";
+                StatusMessage = invalidAmountMessage;
                 return false;
             }
 
             if (decimal.TryParse(
                 text,
-                NumberStyles.Number,
+                NumberStyles.AllowLeadingWhite |
+                NumberStyles.AllowTrailingWhite |
+                NumberStyles.AllowLeadingSign |
+                NumberStyles.AllowDecimalPoint |
+                NumberStyles.AllowThousands,
                 _amountCulture,
                 out decimal parsedAmount))
             {
@@ -490,8 +495,7 @@ namespace Eurodan.WPF.ViewModels
             }
             else
             {
-                StatusMessage =
-                    $"Invalid {propertyName}. Enter a number such as 1234.56 or 1,234.56, using a dot for decimals.";
+                StatusMessage = invalidAmountMessage;
                 return false;
             }
         }
@@ -537,22 +541,32 @@ namespace Eurodan.WPF.ViewModels
                 return false; // Commas in the fractional part
             }
 
-            var integerPart = parts[0].Split(',');
-            if (integerPart.Length == 1)
+            if (parts.Length == 2)
+            {
+                string fractionalDigits = parts[1].TrimEnd('0'); // Remove trailing zeros for the fractional part
+
+                if (fractionalDigits.Length > 2)
+                {
+                    return false; // More than two decimal places
+                }
+            }
+
+            var integerParts = parts[0].Split(',');  // Split the integer part by commas
+            if (integerParts.Length == 1)
             {
                 return true; // No commas, valid
             }
 
             // 1st group can be 1-3 digits, subsequent groups must be exactly 3 digits
-            if (integerPart[0].Length > 3 ||
-                string.IsNullOrEmpty(integerPart[0]))
+            if (integerParts[0].Length > 3 ||
+                string.IsNullOrEmpty(integerParts[0]))
             {
                 return false; // The first group can have 1-3 digits
             }
 
-            for (int i = 1; i < integerPart.Length; i++)
+            for (int i = 1; i < integerParts.Length; i++)
             {
-                if (integerPart[i].Length != 3)
+                if (integerParts[i].Length != 3)
                 {
                     return false; // Subsequent groups must be exactly 3 digits
                 }

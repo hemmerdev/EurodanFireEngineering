@@ -3,6 +3,7 @@ using Eurodan.Data;
 using Eurodan.Data.Repositories;
 using Eurodan.WPF.Services;
 using Eurodan.WPF.ViewModels;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using System.Data.Common;
 using System.IO;
@@ -35,6 +36,23 @@ namespace Eurodan.WPF
                 {
                     MessageBox.Show(
                         "The program could not start because a valid ConnectionString is not specified in appsettings.json. " +
+                        "Check the database configuration and try again.",
+                        "Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                    Shutdown();
+                    return;
+                }
+
+                // Validate the connection string format
+                try
+                {
+                    SqlConnectionStringBuilder _ = new(connectionString);
+                }
+                catch (ArgumentException)
+                {
+                    MessageBox.Show(
+                        "The program could not start because the ConnectionString in appsettings.json is invalid. " +
                         "Check the database configuration and try again.",
                         "Error",
                         MessageBoxButton.OK,

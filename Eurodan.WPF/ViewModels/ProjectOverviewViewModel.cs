@@ -25,6 +25,7 @@ namespace Eurodan.WPF.ViewModels
         private DateTime? _paymentDueDateTo = null;
         private const int AllCreationYears = 0; // 0 means no filter applied
         private int _selectedCreationYearFilter = AllCreationYears;
+        private string _loadWarningMessage = string.Empty;
 
         public ObservableCollection<ProjectOverviewRowViewModel> Projects { get; } = new();
         public ObservableCollection<TechnicalIssueSelectionViewModel> TechnicalIssueOptions { get; } = new();
@@ -137,6 +138,19 @@ namespace Eurodan.WPF.ViewModels
                 if (_statusMessage != value)
                 {
                     _statusMessage = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string LoadWarningMessage
+        {
+            get => _loadWarningMessage;
+            private set
+            {
+                if (_loadWarningMessage != value)
+                {
+                    _loadWarningMessage = value;
                     OnPropertyChanged();
                 }
             }
@@ -384,6 +398,7 @@ namespace Eurodan.WPF.ViewModels
 
 
                 _allProjectRows = rows; // Store the complete list of rows for future filtering
+                LoadWarningMessage = string.Empty; // Clear any previous warning message
 
                 OnPropertyChanged(nameof(FilteredTechnicalIssueOptions));
                 OnPropertyChanged(nameof(FilteredBuildingClassOptions));
@@ -393,7 +408,7 @@ namespace Eurodan.WPF.ViewModels
             }
             catch (DbException)
             {
-                StatusMessage = "Could not load projects. Please try again later.";
+                LoadWarningMessage = "Could not load projects. Please try again later.";
                 return false;
             }
         }
@@ -551,7 +566,7 @@ namespace Eurodan.WPF.ViewModels
 
             try
             {
-                LoadProjects(); // Load projects already catches DbException and sets StatusMessage, so we don't need to handle it here.
+                LoadProjects(); // Load projects already catches DbException and sets LoadWarningMessage, so we don't need to handle it here.
             }
             catch (Exception)
             {
