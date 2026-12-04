@@ -93,6 +93,14 @@ namespace Eurodan.Core.Services
                 throw new ArgumentException("Fee proposal amount cannot be negative.");
             }
 
+            // Invoiced amount is at least the fee proposal amount, if both are specified.
+            if (project.FeeProposalAmount.HasValue &&
+                project.InvoicedAmount.HasValue &&
+                project.InvoicedAmount.Value < project.FeeProposalAmount.Value)
+            {
+                throw new ArgumentException("Invoiced amount cannot be less than fee proposal amount.");
+            }
+
             ValidateDecimalAmount(project.FeeProposalAmount, "Fee proposal amount");
             ValidateDecimalAmount(project.OutstandingAmount, "Outstanding amount");
             ValidateDecimalAmount(project.InvoicedAmount, "Invoiced amount");

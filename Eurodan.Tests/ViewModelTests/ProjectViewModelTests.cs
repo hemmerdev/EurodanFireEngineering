@@ -443,7 +443,7 @@ namespace Eurodan.Tests.ViewModelTests
             var viewModel = CreateValidProjectForm();
 
             viewModel.FeeProposalText = "1,234.56";
-            viewModel.InvoicedAmountText = "1000.50";
+            viewModel.InvoicedAmountText = "1,234.56";
             viewModel.OutstandingAmountText = "234.06";
 
             //Act
@@ -453,7 +453,7 @@ namespace Eurodan.Tests.ViewModelTests
             var project = Assert.ContainsSingle(_projectRepository.Projects);
 
             Assert.AreEqual(1234.56m, project.FeeProposalAmount);
-            Assert.AreEqual(1000.50m, project.InvoicedAmount);
+            Assert.AreEqual(1234.56m, project.InvoicedAmount);
             Assert.AreEqual(234.06m, project.OutstandingAmount);
         }
 
@@ -611,7 +611,7 @@ namespace Eurodan.Tests.ViewModelTests
 
             viewModel.ProjectName = "Updated Project";
             viewModel.ProjectManager = "Updated Manager";
-            viewModel.FeeProposalText = "2,500.00";
+            viewModel.FeeProposalText = "1,000.00";
 
             int eventCount = 0;
             int? updatedProjectId = null;
@@ -633,7 +633,7 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.AreEqual("P001", updatedProject.ProjectNumber);
             Assert.AreEqual("Updated Project", updatedProject.ProjectName);
             Assert.AreEqual("Updated Manager", updatedProject.ProjectManager);
-            Assert.AreEqual(2500.00m, updatedProject.FeeProposalAmount);
+            Assert.AreEqual(1000.00m, updatedProject.FeeProposalAmount);
             Assert.AreEqual(1, updatedProject.ClientId);
 
             //Assert - Preserved associations
