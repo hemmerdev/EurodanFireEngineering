@@ -269,7 +269,7 @@ namespace Eurodan.Data.Repositories
                 ProjectName = reader.GetString(reader.GetOrdinal("ProjectName")),
                 FeeProposalStatus = Enum.Parse<FeeProposalStatus>(reader.GetString(reader.GetOrdinal("FeeProposalStatus"))),
                 ProjectManager = reader.IsDBNull(reader.GetOrdinal("ProjectManager")) ? null : reader.GetString(reader.GetOrdinal("ProjectManager")),
-                FeeProposalAmount = reader.IsDBNull(reader.GetOrdinal("FeeProposal")) ? null : reader.GetDecimal(reader.GetOrdinal("FeeProposal")),
+                FeeProposalAmount = reader.IsDBNull(reader.GetOrdinal("FeeProposalAmount")) ? null : reader.GetDecimal(reader.GetOrdinal("FeeProposalAmount")),
                 PbdbStatus = reader.IsDBNull(reader.GetOrdinal("PbdbStatus")) ? null : Enum.Parse<CompletionStatus>(reader.GetString(reader.GetOrdinal("PbdbStatus"))),
                 FserStatus = reader.IsDBNull(reader.GetOrdinal("FserStatus")) ? null : Enum.Parse<CompletionStatus>(reader.GetString(reader.GetOrdinal("FserStatus"))),
                 PaymentDueDate = reader.IsDBNull(reader.GetOrdinal("PaymentDueDate")) ? null : DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("PaymentDueDate"))),

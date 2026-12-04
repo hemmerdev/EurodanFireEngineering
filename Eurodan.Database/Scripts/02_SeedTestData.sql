@@ -542,7 +542,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -590,7 +590,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -636,7 +636,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -684,7 +684,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -737,7 +737,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -784,7 +784,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -831,7 +831,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -879,7 +879,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -926,7 +926,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -973,7 +973,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1020,7 +1020,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1068,7 +1068,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1116,7 +1116,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1163,7 +1163,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1210,7 +1210,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1257,7 +1257,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1303,7 +1303,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1348,7 +1348,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1395,7 +1395,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1448,7 +1448,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1494,7 +1494,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1542,7 +1542,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1589,7 +1589,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1637,7 +1637,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1683,7 +1683,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1730,7 +1730,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1777,7 +1777,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1824,7 +1824,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1870,7 +1870,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1916,7 +1916,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -1961,7 +1961,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2007,7 +2007,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2053,7 +2053,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2092,7 +2092,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2138,7 +2138,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2180,7 +2180,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2226,7 +2226,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2262,7 +2262,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2308,7 +2308,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate
@@ -2354,7 +2354,7 @@ BEGIN TRY
         INSERT INTO dbo.PROJECT
         (
             ProjectNumber, ProjectName, ClientId,
-            FeeProposalStatus, ProjectManager, FeeProposal,
+            FeeProposalStatus, ProjectManager, FeeProposalAmount,
             PbdbStatus, FserStatus, PaymentDueDate,
             OutstandingAmount, InvoicedAmount, BuildingSurveyor,
             Comments, IsArchived, CreationDate

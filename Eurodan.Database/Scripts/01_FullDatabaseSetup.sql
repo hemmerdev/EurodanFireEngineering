@@ -18,10 +18,10 @@ IF OBJECT_ID(N'dbo.CLIENT', N'U') IS NULL
 BEGIN
 	CREATE TABLE dbo.CLIENT(
 		ClientId INT PRIMARY KEY IDENTITY(1,1),
-		ContactName NVARCHAR(100) NULL,
 		CompanyName NVARCHAR(150) NOT NULL,
-		Phone NVARCHAR(30) NULL,
-		Email NVARCHAR(254) NULL
+		ContactName NVARCHAR(100) NULL,
+		Email NVARCHAR(254) NULL,
+		Phone NVARCHAR(30) NULL
 	);
 END;
 
@@ -40,7 +40,7 @@ BEGIN
 				CHECK (FeeProposalStatus IN (N'Pending', N'Approved')),
 
 		ProjectManager NVARCHAR(100) NULL,
-		FeeProposal Decimal(10,2) NULL,
+		BuildingSurveyor NVARCHAR(100) NULL,
 
 		PbdbStatus VARCHAR(13) NULL
 			CONSTRAINT CK_PROJECT_PbdbStatus
@@ -50,13 +50,16 @@ BEGIN
 			CONSTRAINT CK_PROJECT_FserStatus
 				CHECK (FserStatus IS NULL OR FserStatus IN (N'Completed', N'NotCompleted', N'NotApplicable')),
 
-		PaymentDueDate DATE NULL,
-		OutstandingAmount Decimal(10,2) NULL,
+		FeeProposalAmount Decimal(10,2) NULL,
 		InvoicedAmount Decimal(10,2) NULL,
-		BuildingSurveyor NVARCHAR(100) NULL,
-		Comments NVARCHAR(MAX) NULL,
+		OutstandingAmount Decimal(10,2) NULL,
+		PaymentDueDate DATE NULL,
+
 		IsArchived BIT NOT NULL
 			CONSTRAINT DF_PROJECT_IsArchived DEFAULT 0,
+
+		Comments NVARCHAR(MAX) NULL,
+
 		CreationDate DATE NULL
 			CONSTRAINT DF_PROJECT_CreationDate DEFAULT CONVERT(date, GETDATE()),  -- GETDATE() returns the current date and time, but we convert it to date only
 
@@ -302,7 +305,7 @@ BEGIN
 	SET XACT_ABORT ON;
 
     INSERT INTO dbo.PROJECT (ProjectNumber, ProjectName, FeeProposalStatus, 
-                             ProjectManager, FeeProposal, PbdbStatus, FserStatus,
+                             ProjectManager, FeeProposalAmount, PbdbStatus, FserStatus,
                              PaymentDueDate, OutstandingAmount, InvoicedAmount, 
                              BuildingSurveyor, Comments, ClientId)
                      OUTPUT INSERTED.ProjectId
@@ -390,7 +393,7 @@ BEGIN
            ProjectName = @ProjectName,
            FeeProposalStatus = @FeeProposalStatus,
            ProjectManager = @ProjectManager,
-           FeeProposal = @FeeProposal,
+           FeeProposalAmount = @FeeProposal,
            PbdbStatus = @PbdbStatus,
            FserStatus = @FserStatus,
            PaymentDueDate = @PaymentDueDate,
@@ -438,7 +441,7 @@ CREATE OR ALTER VIEW dbo.vwProjects
 AS
 SELECT ProjectId, ProjectNumber, ProjectName, 
        FeeProposalStatus, ProjectManager, 
-       FeeProposal, PbdbStatus, FserStatus,
+       FeeProposalAmount, PbdbStatus, FserStatus,
        PaymentDueDate, OutstandingAmount, InvoicedAmount,
        BuildingSurveyor, Comments, ClientId, IsArchived, CreationDate
 FROM dbo.PROJECT;
