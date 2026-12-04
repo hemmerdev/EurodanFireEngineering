@@ -322,21 +322,52 @@
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Fee proposal amount"
                                            Margin="0,0,0,4" />
-                                <TextBox Text="{Binding FeeProposalText, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource InputTextBoxStyle}"
-                                         Margin="0,0,0,12" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="$"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,8,0"/>
+
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding FeeProposalText, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputTextBoxStyle}"/>
+                                </Grid>
 
                                 <TextBlock Text="Invoiced amount"
                                            Margin="0,0,0,4" />
-                                <TextBox  Text="{Binding InvoicedAmountText, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource InputTextBoxStyle}"
-                                         Margin="0,0,0,12" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="$"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,8,0"/>
+
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding InvoicedAmountText, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputTextBoxStyle}"/>
+                                </Grid>
 
                                 <TextBlock Text="Outstanding amount"
                                            Margin="0,0,0,4" />
-                                <TextBox  Text="{Binding OutstandingAmountText, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource InputTextBoxStyle}"
-                                         Margin="0,0,0,12" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="$"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,8,0"/>
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding OutstandingAmountText, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource InputTextBoxStyle}" />
+                                </Grid>
 
                                 <TextBlock Text="Payment due date"
                                            Margin="0,0,0,4"/>

@@ -37,7 +37,7 @@ namespace Eurodan.Core.Services
             return true;
         }
 
-        private void ValidateClient(Client client)
+        private static void ValidateClient(Client client)
         {
             ArgumentNullException.ThrowIfNull(client);
             if (string.IsNullOrWhiteSpace(client.CompanyName))
