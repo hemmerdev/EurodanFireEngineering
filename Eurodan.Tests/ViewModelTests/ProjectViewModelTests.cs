@@ -104,7 +104,7 @@ namespace Eurodan.Tests.ViewModelTests
                 PbdbStatus = CompletionStatus.Completed,
                 FserStatus = CompletionStatus.NotCompleted,
 
-                FeeProposal = 1234.56m,
+                FeeProposalAmount = 1234.56m,
                 InvoicedAmount = 1000.50m,
                 OutstandingAmount = 234.06m,
 
@@ -452,7 +452,7 @@ namespace Eurodan.Tests.ViewModelTests
             //Assert
             var project = Assert.ContainsSingle(_projectRepository.Projects);
 
-            Assert.AreEqual(1234.56m, project.FeeProposal);
+            Assert.AreEqual(1234.56m, project.FeeProposalAmount);
             Assert.AreEqual(1000.50m, project.InvoicedAmount);
             Assert.AreEqual(234.06m, project.OutstandingAmount);
         }
@@ -473,7 +473,7 @@ namespace Eurodan.Tests.ViewModelTests
             //Assert
             var project = Assert.ContainsSingle(_projectRepository.Projects);
 
-            Assert.IsNull(project.FeeProposal);
+            Assert.IsNull(project.FeeProposalAmount);
             Assert.IsNull(project.InvoicedAmount);
             Assert.IsNull(project.OutstandingAmount);
         }
@@ -633,7 +633,7 @@ namespace Eurodan.Tests.ViewModelTests
             Assert.AreEqual("P001", updatedProject.ProjectNumber);
             Assert.AreEqual("Updated Project", updatedProject.ProjectName);
             Assert.AreEqual("Updated Manager", updatedProject.ProjectManager);
-            Assert.AreEqual(2500.00m, updatedProject.FeeProposal);
+            Assert.AreEqual(2500.00m, updatedProject.FeeProposalAmount);
             Assert.AreEqual(1, updatedProject.ClientId);
 
             //Assert - Preserved associations

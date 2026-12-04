@@ -683,7 +683,7 @@ namespace Eurodan.WPF.ViewModels
                 FeeProposalStatus = SelectedFeeProposalStatus,
                 PbdbStatus = SelectedPbdbStatus,
                 FserStatus = SelectedFserStatus,
-                FeeProposal = feeProposal,
+                FeeProposalAmount = feeProposal,
                 OutstandingAmount = outstandingAmount,
                 InvoicedAmount = invoicedAmount,
                 PaymentDueDate = paymentDueDate
@@ -773,7 +773,7 @@ namespace Eurodan.WPF.ViewModels
                 SelectedPbdbStatus = _selectedProject.PbdbStatus;
                 SelectedFserStatus = _selectedProject.FserStatus;
 
-                FeeProposalText = _selectedProject.FeeProposal?.ToString("F2", _amountCulture); // Format the decimal as a string with two decimal places using Australian culture
+                FeeProposalText = _selectedProject.FeeProposalAmount?.ToString("F2", _amountCulture); // Format the decimal as a string with two decimal places using Australian culture
                 InvoicedAmountText = _selectedProject.InvoicedAmount?.ToString("F2", _amountCulture);
                 OutstandingAmountText = _selectedProject.OutstandingAmount?.ToString("F2", _amountCulture);
 

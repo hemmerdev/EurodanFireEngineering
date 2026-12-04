@@ -88,12 +88,12 @@ namespace Eurodan.Core.Services
                 }
             }
 
-            if (project.FeeProposal.HasValue && project.FeeProposal.Value < 0)
+            if (project.FeeProposalAmount.HasValue && project.FeeProposalAmount.Value < 0)
             {
                 throw new ArgumentException("Fee proposal amount cannot be negative.");
             }
 
-            ValidateDecimalAmount(project.FeeProposal, "Fee proposal amount");
+            ValidateDecimalAmount(project.FeeProposalAmount, "Fee proposal amount");
             ValidateDecimalAmount(project.OutstandingAmount, "Outstanding amount");
             ValidateDecimalAmount(project.InvoicedAmount, "Invoiced amount");
 

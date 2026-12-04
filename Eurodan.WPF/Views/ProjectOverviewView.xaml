@@ -433,7 +433,7 @@
                                     ElementStyle="{StaticResource OverviewCellTextStyle}" />
 
                 <DataGridTextColumn Header="Fee proposal amount"
-                                    Binding="{Binding Project.FeeProposal,
+                                    Binding="{Binding Project.FeeProposalAmount,
                                     StringFormat={}{0:N2}, ConverterCulture=en-AU}"
                                     Width="160"
                                     ElementStyle="{StaticResource OverviewCellTextStyle}" />

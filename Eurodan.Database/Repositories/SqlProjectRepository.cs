@@ -230,7 +230,7 @@ namespace Eurodan.Data.Repositories
                 cmd.Parameters.Add("@FeeProposal", SqlDbType.Decimal);
             feeProposalParam.Precision = 10;
             feeProposalParam.Scale = 2;
-            feeProposalParam.Value = (object?)project.FeeProposal ?? DBNull.Value;
+            feeProposalParam.Value = (object?)project.FeeProposalAmount ?? DBNull.Value;
 
             cmd.Parameters.Add("@PbdbStatus", SqlDbType.VarChar, 13)
                 .Value = (object?)project.PbdbStatus?.ToString() ?? DBNull.Value;
@@ -269,7 +269,7 @@ namespace Eurodan.Data.Repositories
                 ProjectName = reader.GetString(reader.GetOrdinal("ProjectName")),
                 FeeProposalStatus = Enum.Parse<FeeProposalStatus>(reader.GetString(reader.GetOrdinal("FeeProposalStatus"))),
                 ProjectManager = reader.IsDBNull(reader.GetOrdinal("ProjectManager")) ? null : reader.GetString(reader.GetOrdinal("ProjectManager")),
-                FeeProposal = reader.IsDBNull(reader.GetOrdinal("FeeProposal")) ? null : reader.GetDecimal(reader.GetOrdinal("FeeProposal")),
+                FeeProposalAmount = reader.IsDBNull(reader.GetOrdinal("FeeProposal")) ? null : reader.GetDecimal(reader.GetOrdinal("FeeProposal")),
                 PbdbStatus = reader.IsDBNull(reader.GetOrdinal("PbdbStatus")) ? null : Enum.Parse<CompletionStatus>(reader.GetString(reader.GetOrdinal("PbdbStatus"))),
                 FserStatus = reader.IsDBNull(reader.GetOrdinal("FserStatus")) ? null : Enum.Parse<CompletionStatus>(reader.GetString(reader.GetOrdinal("FserStatus"))),
                 PaymentDueDate = reader.IsDBNull(reader.GetOrdinal("PaymentDueDate")) ? null : DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("PaymentDueDate"))),
