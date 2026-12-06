@@ -26,7 +26,7 @@ namespace Eurodan.WPF.ViewModels
 
         // Properties for ViewModel instances
         public ProjectOverviewViewModel ProjectOverview { get; }
-        public ProjectViewModel ProjectManagement { get; }
+        public ProjectViewModel ProjectForm { get; }
         public ProjectDetailsViewModel ProjectDetails { get; }
         public BuildingViewModel BuildingManagement { get; }
         public ClientViewModel ClientManagement { get; }
@@ -36,7 +36,7 @@ namespace Eurodan.WPF.ViewModels
         public NavigationPage? ActivePage => CurrentViewModel switch
         {
             ProjectOverviewViewModel => NavigationPage.ProjectOverview,
-            ProjectViewModel => NavigationPage.ProjectManagement,
+            ProjectViewModel => NavigationPage.ProjectForm,
             ProjectDetailsViewModel => NavigationPage.ProjectDetails,
             BuildingViewModel => NavigationPage.BuildingManagement,
             ClientViewModel => NavigationPage.ClientManagement,
@@ -46,12 +46,12 @@ namespace Eurodan.WPF.ViewModels
 
         // Navigation commands 
         public RelayCommand ShowProjectOverviewCommand { get; }
-        public RelayCommand ShowProjectCommand { get; }
+        public RelayCommand ShowProjectFormCommand { get; }
         public RelayCommand CloseProjectDetailsCommand { get; }
         public RelayCommand OpenProjectFormForEditingCommand { get; }
-        public RelayCommand ShowBuildingCommand { get; }
-        public RelayCommand ShowClientCommand { get; }
-        public RelayCommand ShowTechnicalIssueCommand { get; }
+        public RelayCommand ShowBuildingManagementCommand { get; }
+        public RelayCommand ShowClientManagementCommand { get; }
+        public RelayCommand ShowTechnicalIssueManagementCommand { get; }
 
         public MainViewModel(
             ClientService clientService,
@@ -61,7 +61,7 @@ namespace Eurodan.WPF.ViewModels
             IConfirmationService confirmationService)
         {
             ProjectOverview = new ProjectOverviewViewModel(projectService);
-            ProjectManagement = new ProjectViewModel(projectService);
+            ProjectForm = new ProjectViewModel(projectService);
             ProjectDetails = new ProjectDetailsViewModel(projectService, confirmationService);
             BuildingManagement = new BuildingViewModel(buildingService, confirmationService);
             ClientManagement = new ClientViewModel(clientService, confirmationService);
@@ -74,15 +74,15 @@ namespace Eurodan.WPF.ViewModels
                     CurrentViewModel = ProjectOverview;
                 });
 
-            ShowProjectCommand =
+            ShowProjectFormCommand =
                 new RelayCommand(_ =>
                 {
                     if (CurrentViewModel is ProjectViewModel)
                     {
-                        return; // Already on ProjectManagement, return to skip an unnecessary lookup refresh
+                        return; // Already on Projectform, return to skip an unnecessary lookup refresh
                     }
-                    ProjectManagement.Refresh();
-                    CurrentViewModel = ProjectManagement;
+                    ProjectForm.Refresh();
+                    CurrentViewModel = ProjectForm;
                 });
 
             CloseProjectDetailsCommand =
@@ -102,7 +102,7 @@ namespace Eurodan.WPF.ViewModels
                 },
                 parameter => parameter is int projectId && projectId > 0); // CanExecute: Only allow if parameter is a valid projectId
 
-            ShowBuildingCommand =
+            ShowBuildingManagementCommand =
                 new RelayCommand(_ =>
                 {
                     if (CurrentViewModel is BuildingViewModel)
@@ -113,7 +113,7 @@ namespace Eurodan.WPF.ViewModels
                     CurrentViewModel = BuildingManagement;
                 });
 
-            ShowClientCommand =
+            ShowClientManagementCommand =
                 new RelayCommand(_ =>
                 {
                     if (CurrentViewModel is ClientViewModel)
@@ -124,7 +124,7 @@ namespace Eurodan.WPF.ViewModels
                     CurrentViewModel = ClientManagement;
                 });
 
-            ShowTechnicalIssueCommand =
+            ShowTechnicalIssueManagementCommand =
                 new RelayCommand(_ =>
                 {
                     if (CurrentViewModel is TechnicalIssueViewModel)
@@ -139,7 +139,7 @@ namespace Eurodan.WPF.ViewModels
             ProjectOverview.PropertyChanged += ProjectOverviewPropertyChanged;
 
             // Refresh the overview after a successful edit, archive or unarchive.
-            ProjectManagement.ProjectUpdated += (sender, projectId) =>
+            ProjectForm.ProjectUpdated += (sender, projectId) =>
                 RefreshOverviewAfterProjectChanged(projectId, "Project updated", false);
             ProjectDetails.ProjectArchived += (sender, projectId) =>
                 RefreshOverviewAfterProjectChanged(projectId, "Project archived", true);
@@ -151,12 +151,12 @@ namespace Eurodan.WPF.ViewModels
 
         public void OpenProjectFormForEditing(int projectId)
         {
-            if (!ProjectManagement.LoadProjectForEditing(projectId))
+            if (!ProjectForm.LoadProjectForEditing(projectId))
             {
-                ProjectDetails.ShowError(ProjectManagement.StatusMessage);
+                ProjectDetails.ShowError(ProjectForm.StatusMessage);
                 return; // If loading the project for editing failed, do not switch views.
             }
-            CurrentViewModel = ProjectManagement;
+            CurrentViewModel = ProjectForm;
         }
 
         // Event handler for when ProjectOverview's SelectedProjectRow property changes!!

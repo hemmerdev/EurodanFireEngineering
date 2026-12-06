@@ -3,7 +3,7 @@
     public enum NavigationPage
     {
         ProjectOverview,
-        ProjectManagement,
+        ProjectForm,
         ProjectDetails,
         BuildingManagement,
         ClientManagement,
