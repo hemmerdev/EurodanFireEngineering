@@ -10,12 +10,12 @@ namespace Eurodan.Core.Models
         public FeeProposalStatus FeeProposalStatus { get; set; } = FeeProposalStatus.Pending;
         public string? ProjectManager { get; set; }
         public string? BuildingSurveyor { get; set; }
-        public decimal? FeeProposal { get; set; }
         public CompletionStatus? PbdbStatus { get; set; }
         public CompletionStatus? FserStatus { get; set; }
+        public decimal? FeeProposalAmount { get; set; }
         public decimal? InvoicedAmount { get; set; }
-        public DateOnly? PaymentDueDate { get; set; }
         public decimal? OutstandingAmount { get; set; }
+        public DateOnly? PaymentDueDate { get; set; }
         public bool IsPaid =>
             InvoicedAmount.HasValue &&
             OutstandingAmount.HasValue && OutstandingAmount.Value == 0;

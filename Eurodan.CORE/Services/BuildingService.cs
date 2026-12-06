@@ -36,7 +36,7 @@ namespace Eurodan.Core.Services
             return true;
         }
 
-        private void ValidateBuilding(Building building)
+        private static void ValidateBuilding(Building building)
         {
             ArgumentNullException.ThrowIfNull(building);
             if (string.IsNullOrWhiteSpace(building.Name))
