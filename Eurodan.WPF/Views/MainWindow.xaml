@@ -64,13 +64,13 @@
                     </Button>
 
                     <Button Content="Manage Projects"
-                            Command="{Binding ShowProjectCommand}">
+                            Command="{Binding ShowProjectFormCommand}">
                         <Button.Style>
                             <Style TargetType="Button"
                                    BasedOn="{StaticResource NavigationButtonStyle}">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding ActivePage}"
-                                                 Value="{x:Static enums:NavigationPage.ProjectManagement}">
+                                                 Value="{x:Static enums:NavigationPage.ProjectForm}">
                                         <Setter Property="Background" Value="#505050" />
                                         <Setter Property="Foreground" Value="#999999" />
                                     </DataTrigger>
@@ -80,7 +80,7 @@
                     </Button>
 
                     <Button Content="Manage Buildings"
-                            Command="{Binding ShowBuildingCommand}">
+                            Command="{Binding ShowBuildingManagementCommand}">
                         <Button.Style>
                             <Style TargetType="Button"
                                    BasedOn="{StaticResource NavigationButtonStyle}">
@@ -96,7 +96,7 @@
                     </Button>
 
                     <Button Content="Manage Clients"
-                            Command="{Binding ShowClientCommand}">
+                            Command="{Binding ShowClientManagementCommand}">
                         <Button.Style>
                             <Style TargetType="Button"
                                    BasedOn="{StaticResource NavigationButtonStyle}">
@@ -112,7 +112,7 @@
                     </Button>
 
                     <Button Content="Manage Issues"
-                            Command="{Binding ShowTechnicalIssueCommand}">
+                            Command="{Binding ShowTechnicalIssueManagementCommand}">
                         <Button.Style>
                             <Style TargetType="Button"
                                    BasedOn="{StaticResource NavigationButtonStyle}">
