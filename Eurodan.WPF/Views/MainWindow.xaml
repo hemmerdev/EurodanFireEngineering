@@ -63,12 +63,15 @@
                         </Button.Style>
                     </Button>
 
-                    <Button Content="Manage Projects"
-                            Command="{Binding ShowProjectFormCommand}">
+                    <Button Command="{Binding ShowProjectFormCommand}">
                         <Button.Style>
                             <Style TargetType="Button"
                                    BasedOn="{StaticResource NavigationButtonStyle}">
+                                <Setter Property="Content" Value="Create Project" />
                                 <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ProjectForm.IsEditMode}" Value="True">
+                                        <Setter Property="Content" Value="Edit Project" />
+                                    </DataTrigger>
                                     <DataTrigger Binding="{Binding ActivePage}"
                                                  Value="{x:Static enums:NavigationPage.ProjectForm}">
                                         <Setter Property="Background" Value="#505050" />
