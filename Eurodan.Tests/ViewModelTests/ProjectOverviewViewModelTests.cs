@@ -93,7 +93,7 @@ public class ProjectOverviewViewModelTests
 
 
     [TestMethod]
-    public void Projects_WhenTwoTechnialIssuesAreSelected_ShowsOnlyProjectsWithBoth()
+    public void Projects_WhenTwoTechnicalIssuesAreSelected_ShowsOnlyProjectsWithBoth()
     {
         // Arrange
         var exitTravelDistances = _viewModel.TechnicalIssueOptions.Single(
