@@ -147,6 +147,42 @@ BEGIN
 END;
 GO
 
+-- Create a log table for archiving records
+IF OBJECT_ID(N'dbo.PROJECT_ARCHIVELOG', N'U') IS NULL
+BEGIN
+	CREATE TABLE dbo.PROJECT_ARCHIVELOG(
+		ProjectArchiveLogId INT IDENTITY(1,1) PRIMARY KEY,
+		ProjectId INT NOT NULL,
+		OldIsArchived BIT NOT NULL,
+		NewIsArchived BIT NOT NULL,
+		ChangedAt DATETIME2(0) NOT NULL 
+			CONSTRAINT DF_PROJECT_ARCHIVELOG_ChangedAt DEFAULT GETDATE(),
+		ChangedBy NVARCHAR(128) NOT NULL 
+			CONSTRAINT DF_PROJECT_ARCHIVELOG_ChangedBy DEFAULT ORIGINAL_LOGIN(),
+
+		CONSTRAINT FK_ProjectArchiveLog_Project 
+			FOREIGN KEY (ProjectId) REFERENCES dbo.PROJECT(ProjectId)
+	);
+END;
+GO
+
+-- Create a trigger to log changes to the IsArchived column in the PROJECT table
+CREATE OR ALTER TRIGGER dbo.trgProjectArchiveLog
+ON dbo.PROJECT 
+AFTER UPDATE
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	INSERT INTO dbo.PROJECT_ARCHIVELOG (ProjectId, OldIsArchived, NewIsArchived)
+	SELECT i.ProjectId, d.IsArchived, i.IsArchived
+	FROM inserted i
+	JOIN deleted d 
+		ON i.ProjectId = d.ProjectId
+	WHERE i.IsArchived != d.IsArchived;
+END;
+GO
+
 -- Seed the BUILDINGCLASS table with all NCC 2025 building classes.
 USE EurodanDB;
 GO
