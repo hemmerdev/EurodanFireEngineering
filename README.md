@@ -18,7 +18,7 @@ Databaseforbindelsen bruger Windows Authentication. Windows-kontoen, som bruges 
 
 Pak den afleverede ZIP-fil med kildekoden ud, før løsningen åbnes.
 
-Opret forbindelse i SSMS til den SQL Server-instans, som applikationen skal bruge. Åbn og kør følgende scripts fra `Eurodan.Database/Scripts`:
+Opret forbindelse i SSMS til den SQL Server-instans, som applikationen skal bruge. Åbn og kør følgende scripts fra `Eurodan.Data/Scripts`:
 
 1. **`01_FullDatabaseSetup.sql` - påkrævet.**  
    Opretter `EurodanDB` med tabeller, constraints, stored procedures, views og en trigger til logning af arkivering. Scriptet indsætter også de 16 foruddefinerede bygningsklasser.
