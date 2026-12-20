@@ -8,10 +8,11 @@
         xmlns:viewModels="clr-namespace:Eurodan.WPF.ViewModels"
         xmlns:enums="clr-namespace:Eurodan.WPF.ViewModels.Enums"
         mc:Ignorable="d"
-        Title="EURODAN Fire Engineering" Height="1000" Width="1400"
+        Title="EURODAN Fire Engineering" 
         MinHeight="700" MinWidth="1200"
         Background="#202020" Foreground="#EEEEEE"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized">
 
     <Window.Resources>
         <DataTemplate DataType="{x:Type viewModels:ProjectOverviewViewModel}">
